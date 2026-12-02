@@ -94,7 +94,7 @@ flowchart LR
 ## 📊 Verified Hardware Benchmarks
 
 <div align="center">
-  <img src="assets/benchmark_aa_300b.png" alt="Useful AI Preview DEV O1 (300.38B) vs. Peer 300B-Class Models — Honest Offline AA-Frontier-420 Benchmark Comparison" width="100%" />
+  <img src="assets/benchmark_aa_300b.png" alt="Useful AI O2-Apex (300.38B) vs. Peer 300B-Class Models — Honest Offline AA-Frontier-420 Benchmark Comparison (AA 48.0 / Frontier-420 55.4)" width="100%" />
 </div>
 
 <br />
