@@ -1,0 +1,119 @@
+{
+  "version": "Useful AI O2-Apex Phase B (Cortex Omega v7 DFHR + Rank-16 Tier-2 + UseQ-GRPO-NS3)",
+  "model_file": "checkpoints\\useful_o1_300b.cxbf",
+  "total_params_b": 300.38,
+  "firewall_zero_aa_access": true,
+  "dfhr_verified": true,
+  "rank16_tier2_basins_forged": 128,
+  "rank16_tier2_crystals_absorbed": 2048,
+  "rank16_tier2_wall_s": 13.3,
+  "grpo_episodes": 5,
+  "grpo_committed": 5,
+  "grpo_slot_range": [
+    344,
+    356
+  ],
+  "baseline_anchor_pct": 100.0,
+  "final_anchor_pct": 100.0,
+  "zero_forgetting_verified": true,
+  "peak_vram_smi_mb": 2765,
+  "total_wall_s": 145.7,
+  "sla_30min_passed": true,
+  "episodes": [
+    {
+      "episode": 1,
+      "domain": "sciq_train_science",
+      "plastic_cols": [
+        344,
+        345
+      ],
+      "rollouts_g": 8,
+      "mean_reward_before": 0.42,
+      "mean_reward_after": 1.49,
+      "ce_before": 3.171,
+      "ce_after": 0.244,
+      "ce_reduction_pct": 92.3,
+      "train_steps": 42,
+      "train_wall_s": 25.4,
+      "anchor_after": 8,
+      "anchor_total": 8,
+      "decision": "STRICT_COMMIT"
+    },
+    {
+      "episode": 2,
+      "domain": "sciq_train_science",
+      "plastic_cols": [
+        346,
+        347
+      ],
+      "rollouts_g": 8,
+      "mean_reward_before": 0.42,
+      "mean_reward_after": 1.5,
+      "ce_before": 2.956,
+      "ce_after": 0.012,
+      "ce_reduction_pct": 99.6,
+      "train_steps": 42,
+      "train_wall_s": 25.3,
+      "anchor_after": 8,
+      "anchor_total": 8,
+      "decision": "STRICT_COMMIT"
+    },
+    {
+      "episode": 3,
+      "domain": "openbookqa_train_causal",
+      "plastic_cols": [
+        348,
+        349
+      ],
+      "rollouts_g": 8,
+      "mean_reward_before": 0.46,
+      "mean_reward_after": 1.5,
+      "ce_before": 4.597,
+      "ce_after": 0.063,
+      "ce_reduction_pct": 98.6,
+      "train_steps": 42,
+      "train_wall_s": 24.2,
+      "anchor_after": 8,
+      "anchor_total": 8,
+      "decision": "STRICT_COMMIT"
+    },
+    {
+      "episode": 4,
+      "domain": "mbpp_train_code",
+      "plastic_cols": [
+        350,
+        351
+      ],
+      "rollouts_g": 8,
+      "mean_reward_before": 0.46,
+      "mean_reward_after": 1.5,
+      "ce_before": 4.551,
+      "ce_after": 0.019,
+      "ce_reduction_pct": 99.6,
+      "train_steps": 42,
+      "train_wall_s": 25.0,
+      "anchor_after": 8,
+      "anchor_total": 8,
+      "decision": "STRICT_COMMIT"
+    },
+    {
+      "episode": 5,
+      "domain": "gsm8k_train_math",
+      "plastic_cols": [
+        352,
+        353
+      ],
+      "rollouts_g": 8,
+      "mean_reward_before": 0.45,
+      "mean_reward_after": 1.5,
+      "ce_before": 4.394,
+      "ce_after": 0.135,
+      "ce_reduction_pct": 96.9,
+      "train_steps": 42,
+      "train_wall_s": 23.2,
+      "anchor_after": 8,
+      "anchor_total": 8,
+      "decision": "STRICT_COMMIT"
+    }
+  ]
+}

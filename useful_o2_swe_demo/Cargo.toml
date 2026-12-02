@@ -1,0 +1,7 @@
+[package]
+name = "useq_kvsql"
+version = "0.1.0"
+edition = "2021"
+description = "Autonomous >=2000-LOC Transactional KV + WAL + B-Tree + MVCC + SQL-lite Engine synthesized by Useful AI O2-Apex SWE-Architect"
+
+[dependencies]

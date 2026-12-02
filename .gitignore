@@ -7,6 +7,7 @@
 # Rust / Cargo / CUDA Build Artifacts
 /useful_ai/target/
 /target/
+**/target/
 *.exe
 *.dll
 *.lib
@@ -29,13 +30,17 @@
 **/*.bin
 **/*.pt
 **/*.pth
+**/*.npz
 **/*.safetensors
 **/*.onnx
 **/*.godel_bak
 **/*.metalab_bak
+**/*.grpo_bak
 /checkpoints/swarm_ipc/
 /checkpoints/swarm_deltas/
 /checkpoints/tmp_*
+/useful_o2_frontier_work/
+/useful_o2_swe_bugfix_bench/
 
 # Large Raw Corpora & Benchmark Downloads (keep manifest JSON!)
 /data/*

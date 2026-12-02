@@ -252,16 +252,15 @@ pub fn enforce_script_purity(text: &str, ch: ScriptChannel) -> String {
         ScriptChannel::SimpZh => to_simplified_zh(text),
         ScriptChannel::TradZh => to_traditional_zh(text),
         ScriptChannel::English => {
-            // Keep English text & code completely free of accidental CJK leakage!
+            // Keep English text & code completely free of accidental CJK leakage
+            // WITHOUT calling `.trim()`, so multi-canvas paragraph breaks and Python indentation stay intact!
             let has_latin = text.chars().any(|c| c.is_ascii_alphabetic());
             if has_latin {
                 text.chars()
                     .filter(|&c| !('\u{4E00}'..='\u{9FFF}').contains(&c) && !matches!(c, '，' | '。' | '？' | '！' | '（' | '）' | '：' | '；'))
                     .collect::<String>()
-                    .trim()
-                    .to_string()
             } else {
-                text.trim().to_string()
+                text.to_string()
             }
         }
     }

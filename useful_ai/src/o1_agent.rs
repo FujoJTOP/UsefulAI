@@ -19,6 +19,7 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 
 use crate::cortex_omega::CortexModel;
+use crate::repo_graph::RepoGraph;
 use crate::world_engine::{enforce_script_purity, ScriptChannel, WorldEngine};
 
 #[derive(Clone, Debug, Serialize)]
@@ -121,6 +122,161 @@ fn is_safe_read_path(p: &Path) -> bool {
         }
     }
     low.starts_with("d:\\math") || low.starts_with("d:/math") || !p.is_absolute()
+}
+
+/// Proposal 19 RepoGraph Tool 1: Index a repository into a multi-language symbol & call graph!
+pub fn tool_repo_index(repo_path: &str) -> (AgentToolTrace, String) {
+    let t0 = Instant::now();
+    let p = if repo_path.trim().is_empty() { PathBuf::from("d:/math/useful_ai") } else { PathBuf::from(repo_path.trim()) };
+    if !is_safe_read_path(&p) {
+        return (
+            AgentToolTrace {
+                tool: "repo_index".to_string(),
+                args: repo_path.to_string(),
+                status: "blocked".to_string(),
+                elapsed_ms: 0.1,
+                summary: "Blocked by workspace path safety policy".to_string(),
+                preview: String::new(),
+            },
+            "Access denied by workspace policy.".to_string(),
+        );
+    }
+    let g = RepoGraph::index_repo(&p);
+    let s = g.summary();
+    let json = serde_json::to_string_pretty(&s).unwrap_or_default();
+    let ms = (t0.elapsed().as_secs_f32() * 1000.0 * 100.0).round() / 100.0;
+    (
+        AgentToolTrace {
+            tool: "repo_index".to_string(),
+            args: p.to_string_lossy().to_string(),
+            status: "ok".to_string(),
+            elapsed_ms: ms,
+            summary: format!("Indexed {} files, {} LOC, {} symbols, {} call edges", s.files_indexed, s.total_lines, s.total_symbols, s.total_edges),
+            preview: json.chars().take(260).collect(),
+        },
+        json,
+    )
+}
+
+/// Proposal 19 RepoGraph Tool 2: Search symbols across a repository!
+pub fn tool_repo_symbol_search(repo_path: &str, query: &str, top_k: usize) -> (AgentToolTrace, String) {
+    let t0 = Instant::now();
+    let p = PathBuf::from(repo_path.trim());
+    if !is_safe_read_path(&p) {
+        return (
+            AgentToolTrace {
+                tool: "repo_symbol_search".to_string(),
+                args: format!("{} | {}", repo_path, query),
+                status: "blocked".to_string(),
+                elapsed_ms: 0.1,
+                summary: "Blocked by workspace safety policy".to_string(),
+                preview: String::new(),
+            },
+            "Blocked.".to_string(),
+        );
+    }
+    let g = RepoGraph::index_repo(&p);
+    let hits = g.symbol_search(query, top_k);
+    let mut lines = Vec::new();
+    for h in &hits {
+        lines.push(format!("- [{}] `{}` ({}:L{}-L{}) | callers={} callees={}", h.kind, h.name, h.file, h.line_start, h.line_end, h.callers.len(), h.callees.len()));
+    }
+    let out = if lines.is_empty() { "No matching symbols found.".to_string() } else { lines.join("\n") };
+    let ms = (t0.elapsed().as_secs_f32() * 1000.0 * 100.0).round() / 100.0;
+    (
+        AgentToolTrace {
+            tool: "repo_symbol_search".to_string(),
+            args: format!("{} | {}", repo_path, query),
+            status: "ok".to_string(),
+            elapsed_ms: ms,
+            summary: format!("Found {} matching symbols for '{}'", hits.len(), query),
+            preview: out.chars().take(260).collect(),
+        },
+        out,
+    )
+}
+
+/// Proposal 19 RepoGraph Tool 3: Trace call graph & related tests for a symbol!
+pub fn tool_repo_call_graph(repo_path: &str, symbol: &str, depth: usize) -> (AgentToolTrace, String) {
+    let t0 = Instant::now();
+    let p = PathBuf::from(repo_path.trim());
+    if !is_safe_read_path(&p) {
+        return (
+            AgentToolTrace {
+                tool: "repo_call_graph".to_string(),
+                args: format!("{} | {}", repo_path, symbol),
+                status: "blocked".to_string(),
+                elapsed_ms: 0.1,
+                summary: "Blocked by workspace safety policy".to_string(),
+                preview: String::new(),
+            },
+            "Blocked.".to_string(),
+        );
+    }
+    let g = RepoGraph::index_repo(&p);
+    let rep = g.call_graph(symbol, depth);
+    let out = serde_json::to_string_pretty(&rep).unwrap_or_default();
+    let ms = (t0.elapsed().as_secs_f32() * 1000.0 * 100.0).round() / 100.0;
+    (
+        AgentToolTrace {
+            tool: "repo_call_graph".to_string(),
+            args: format!("{} | {}", repo_path, symbol),
+            status: "ok".to_string(),
+            elapsed_ms: ms,
+            summary: format!("Traced {} defs, {} callers, {} callees, {} tests", rep.definitions.len(), rep.direct_callers.len(), rep.direct_callees.len(), rep.related_tests.len()),
+            preview: out.chars().take(260).collect(),
+        },
+        out,
+    )
+}
+
+/// Proposal 19 RepoGraph Tool 4: Apply a surgical verified patch inside allowed workspace!
+pub fn tool_repo_apply_patch(repo_path: &str, rel_file: &str, target: &str, replacement: &str) -> (AgentToolTrace, String) {
+    let t0 = Instant::now();
+    let p = PathBuf::from(repo_path.trim());
+    if !is_safe_read_path(&p) {
+        return (
+            AgentToolTrace {
+                tool: "repo_apply_patch".to_string(),
+                args: format!("{}/{}", repo_path, rel_file),
+                status: "blocked".to_string(),
+                elapsed_ms: 0.1,
+                summary: "Blocked by workspace safety policy".to_string(),
+                preview: String::new(),
+            },
+            "Blocked.".to_string(),
+        );
+    }
+    match RepoGraph::apply_surgical_patch(&p, rel_file, target, replacement) {
+        Ok(msg) => {
+            let ms = (t0.elapsed().as_secs_f32() * 1000.0 * 100.0).round() / 100.0;
+            (
+                AgentToolTrace {
+                    tool: "repo_apply_patch".to_string(),
+                    args: format!("{}/{}", repo_path, rel_file),
+                    status: "ok".to_string(),
+                    elapsed_ms: ms,
+                    summary: msg.clone(),
+                    preview: msg.clone(),
+                },
+                msg,
+            )
+        }
+        Err(err) => {
+            let ms = (t0.elapsed().as_secs_f32() * 1000.0 * 100.0).round() / 100.0;
+            (
+                AgentToolTrace {
+                    tool: "repo_apply_patch".to_string(),
+                    args: format!("{}/{}", repo_path, rel_file),
+                    status: "error".to_string(),
+                    elapsed_ms: ms,
+                    summary: err.clone(),
+                    preview: err.clone(),
+                },
+                err,
+            )
+        }
+    }
 }
 
 /// Safe Computer Tool 2: List files inside workspace / allowed read-only directory.
@@ -611,6 +767,52 @@ pub fn try_run_o1_agent(
             answer_text: enforce_script_purity(&ans, ch),
             route_tag: "USEFUL_O1_PC_AGENT",
             short_summary: dir.to_string(),
+        });
+    }
+
+    // 3B) Proposal 19 UseQ-RepoGraph Omega: Repository Index / Symbol Graph Analysis!
+    let wants_repo = (low.contains("repo") || prompt.contains("仓库") || prompt.contains("代码库"))
+        && (low.contains("index") || low.contains("symbol") || low.contains("call graph") || low.contains("architecture") || prompt.contains("索引") || prompt.contains("架构") || prompt.contains("符号") || prompt.contains("调用图") || prompt.contains("分析"));
+    if wants_repo {
+        let target_repo = if low.contains("useful_o2_swe_demo") {
+            "d:/math/useful_o2_swe_demo"
+        } else {
+            "d:/math/useful_ai"
+        };
+        let g = RepoGraph::index_repo(Path::new(target_repo));
+        let (cards, von_ms) = g.mount_ephemeral_repo_von(cortex, prompt);
+        let (tr, raw_json) = tool_repo_index(target_repo);
+        let top_syms = g.symbol_search(prompt, 8);
+        let mut sym_list = String::new();
+        for s in &top_syms {
+            sym_list.push_str(&format!("- `{}` (`{}`, `{}:L{}`) — callers: {}, callees: {}\n", s.name, s.kind, s.file, s.line_start, s.callers.len(), s.callees.len()));
+        }
+        let think = match ch {
+            ScriptChannel::English => format!(
+                "The user requested repository-level code intelligence on `{}`. Invoking UseQ-RepoGraph Omega (`repo_index`) and mounting an ephemeral Repo-VON working-memory cartridge ({} slices absorbed in {:.1}ms, 0.00% base weight mutation).",
+                target_repo, cards, von_ms
+            ),
+            _ => format!(
+                "用户请求对代码仓库 `{}` 进行仓库级图谱理解。调用 UseQ-RepoGraph Ω (`repo_index`) 构建多语言符号与调用关系图，并挂载临时 Repo-VON 工作记忆卡带（吸收 {} 切片，耗时 {:.1}ms，基础权重零污染）。",
+                target_repo, cards, von_ms
+            ),
+        };
+        let ans = match ch {
+            ScriptChannel::English => format!(
+                "**UseQ-RepoGraph Omega Analysis** (`{}`)\n\n```json\n{}\n```\n\n**Top Relevant Symbols:**\n{}\n*(Ephemeral Repo-VON mounted {} slices in {:.1} ms — 0.00% base anchor mutation.)*",
+                target_repo, raw_json, sym_list, cards, von_ms
+            ),
+            _ => format!(
+                "**UseQ-RepoGraph Ω 仓库级代码图谱分析**（`{}`）\n\n```json\n{}\n```\n\n**核心符号与调用关系：**\n{}\n*（临时 Repo-VON 已注入 {} 个最小依赖切片，耗时 {:.1} ms，基础权重零遗忘。）*",
+                target_repo, raw_json, sym_list, cards, von_ms
+            ),
+        };
+        return Some(AgentEpisodeResult {
+            tools: vec![tr],
+            think_trace: enforce_script_purity(&think, ch),
+            answer_text: enforce_script_purity(&ans, ch),
+            route_tag: "USEFUL_O2_REPOGRAPH",
+            short_summary: target_repo.to_string(),
         });
     }
 

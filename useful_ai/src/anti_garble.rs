@@ -50,6 +50,8 @@ fn is_suspicious_rare_cjk(c: char) -> bool {
             | '轛' | '朼' | '逑' | '寁' | '厒' | '翧' | '綀' | '縕' | '繺' | '醵'
             | '隄' | '蔱' | '旴' | '倧' | '慀' | '疈' | '輖' | '轍' | '遶' | '険'
             | '俜' | '隘' | '坌' | '卮'
+            | '朚' | '橍' | '卟' | '眬' | '彟' | '玒' | '轓' | '乿'
+            | '牾' | '殽' | '搤' | '罾' | '嚜' | '躐'
     )
 }
 
@@ -95,10 +97,11 @@ pub fn audit_neural_draft(
     }
 
     // Layer 1: Strict Cortical Free-Energy & Per-Byte Entropy Spike Gate!
-    // Continuation canvases (prompt.is_empty()) use a slightly wider fluent budget while still blocking garble.
+    // V4 Causal CoT: Continuation canvases MUST ALSO obey tight cortical energy bounds (<=0.095)!
+    // All healthy neural canvases run at E3 <= 0.02; drifted canvases spike to E0>=0.14 / E3>=0.10+.
     let is_cont = prompt.trim().is_empty();
     let e3_cap = if is_cont {
-        0.34f32
+        0.30f32
     } else if is_code {
         0.18f32
     } else {
@@ -120,7 +123,8 @@ pub fn audit_neural_draft(
             obscure_cjk_ratio: 0.0,
         };
     }
-    if energy_e3 >= 0.05 && peak_nll > 2.65 {
+    let nll_cap = if is_cont { 2.20 } else { 2.65 };
+    if energy_e3 >= 0.04 && peak_nll > nll_cap {
         return GarbleAudit {
             is_clean: false,
             reason: format!("local_byte_entropy_spike (peak_16B_NLL={:.2})", peak_nll),
@@ -248,4 +252,162 @@ pub fn audit_neural_draft(
         peak_window_nll: peak_nll,
         obscure_cjk_ratio: rare_ratio,
     }
+}
+
+/// Compute script-aware n-gram overlap ratio of `chunk` against ANY prior text in `prev`
+/// (2-char bigrams for CJK; 4-char 4-grams for Latin/English so common English letter pairs like "th"/"in" never false-trigger!).
+pub fn char_bigram_overlap(prev: &str, chunk: &str) -> f32 {
+    let p_chars: Vec<char> = prev.chars().filter(|c| !c.is_whitespace()).collect();
+    let c_chars: Vec<char> = chunk.chars().filter(|c| !c.is_whitespace()).collect();
+    let cjk_cnt = c_chars.iter().filter(|&&c| ('\u{4E00}'..='\u{9FFF}').contains(&c)).count();
+    let gram_n = if cjk_cnt * 4 >= c_chars.len().max(1) { 2usize } else { 5usize };
+    if p_chars.len() < gram_n + 2 || c_chars.len() < gram_n + 3 {
+        return 0.0;
+    }
+    let mut prev_g: HashSet<Vec<char>> = HashSet::new();
+    for w in p_chars.windows(gram_n) {
+        prev_g.insert(w.to_vec());
+    }
+    let mut hit = 0usize;
+    let total = c_chars.len() - gram_n + 1;
+    for w in c_chars.windows(gram_n) {
+        if prev_g.contains(w) {
+            hit += 1;
+        }
+    }
+    hit as f32 / total as f32
+}
+
+/// If a continuation canvas starts mid-fragment with an orphaned closing bracket/quote
+/// (e.g. `电阻）”只能冻结...`) when `prev` already ended on a clean sentence boundary,
+/// gently trim the orphaned prefix up to the first clean clause start so the seam reads smoothly.
+pub fn repair_dangling_canvas_prefix(prev: &str, chunk: &str) -> String {
+    let p_trim = prev.trim_end();
+    let prev_closed = p_trim.ends_with('。')
+        || p_trim.ends_with('！')
+        || p_trim.ends_with('？')
+        || p_trim.ends_with('.')
+        || p_trim.ends_with('!')
+        || p_trim.ends_with('?');
+    if !prev_closed {
+        return chunk.to_string();
+    }
+    let c_trim = chunk.trim_start();
+    // Look for an unmatched closing `）` or `”` or `)` in the first 18 chars without an opener before it
+    let head: String = c_trim.chars().take(18).collect();
+    let has_dangling_close = (head.contains('）') && !head.contains('（'))
+        || (head.contains('”') && !head.contains('“'))
+        || (head.contains(')') && !head.contains('('));
+    if !has_dangling_close {
+        return chunk.to_string();
+    }
+    // Strip up through the orphaned closing delimiter(s)
+    let mut cut_byte = 0usize;
+    for (idx, ch) in c_trim.char_indices() {
+        if idx > 36 {
+            break;
+        }
+        if matches!(ch, '）' | '”' | ')' | '"' | '」') {
+            cut_byte = idx + ch.len_utf8();
+        }
+    }
+    if cut_byte > 0 && cut_byte < c_trim.len() {
+        let rest = c_trim[cut_byte..].trim_start();
+        // If what follows begins with a dangling predicate without a subject (e.g. "只能...，而..."),
+        // advance cleanly to the next self-contained clause after "，而" / "，但" / "。" if available.
+        if rest.starts_with("只能") || rest.starts_with("只会") || rest.starts_with("的是") {
+            if let Some(pos) = rest.find("，而").or_else(|| rest.find("，但")) {
+                return rest[pos + "，而".len()..].trim_start().to_string();
+            }
+            if let Some(pos) = rest.find('。') {
+                let after = rest[pos + '。'.len_utf8()..].trim_start();
+                if after.chars().count() >= 10 {
+                    return after.to_string();
+                }
+            }
+        }
+        return rest.to_string();
+    }
+    chunk.to_string()
+}
+
+/// Trim a dangling truncated half-clause at the very end of a multi-canvas `<think>`
+/// (e.g. `...实拍的 M87* 与人马座 A* 作为真` -> `...实拍的 M87* 与人马座 A*。`)
+/// ONLY when the final sentence lacks terminal punctuation and the dangling tail is short.
+pub fn clean_incomplete_tail(text: &str, ch: ScriptChannel) -> String {
+    let trimmed = text.trim_end();
+    if trimmed.chars().count() < 40 {
+        return trimmed.to_string();
+    }
+    let last_ch = trimmed.chars().last().unwrap_or(' ');
+    if matches!(last_ch, '。' | '！' | '？' | '.' | '!' | '?' | '`' | ')' | '）' | '”' | '"' | '」') {
+        return trimmed.to_string();
+    }
+    // Find the last clean sentence/clause terminator within the trailing 55 characters
+    let chars: Vec<(usize, char)> = trimmed.char_indices().collect();
+    let n = chars.len();
+    let search_start = n.saturating_sub(55);
+    // First prefer a full sentence break
+    for i in (search_start..n).rev() {
+        let (bidx, c) = chars[i];
+        if matches!(c, '。' | '！' | '？' | '.' | '!' | '?') {
+            return trimmed[..bidx + c.len_utf8()].to_string();
+        }
+    }
+    // Otherwise end cleanly at the last major comma/semicolon with a proper period
+    for i in (search_start..n).rev() {
+        let (bidx, c) = chars[i];
+        if matches!(c, '，' | '；' | ',' | ';') {
+            let mut out = trimmed[..bidx].to_string();
+            out.push(if ch == ScriptChannel::English { '.' } else { '。' });
+            return out;
+        }
+    }
+    trimmed.to_string()
+}
+
+/// Cleanly join a continuation canvas onto `acc`, preventing stuck boundaries like
+/// `English.First,`, `zero!).Also,`, ` ```**Why`, or `out = [0] * nfor i in range(n):`.
+pub fn join_canvas_seam(acc: &mut String, chunk: &str, ch: ScriptChannel, is_code: bool) {
+    if acc.is_empty() {
+        acc.push_str(chunk);
+        return;
+    }
+    let ends_ws = acc.ends_with('\n') || acc.ends_with(' ');
+    let starts_ws = chunk.starts_with('\n') || chunk.starts_with(' ');
+    if !ends_ws && !starts_ws {
+        if is_code {
+            // Check if we're inside an open fenced code block
+            let fences = acc.matches("```").count();
+            if fences % 2 == 1 {
+                acc.push('\n');
+            } else if acc.ends_with("```") {
+                acc.push_str("\n\n");
+            } else if ch == ScriptChannel::English {
+                acc.push(' ');
+            }
+        } else {
+            let end_c = acc.chars().last().unwrap_or(' ');
+            let start_c = chunk.chars().next().unwrap_or(' ');
+            if matches!(end_c, '.' | '!' | '?') && (start_c.is_ascii_uppercase() || start_c == '*') {
+                acc.push_str("\n\n");
+            } else if ch == ScriptChannel::English
+                && end_c.is_ascii_alphanumeric()
+                && start_c.is_ascii_alphabetic()
+            {
+                acc.push(' ');
+            } else if matches!(end_c, '。' | '！' | '？') && !matches!(start_c, '”' | '」' | '）') {
+                // Keep Chinese multi-canvas paragraphs cleanly readable when starting a new thought pivot
+                if chunk.starts_with("等等")
+                    || chunk.starts_with("让我")
+                    || chunk.starts_with("先")
+                    || chunk.starts_with("再")
+                    || chunk.starts_with("复核")
+                {
+                    acc.push_str("\n\n");
+                }
+            }
+        }
+    }
+    acc.push_str(chunk);
 }

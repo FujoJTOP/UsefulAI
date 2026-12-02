@@ -32,6 +32,8 @@ pub mod higher_math_cas;
 #[cfg(feature = "useful2")]
 pub mod aa_reasoner;
 #[cfg(feature = "useful2")]
+pub mod repo_graph;
+#[cfg(feature = "useful2")]
 pub mod iq_reasoner;
 #[cfg(feature = "useful2")]
 pub mod agi_plan;

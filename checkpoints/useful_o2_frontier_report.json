@@ -1,0 +1,129 @@
+{
+  "version": "Useful AI O2-Apex Phase C (UseQ-FrontierLab: Lean 4.36 + Z3 5.4 + Native Hunter + 8-Island AlphaEvolve)",
+  "lean4_binary": "C:\\Users\\hooya\\.elan\\bin\\lean.exe",
+  "lean4_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "formal_theorems_proved": 8,
+  "formal_theorems_total": 8,
+  "all_zero_sorry": true,
+  "theorems": [
+    {
+      "name": "sum_first_n_odds_eq_n_sq",
+      "verifier": "Lean 4.36.0",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 1,
+      "elapsed_ms": 1131.9,
+      "summary": "forall n : Nat, sum_{k=0}^{n-1} (2k+1) = n^2 -> Lean 4 kernel verified (exit 0, 0 sorry)"
+    },
+    {
+      "name": "gauss_triangular_sum",
+      "verifier": "Lean 4.36.0",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 1081.7,
+      "summary": "forall n : Nat, 2 * sum_{k=0}^n k = n * (n + 1) -> Lean 4 kernel verified (exit 0, 0 sorry)"
+    },
+    {
+      "name": "am_gm_quadratic_int",
+      "verifier": "Lean 4.36.0",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 1187.9,
+      "summary": "forall a b : Int, 2ab <= a^2 + b^2 -> Lean 4 kernel verified (exit 0, 0 sorry)"
+    },
+    {
+      "name": "cauchy_schwarz_2d_int",
+      "verifier": "Lean 4.36.0",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 1193.6,
+      "summary": "forall a b c d : Int, (ac + bd)^2 <= (a^2 + b^2)(c^2 + d^2) -> Lean 4 kernel verified (exit 0, 0 sorry)"
+    },
+    {
+      "name": "cyclic_sq_ge_pairwise_prod",
+      "verifier": "Lean 4.36.0",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 1091.7,
+      "summary": "forall a b c : Int, ab + bc + ca <= a^2 + b^2 + c^2 -> Lean 4 kernel verified (exit 0, 0 sorry)"
+    },
+    {
+      "name": "cauchy_schwarz_3d_real",
+      "verifier": "Z3 5.4.1",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 67.1,
+      "summary": "forall a..f in R, (ad+be+cf)^2 <= (a^2+b^2+c^2)(d^2+e^2+f^2) -> Z3 check(Not(P)) = unsat"
+    },
+    {
+      "name": "schur_degree3_real",
+      "verifier": "Z3 5.4.1",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 12.6,
+      "summary": "forall x,y,z >= 0, x(x-y)(x-z)+y(y-x)(y-z)+z(z-x)(z-y) >= 0 -> Z3 check(Not(P)) = unsat"
+    },
+    {
+      "name": "nesbitt_inequality_real",
+      "verifier": "Z3 5.4.1",
+      "verified": true,
+      "zero_sorry": true,
+      "backtracks": 0,
+      "elapsed_ms": 24.0,
+      "summary": "forall a,b,c > 0, a/(b+c) + b/(c+a) + c/(a+b) >= 3/2 -> Z3 check(Not(P)) = unsat"
+    }
+  ],
+  "hunter_results": [
+    {
+      "conjecture": "Goldbach Conjecture (4..=200000)",
+      "status": "STRESS_VERIFIED",
+      "cases_tested": 99999,
+      "witness": "0 counterexamples across 99,999 even integers",
+      "elapsed_ms": 0.8
+    },
+    {
+      "conjecture": "Fermat Primality Conjecture (2^(2^n)+1)",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "cases_tested": 320,
+      "witness": "n=5: F_5 = 4294967297 = 641 * 6700417",
+      "elapsed_ms": 0.0
+    },
+    {
+      "conjecture": "Euler Sum of Powers Conjecture (k=5)",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "cases_tested": 496232,
+      "witness": "27^5 + 84^5 + 110^5 + 133^5 = 144^5 (61917364224)",
+      "elapsed_ms": 4.8
+    }
+  ],
+  "alpha_evolve": {
+    "problem": "1.58-bit Ternary Block-Quantization Optimal Scale Discovery (Heavy-Tailed Neural Weights)",
+    "islands": 8,
+    "generations": 30,
+    "candidates_evaluated": 248,
+    "baseline_name": "Standard BitNet b1.58 absmean (s = mean|w|, thresh = 0.5*s)",
+    "baseline_val_mse": 0.003406770461113149,
+    "evolved_formula": "s0 = 1.121*mean(|clip(w,5.69*rms)|) + 0.486*rms_clip; refine 4x via LS s=mean(|w|: |w|>=0.499*s)",
+    "evolved_val_mse": 0.0027748360116894074,
+    "mse_improvement_pct": 18.5,
+    "snr_gain_db": 0.89,
+    "elapsed_s": 0.03
+  },
+  "plastic_cols_committed": [
+    356,
+    357
+  ],
+  "plastic_absorb_wall_s": 9.9,
+  "anchor_before": 8,
+  "anchor_after": 8,
+  "anchor_total": 8,
+  "zero_forgetting_verified": true,
+  "total_wall_s": 33.5,
+  "sla_25min_passed": true
+}

@@ -173,3 +173,18 @@ required-features = ["useful2"]
 name = "useful_o1_metalab"
 path = "src/bin/useful_o1_metalab.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_swe_architect"
+path = "src/bin/useful_swe_architect.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_o1_grpo"
+path = "src/bin/useful_o1_grpo.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_frontier_lab"
+path = "src/bin/useful_frontier_lab.rs"
+required-features = ["useful2"]

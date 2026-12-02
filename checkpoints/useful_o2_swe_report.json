@@ -1,0 +1,24 @@
+{
+  "engine": "UseQ-SWE-Architect + UseQ-RepoGraph Omega (Proposal 19 Phase A2)",
+  "project_root": "d:/math/useful_o2_swe_demo",
+  "files_generated": 10,
+  "total_loc": 2701,
+  "symbols_indexed": 135,
+  "call_edges_indexed": 217,
+  "cargo_check_ok": true,
+  "cargo_test_ok": true,
+  "tests_passed_summary": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+  "bugfix_before_pass": false,
+  "bugfix_after_pass": true,
+  "bugfix_root_cause_file": "ledger/fee.py",
+  "bugfix_call_chain": [
+    "test_settlement_conservation",
+    "settle_transfer",
+    "compute_fee_cents",
+    "credit",
+    "debit"
+  ],
+  "ephemeral_repo_von_cards": 6,
+  "ephemeral_repo_von_ms": 41.2,
+  "elapsed_s": 13.7
+}

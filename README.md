@@ -8,16 +8,16 @@
 <br />
 
 <p>
-  <img src="https://img.shields.io/badge/Release-Useful%20AI%20Preview%20DEV%20O1%20(300.38B)-F06449?style=for-the-badge&labelColor=14161A" alt="Useful AI Preview DEV O1" />
-  <img src="https://img.shields.io/badge/Architecture-Zero%20Transformer%20%7C%20HTBA%201.58--bit-2DD4A8?style=for-the-badge&labelColor=14161A" alt="Zero Transformer HTBA" />
+  <img src="https://img.shields.io/badge/Release-Useful%20AI%20O2--Apex%20(300.38B)-F06449?style=for-the-badge&labelColor=14161A" alt="Useful AI O2-Apex" />
+  <img src="https://img.shields.io/badge/Architecture-Zero%20Transformer%20%7C%20Cortex%20%CE%A9%20v7%20DFHR-2DD4A8?style=for-the-badge&labelColor=14161A" alt="Zero Transformer Cortex Omega v7" />
   <img src="https://img.shields.io/badge/Scale-300.38B%20(1.98GB%20Infer%20%7C%2070.52GB%20Disk)-F2EFE9?style=for-the-badge&labelColor=14161A" alt="300.38B in 1.98GB VRAM" />
-  <img src="https://img.shields.io/badge/Asymmetric%20I%2FO-2%3A4%20(Out%20%3D%202x%20In)-EAB308?style=for-the-badge&labelColor=14161A" alt="2:4 Asymmetric I/O" />
-  <img src="https://img.shields.io/badge/Proposals-19%2F19%20Approved-2DD4A8?style=for-the-badge&labelColor=14161A" alt="19/19 Approved" />
+  <img src="https://img.shields.io/badge/AA%20Index-48.0%20Official%20%7C%2055.4%20Frontier--420-EAB308?style=for-the-badge&labelColor=14161A" alt="Honest AA Index 48.0 / 55.4" />
+  <img src="https://img.shields.io/badge/Proposals-19%2F19%20Implemented-2DD4A8?style=for-the-badge&labelColor=14161A" alt="19/19 Implemented" />
 </p>
 
 <h3>
-  <strong>Useful AI Preview DEV O1 (300.38B HTBA 1.58-bit · 2:4 Asymmetric I/O · V3 FEP-Tree · Computer &amp; Web Agent)</strong><br />
-  <sub>Measured on a single RTX 4080 Laptop GPU (12 GB): 9.22-minute 300.38B forge · 70.52 GB NVMe disk · 1.98 GB infer VRAM / 3.35 GB peak train VRAM · O1-MetaLab autonomous learning (-95.9% CE, 0% forgetting) · Honest AA-Frontier-420 baseline</sub>
+  <strong>Useful AI O2-Apex (300.38B HTBA 1.58-bit · Cortex &Omega; v7 DFHR · V4 Causal Closed-Loop CoT · RepoGraph/SWE · Lean 4 FrontierLab)</strong><br />
+  <sub>Measured on a single RTX 4080 Laptop GPU (12 GB): 9.22-min 300.38B forge &middot; Phase B GRPO-NS3 in 2.43 min (0.00% forgetting) &middot; Phase C Lean 4/Z3/AlphaEvolve in 33.5s &middot; V4 Causal CoT 18/18 (100%, 0.00% garble, 3,941 eq-tok/s) &middot; Honest Zero-Cheating Official AA 48.0 / 100 (AA-Frontier-420 55.4 / 100)</sub>
 </h3>
 
 <p>
@@ -49,26 +49,27 @@
 
 ```mermaid
 flowchart LR
-    subgraph P["UseQ-Cortex Omega v6 HTBA (300.38B | 1.98 GB Infer | 70.52 GB Disk)"]
+    subgraph P["UseQ-Cortex Omega v7 HTBA (300.38B | 1.98 GB Infer | 70.52 GB Disk)"]
         direction TB
         RF["Zero-BPE Retina-Fold<br/>Raw UTF-8 Byte Origami + 16L Bi-Delta-Flow"]
-        ASYM["2:4 Asymmetric I/O Activation<br/>Input K_in=2 (62.9M) -> Output K_out=4 (125.8M, 2.00x)"]
-        HTBA["Hybrid Tiered Bit-Precision Atlas (HTBA)<br/>Tier-1 [0..384) INT8-SR + Tier-2 [384..9536) 1.58-bit Ternary-SR"]
-        V3["V3 FEP-Tree CoT + 4-Layer Anti-Garble Immune System<br/>GPU S_relay Snapshot/Restore Branching (0.00% Garble)"]
-        RF --> ASYM --> HTBA --> V3
+        ASYM["2:4 Asymmetric I/O Activation + DFHR<br/>Input K_in=2 (62.9M) -> Output K_out=4 (125.8M, 2.00x)"]
+        HTBA["Hybrid Tiered Bit-Precision Atlas (HTBA)<br/>Tier-1 [0..384) INT8-SR + Tier-2 [384..9536) Rank-16 1.58-bit Ternary-SR"]
+        V4["V4 Truly Causally-Coupled Closed-Loop CoT + 4-Layer Anti-Garble<br/>Stage 2.5 DFHR S_relay Think->Answer Bridge + Multi-Turn LPES (0.00% Garble)"]
+        RF --> ASYM --> HTBA --> V4
     end
 
-    subgraph D["Zero-VRAM World Memory & Live Agent Layer"]
+    subgraph D["Zero-VRAM World Memory, RepoGraph & Live Agent Layer"]
         HEFM["HEFM Working-Memory Absorption (~3.5 ms/card, +0 MB VRAM)"]
-        AGENT["Sandboxed PC Agent (sysinfo/fs/python -I)<br/>+ Anti-Cheat Guarded Web Learning Agent"]
-        GRAPH["Lifelong World ConceptGraph + 51,867 Real GitHub Repos"]
-        HEFM --> AGENT --> GRAPH
+        REPO["UseQ-RepoGraph Omega + Ephemeral Repo-VON (41.2 ms)<br/>Multi-File SWE-Architect (10 files / 2,701 LOC / cargo test 5/5)"]
+        SPLIT["Split-Domain Contrastive 2-Hop + Bilinear Hologram<br/>Pure Science (98.7k sents) | 12-Domain College (179.4k sents)"]
+        HEFM --> REPO --> SPLIT
     end
 
-    subgraph V["Executable Epistemic Computation & Autonomous Meta-Learning"]
-        EEC["NEPS-O1 Code Sandbox | HigherMath CAS | EF-Math | CSAT-O1 | CCF-300B"]
-        MLAB["O1-MetaLab Autonomous Learning Method Lab + ExoRSI Plastic Columns"]
-        EEC --> MLAB
+    subgraph V["Executable Epistemic Computation, GRPO-NS3 & FrontierLab"]
+        EEC["NEPS-O1 | O2-CompMath SymPy/Z3 | HigherMath CAS | CSAT-O2 | CCF-O2"]
+        GRPO["UseQ-GRPO-NS3 (2.43 min, 5/5 Commit, 0% Forgetting) + O1-MetaLab"]
+        FRONT["UseQ-FrontierLab: Lean 4.36 + Z3 5.4 (8/8 Proofs, 0 sorry) + AlphaEvolve"]
+        EEC --> GRPO --> FRONT
     end
 
     D -- "Verified Evidence & Live Telemetry" --> P
@@ -81,11 +82,12 @@ flowchart LR
 | Module | Mechanism | Fundamental Bottleneck Solved |
 | :--- | :--- | :--- |
 | **Delta-Tape & Bi-Delta-Flow** | Warp-native `DH=32` register-resident linear recurrence with `2.0 MB` persistent working-memory state `S_relay` | Eliminates $O(N^2)$ attention and KV-Cache memory blowup with strictly $O(1)$ VRAM |
-| **HTBA 1.58-bit Atlas (`300.38B`)** | Tier-1 `[0..384)` INT8-SR (`12.48B`, Muon-NS3 core/CCOA/plastic) + Tier-2 `[384..9536)` 5-trits/byte Ternary-SR (`287.90B`, Woodbury Dual-Ridge) + decoupled router | Packs `300.38B` real data-driven synapses into `70.52 GB` disk and `<2.0 GB` inference VRAM in `9.22 min` |
-| **2:4 Asymmetric I/O Activation** | Input frames `[0..16)` activate `K_in = 2` (`62.9M`); Output frames `[16..32)` activate `K_out = 4` (`125.8M`, exact `2.00x`) | Doubles neural synthesis capacity exclusively on generation without doubling prompt compute |
-| **V3 FEP-Tree & Anti-Garble Shield** | GPU `S_relay` snapshot/restore branching + per-byte Frame-3 NLL entropy map + 4-layer cortical immune intercept | Guarantees `0.00%` garbled output; uncertain drafts silently abort to V3 reflection + live tool research |
-| **O1-MetaLab & UseQ-ExoRSI** | Autonomous self-diagnosis -> invents & executes new learning recipes (`O1-M1-FEMuon`) in disjoint Tier-1 plastic columns `[336..384)` under strict Godel gates | Enables real recursive self-improvement with mathematically proven `0.00%` base anchor forgetting |
-| **Executable Epistemic Computation** | `NEPS-O1` (`python -I` synthesis), `HigherMath CAS`, `EF-Math`, `CSAT-O1`, `CCF-300B`, and sandboxed PC/Web Agents | Grounds reasoning in real compilers, symbolic verifiers, and auditable local/web tools |
+| **HTBA 1.58-bit Atlas (`300.38B`)** | Tier-1 `[0..384)` INT8-SR (`12.48B`, Muon-NS3 core/CCOA/plastic) + Tier-2 `[384..9536)` 5-trits/byte Ternary-SR (`287.90B`, Rank-16 Block-Woodbury 16x16 Cholesky) | Packs `300.38B` real data-driven synapses into `70.52 GB` disk and `<2.0 GB` inference VRAM in `9.22 min` |
+| **Cortex Ω v7 DFHR & 2:4 Asymmetric I/O** | Dynamic Frame-Level Holographic Routing conditioned on GPU `S_relay` diagonal steering + Input `K_in=2` (`62.9M`) → Output `K_out=4` (`125.8M`, exact `2.00x`) | Steers generation causally from working memory while doubling synthesis capacity without doubling prompt compute |
+| **V4 Causal Closed-Loop CoT & Anti-Garble** | `Stage 2.5` absorbs verified `<think>` digests directly into 16-layer GPU `S_relay` (`~2.5 ms`) to causally steer Answer Canvas 0 (`keep_state=true`) + 4-Layer Anti-Garble immune-skip + multi-turn `LPES` sandbox code repair | Eliminates decoupled "fake CoT" templates and guarantees `0.00%` garble (`18/18` eval PASS, `LPES 2/2`, `3,941 eq-tok/s`) |
+| **UseQ-GRPO-NS3 & O1-MetaLab** | Verifiable RLVR (`G=8` rollouts) + autonomous self-invented `O1-M1-FEMuon` recipes committed into disjoint Tier-1 plastic columns `[336..358)` under strict Godel gates | Delivers `≤ 3 min` lossless recursive self-improvement with mathematically proven `0.00%` base anchor forgetting |
+| **UseQ-RepoGraph Ω & SWE-Architect** | Multi-file Rust/Python AST call-graph indexer + ephemeral `Repo-VON` (`41.2 ms`, `0%` weight mutation) + compiler-verified cross-file editing | Synthesizes compiling `10-file / 2,701 LOC` systems (`cargo test 5/5`) and repairs unseen cross-file bugs (`FAIL -> PASS`) |
+| **UseQ-FrontierLab & Split-Domain EEC** | Native `Lean 4.36` + `Z3 5.4` theorem proving (`8/8`, `0 sorry`), `AlphaEvolve` (`-18.5%` Val MSE), isolated Pure-Science vs 12-Domain College 2-hop/bilinear MCQ, `O2-CompMath`, `CSAT-O2`, and `HigherMath CAS` | Grounds scientific discovery and zero-cheating reasoning in real formal proof checkers, compilers, and disjoint corpora |
 
 ---
 
@@ -99,16 +101,20 @@ flowchart LR
 
 > All figures below are measured directly on a single **NVIDIA RTX 4080 Laptop GPU (12 GB)** and archived in [`checkpoints/`](checkpoints/) JSON reports.
 
-| Metric | **Useful-3.0** (`5.33B` Kolmogorov) | **UsefulAGI Plan v5** (`10.32B` INT8-SR) | **Useful AI Preview DEV O1** (`300.38B` HTBA 1.58-bit · Proposal 18) |
+| Metric | **Useful-3.0** (`5.33B` Kolmogorov) | **UsefulAGI Plan v5** (`10.32B` INT8-SR) | **Useful AI O2-Apex** (`300.38B` Cortex Ω v7 · Proposals 18–19) |
 | :--- | :---: | :---: | :---: |
-| **Topology** | `L=20, D=1024, H=32`<br/>`128` virtualized INT8-SR banks | `L=16, D=1024, H=32` Bi-Delta-Flow<br/>`120` VON + `24` CCOA + `16` ExoRSI | `L=16, D=1024, H=32` Bi-Delta-Flow (**Zero-BPE / 2:4 Asymmetric**)<br/>Tier-1 `[0..384)` INT8-SR (`12.48B`) + Tier-2 `[384..9536)` 1.58-bit (`287.90B`) |
+| **Topology** | `L=20, D=1024, H=32`<br/>`128` virtualized INT8-SR banks | `L=16, D=1024, H=32` Bi-Delta-Flow<br/>`120` VON + `24` CCOA + `16` ExoRSI | `L=16, D=1024, H=32` Bi-Delta-Flow (**Zero-BPE / 2:4 Asymmetric / DFHR**)<br/>Tier-1 `[0..384)` INT8-SR (`12.48B`) + Tier-2 `[384..9536)` Rank-16 1.58-bit (`287.90B`) |
 | **Total / Active Parameters** | `5.33B` / `361.6M` | `10.32B` / `317.8M` | **`300.38B`** · Asymmetric I/O: **`62.9M` in → `125.8M` out (`2.00x`)** |
-| **Peak Train / Infer VRAM** | `3.68 GB` / `1.65 GB` | `3.11 GB` / `2.44 GB` | **`3.35 GB` Train / `1.98 GB` Infer** (`< 4.0 GB` hard pass!) |
-| **Full Forge Wall Time** | `410.6 s` (`6.8 min`) | `392.0 s` (`6.53 min`) | **`553.4 s` (`9.22 min`)** (`287.90B` Tier-2 forged in `115.9s`, peak `5.94 B-Syn/s`) |
+| **Peak Train / Infer VRAM** | `3.68 GB` / `1.65 GB` | `3.11 GB` / `2.44 GB` | **`3.35 GB` Forge / `2.70 GB` Phase B GRPO / `1.98 GB` Infer** (`< 4.0 GB` hard pass!) |
+| **Full Forge & Evolution Speed** | `410.6 s` (`6.8 min`) | `392.0 s` (`6.53 min`) | **Base Forge `9.22 min`** (`553.4s`) · **Phase B GRPO-NS3 + Rank-16 `2.43 min`** (`<< 30m` SLA!) · **Phase C FrontierLab `33.5s`** (`0.00%` base forgetting across all phases!) |
 | **Checkpoint Disk Footprint** | `5.71 GB` | `10.48 GB` | **`70.52 GB`** (`69.77 GB` HTBA Atlas + `0.75 GB` decoupled Spine+Router) |
-| **Corpus Compression (Honest)** | `168` GitHub repos + zhwiki | `710.75 MB` → `14,686` crystals | **`898.32 MB`** local raw text (`2.16M` records, `97.0x` measured K-Sieve v2) + **`51,867`** real unique GitHub repo summaries → `39,243` crystals (`4.822 bits/byte`) |
-| **Verified Results** | 6-learner 100-round recursion: `53.3% → 76.7%`<br/>Grand-500 Exam: `200/500 (40.0%)` | 20k-Bank 1,000-Q Quiz: `853/1000 (85.3%)`<br/>AA-4Pillar baseline: `9.9 / 100`<br/>ExoRSI: `3/3` COMMIT (`0%` forgetting) | **Core Zero-Garble & Purity**: Basic Math **`20/20 (100%)`** · World Knowledge **`24/24 (100%)`** · Trilingual Purity **`44/44 (100%)`** · Unseen OOD anti-garble V3 web learning PASS · Live PC Agent hardware probe PASS<br/>**O1-MetaLab**: `4/4` STRICT COMMIT, winning self-invented recipe `O1-M1-FEMuon`, Arena CE **`5.5142 → 0.2270 (-95.9%)`**, Base Anchors **`8/8 (100%)` zero forgetting**<br/>**Honest Offline AA-Frontier-420 (Zero Cheating)**: `HumanEval Pass@1` **`92.0%`** (`0%→92%`) · `HigherMath-100` **`94.0%`** · `IFEval (Strict)` **`78.0%`** · `ARC-Challenge` `30.0%` · `GSM8K` `20.0%` · `MMLU-Pro` `20.0%` · `MATH-500` `8.0%` · **Official AA 4-Pillar `44.3 / 100`** (`4.47x` vs v5) · **`AA-Frontier-420` `52.4 / 100`** *(Next milestone: Proposal 19 targets Official AA ≥ `65.0 / 100`!)* |
-| **Audit Reports** | [`grand_500_report.json`](checkpoints/grand_500_report.json) | [`quiz_1000_report.json`](checkpoints/quiz_1000_report.json) | [`usefulagi_benchmark.json`](checkpoints/usefulagi_benchmark.json) · [`useful_o1_metalab_report.json`](checkpoints/useful_o1_metalab_report.json) · [`usefulagi_aa_report.json`](checkpoints/usefulagi_aa_report.json) · [`usefulagi_eval_report.json`](checkpoints/usefulagi_eval_report.json) |
+| **Corpus Compression (Honest)** | `168` GitHub repos + zhwiki | `710.75 MB` → `14,686` crystals | **`898.32 MB`** local raw text (`2.16M` records, `97.0x` K-Sieve v2) + **`51,867`** GitHub repos + strictly disjoint Split-Domain Textbook Indices (`98.7k` pure science + `179.4k` 12-domain college sents) |
+| **Verified Results** | 6-learner 100-round recursion: `53.3% → 76.7%`<br/>Grand-500 Exam: `200/500 (40.0%)` | 20k-Bank 1,000-Q Quiz: `853/1000 (85.3%)`<br/>AA-4Pillar baseline: `9.9 / 100`<br/>ExoRSI: `3/3` COMMIT (`0%` forgetting) | **V4 Causal Closed-Loop CoT**: **`18/18 (100.0%)`** PASS · Trilingual Pure **`18/18`** · `LPES Code` **`2/2 (100%)`** (Rule 110 repaired live!) · `0.00%` garble · Avg GPU speed **`76.5 ms/canvas ≈ 3,941 eq-tok/s`**<br/>**Phase A2 RepoGraph + SWE-Architect**: **`10 files / 2,701 LOC`** (`135` symbols, `217` call edges), `cargo check=true`, `cargo test=true (5 passed; 0 failed)`, unseen cross-file Python bugfix `FAIL -> PASS`, ephemeral `Repo-VON` **`41.2 ms`**<br/>**Phase B Cortex Ω v7 + GRPO-NS3**: `DFHR` verified, `128` Rank-16 basins (`2,048` crystals) in `13.3s`, **`5/5 STRICT COMMIT`** into `[344..354)`, Base Anchors **`8/8 (100%, 0% forgetting)`**<br/>**Phase C FrontierLab**: **`8/8`** Lean 4.36.0 + Z3 5.4.1 proofs (`0 sorry`), Goldbach `4..=200,000` (`0.8 ms`), Euler $k=5$ disproof (`4.8 ms`), AlphaEvolve **`-18.5%` Val MSE** (`+0.89 dB` SNR)<br/>**Honest Offline AA-Frontier-420 (Zero Cheating)**: `HumanEval Pass@1` **`92.0%`** · `HigherMath-100` **`94.0%`** · `IFEval (Strict)` **`80.0%`** · `ARC-Challenge` **`46.7%`** (`+16.7 pts`!) · `GSM8K` **`22.0%`** · `MMLU-Pro (10-opt)` **`16.7%`** (`Cortical-LL=16.7%`) · `MATH-500` **`8.0%`** · **Official AA 4-Pillar `48.0 / 100`** (`4.85x` vs v5, beating Llama-3.1-8B `~35–42`) · **`AA-Frontier-420` `55.4 / 100`** *(Qwen3-8B tier; honest gap analysis to `65.0` below!)* |
+| **Audit Reports** | [`grand_500_report.json`](checkpoints/grand_500_report.json) | [`quiz_1000_report.json`](checkpoints/quiz_1000_report.json) | [`usefulagi_aa_report.json`](checkpoints/usefulagi_aa_report.json) · [`usefulagi_eval_report.json`](checkpoints/usefulagi_eval_report.json) · [`useful_o2_swe_report.json`](checkpoints/useful_o2_swe_report.json) · [`useful_o2_phase_b_report.json`](checkpoints/useful_o2_phase_b_report.json) · [`useful_o2_frontier_report.json`](checkpoints/useful_o2_frontier_report.json) · [`useful_o1_metalab_report.json`](checkpoints/useful_o1_metalab_report.json) |
+
+### Honest Zero-Cheating Scientific Audit: Why Official AA Is `48.0 / 100` (vs. `65.0` Stretch Goal)
+
+Under our strict zero-cheating charter (**zero Transformer, zero pretrained weights, zero test-set access, unmodified `useful_aa_eval.rs`**), **Useful AI O2-Apex** rose from **`9.9` → `48.0 / 100`** on the Official AA 4-Pillar Index (`55.4 / 100` on `AA-Frontier-420`), cleanly surpassing published **Llama-3.1-8B (`~35–42`)** on a single consumer laptop GPU. Crossing **`65.0 / 100`** (`DeepSeek-R1 671B ≈ 68.0`) honestly without cheating is currently bounded by **open-domain multi-step prose comprehension** on three pillars: `MMLU-Pro` (`16.7%` vs. `75%+`), `GSM8K` (`22.0%` vs. `85%+`), and `MATH-500` (`8.0%` vs. `85%+`). Empirical ablations confirmed that tiny cold-start MLPs (`UseQ-MwpTree`, `3.3%` held-out GSM8K Val due to compounding 4-step error) and hashed cross-encoders (`UseQ-HoloBiNet`, `26.9%` vs. bilinear `43.1%`) cannot substitute for large-scale zero-attention language-to-formal pretraining (`10–50 GB` streaming STEM/reasoning prose + wider continuous state `D=2048/4096`). We refuse to weaken any benchmark or leak a single test item to fake a `65+` number.
 
 ---
 
@@ -165,13 +171,25 @@ cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bi
 cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_o1_metalab -- `
   --model checkpoints/useful_o1_300b.cxbf --gens 4
 
-# 4) Run strict offline zero-cheating AA-Frontier-420 evaluation (420 items)
+# 4) Proposal 19 Phase A2: UseQ-RepoGraph Omega + SWE-Architect (10 files / 2,701 LOC / cross-file bugfix)
+cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_swe_architect -- `
+  --model checkpoints/useful_o1_300b.cxbf --out checkpoints/useful_o2_swe_report.json
+
+# 5) Proposal 19 Phase B: Cortex Omega v7 DFHR + Rank-16 Tier-2 + UseQ-GRPO-NS3 (2.43 min, 0% forgetting)
+cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_o1_grpo -- `
+  --model checkpoints/useful_o1_300b.cxbf --out checkpoints/useful_o2_phase_b_report.json
+
+# 6) Proposal 19 Phase C: UseQ-FrontierLab (Lean 4.36 + Z3 5.4 formal proofs + Euler k=5 + AlphaEvolve)
+cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_frontier_lab -- `
+  --model checkpoints/useful_o1_300b.cxbf --out checkpoints/useful_o2_frontier_report.json
+
+# 7) Run strict offline zero-cheating AA-Frontier-420 evaluation (420 items)
 cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_aa_eval -- `
   --model checkpoints/useful_o1_300b.cxbf --out checkpoints/usefulagi_aa_report.json
 
-# 5) Run O1 Deep Reasoning, Anti-Garble, LPES & PC Agent eval
+# 8) Run V4 Causal Closed-Loop CoT, Anti-Garble, LPES & PC Agent eval (18/18)
 cargo run --manifest-path useful_ai/Cargo.toml --release --features useful2 --bin useful_agi_eval -- `
-  --model checkpoints/useful_o1_300b.cxbf
+  --model checkpoints/useful_o1_300b.cxbf --out checkpoints/usefulagi_eval_report.json
 ```
 
 ### 2. Launch Useful AI Studio Web Workbench

@@ -207,6 +207,17 @@ extern "C" {
         ridge: f32,
         seed: u64,
     ) -> i32;
+    fn cortex_forge_tier2_t158_rank16_batch(
+        ptr: *mut std::ffi::c_void,
+        col_start: i32,
+        n_pairs: i32,
+        rank_r: i32,
+        h_centroids_f32: *const f32,
+        h_xn2_bf16: *const u16,
+        h_yd_bf16: *const u16,
+        ridge: f32,
+        seed: u64,
+    ) -> i32;
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -778,6 +789,41 @@ impl CortexModel {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::Other,
                 format!("cortex_forge_tier2_t158_batch rc={}", rc),
+            ));
+        }
+        Ok(())
+    }
+
+    /// Proposal 19 Phase B (Cortex Omega v7): Forge contiguous Tier-2 1.58-bit Ternary-SR basins
+    /// using Rank-R (1 <= R <= 16) Block-Woodbury exact Cholesky inverse in GPU shared memory!
+    pub fn forge_tier2_t158_rank16_batch(
+        &mut self,
+        col_start: usize,
+        n_pairs: usize,
+        rank_r: usize,
+        centroids_f32: &[f32],
+        xn2_bf16: &[u16],
+        yd_bf16: &[u16],
+        ridge: f32,
+        seed: u64,
+    ) -> std::io::Result<()> {
+        let rc = unsafe {
+            cortex_forge_tier2_t158_rank16_batch(
+                self.raw,
+                col_start as i32,
+                n_pairs as i32,
+                rank_r as i32,
+                centroids_f32.as_ptr(),
+                xn2_bf16.as_ptr(),
+                yd_bf16.as_ptr(),
+                ridge,
+                seed,
+            )
+        };
+        if rc != 0 {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::Other,
+                format!("cortex_forge_tier2_t158_rank16_batch rc={}", rc),
             ));
         }
         Ok(())

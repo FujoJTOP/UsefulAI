@@ -1260,14 +1260,175 @@ __global__ void k_tier2_woodbury_wd(float* Wd, const __nv_bfloat16* y_delta, con
     Wd[idx] = fmaxf(-clamp_v, fminf(clamp_v, v));
 }
 
-// Useful AI Preview DEV O1: Register-Parallel Thalamus Pre-Router (Scales to 300B–1T+ at <10 KB Shared Mem!)
-//   - Scans ALL E columns in parallel pairs (e, e+1) directly in registers using decoupled d_router!
-//   - Tier-1 [0..t1): Core [0..core_end), Mid [core_end..fc), CCOA [ob..pb), O1-Plastic [pb..t1)
-//   - Tier-2 [t1..E): 4,576 1.58-bit Ternary-SR Knowledge Basins (287.90B)!
+// ============================================================================
+// Proposal 19 Phase B — Cortex Omega v7:
+//   1. DFHR (Dynamic Frame-Level Holographic Routing): projects active 16-layer
+//      Bi-Delta-Flow fast-weight memory `S_relay` diagonal into a unit-normalized
+//      1024-D steering vector `d_relay_diag` (ZERO Attention, ZERO KV-Cache!).
+//   2. Rank-16 Block-Woodbury 1.58-bit Ternary-SR Tier-2 Forge: solves exact
+//      R x R (R <= 16) Cholesky inverse in GPU shared memory per Tier-2 column!
+// ============================================================================
+__global__ void k_project_relay_diag(const float* d_relay_sf, float* d_relay_diag, int L) {
+    int d = threadIdx.x;
+    __shared__ float vals[CX_D];
+    __shared__ float sm[8];
+    float ss = 0.0f;
+    for (int idx = d; idx < CX_D; idx += blockDim.x) {
+        int h = idx / CX_DH;
+        int j = idx % CX_DH;
+        float acc = 0.0f;
+        size_t layer_stride = (size_t)CX_H * CX_DH * CX_DH;
+        for (int l = 0; l < L; ++l) {
+            acc += d_relay_sf[(size_t)l * layer_stride + (size_t)h * CX_DH * CX_DH + (size_t)j * CX_DH + j];
+        }
+        float v = acc / (float)L;
+        vals[idx] = v;
+        ss += v * v;
+    }
+    int lane = threadIdx.x & 31, wid = threadIdx.x >> 5;
+    for (int off = 16; off > 0; off >>= 1) ss += __shfl_down_sync(0xffffffff, ss, off);
+    if (lane == 0) sm[wid] = ss;
+    __syncthreads();
+    if (wid == 0) {
+        ss = (lane < (blockDim.x >> 5)) ? sm[lane] : 0.0f;
+        for (int off = 16; off > 0; off >>= 1) ss += __shfl_down_sync(0xffffffff, ss, off);
+        if (lane == 0) sm[0] = (ss > 1e-8f) ? rsqrtf(ss) : 0.0f;
+    }
+    __syncthreads();
+    float inv = sm[0];
+    for (int idx = d; idx < CX_D; idx += blockDim.x) {
+        d_relay_diag[idx] = vals[idx] * inv;
+    }
+}
+
+__global__ void k_tier2_r16_init_wgu_and_acts(float* Wgu, const __nv_bfloat16* X_n2_r,
+                                              float* A_out, int R, uint64_t seed) {
+    int row = blockIdx.x; // 0..CX_DCOL-1
+    if (row >= CX_DCOL) return;
+    __shared__ float sm_g[8], sm_u[8];
+    float kscale = 1.414f / sqrtf((float)CX_D);
+    size_t off_g = (size_t)(2 * row) * CX_D;
+    size_t off_u = (size_t)(2 * row + 1) * CX_D;
+
+    // 1) Initialize deterministic orthogonal Wgu rows once
+    for (int d = threadIdx.x; d < CX_D; d += blockDim.x) {
+        uint64_t hg = (seed ^ ((off_g + d) * 0x9e3779b97f4a7c15ULL)) * 0xbf58476d1ce4e5b9ULL;
+        uint64_t hu = (seed ^ ((off_u + d) * 0x9e3779b97f4a7c15ULL)) * 0x94d049bb133111ebULL;
+        Wgu[off_g + d] = (((hg >> 40) & 0xFFFFFF) * (1.0f / 8388608.0f) - 1.0f) * kscale;
+        Wgu[off_u + d] = (((hu >> 40) & 0xFFFFFF) * (1.0f / 8388608.0f) - 1.0f) * kscale;
+    }
+    __syncthreads();
+
+    // 2) Compute SwiGLU activation A_out[r, row] for all r in [0..R)
+    int lane = threadIdx.x & 31, wid = threadIdx.x >> 5;
+    for (int r = 0; r < R; ++r) {
+        const __nv_bfloat16* xr = X_n2_r + (size_t)r * CX_D;
+        float acc_g = 0.0f, acc_u = 0.0f;
+        for (int d = threadIdx.x; d < CX_D; d += blockDim.x) {
+            float xv = bf2f(xr[d]);
+            acc_g += Wgu[off_g + d] * xv;
+            acc_u += Wgu[off_u + d] * xv;
+        }
+        for (int off = 16; off > 0; off >>= 1) {
+            acc_g += __shfl_down_sync(0xffffffff, acc_g, off);
+            acc_u += __shfl_down_sync(0xffffffff, acc_u, off);
+        }
+        if (lane == 0) { sm_g[wid] = acc_g; sm_u[wid] = acc_u; }
+        __syncthreads();
+        if (wid == 0) {
+            acc_g = (lane < 8) ? sm_g[lane] : 0.0f;
+            acc_u = (lane < 8) ? sm_u[lane] : 0.0f;
+            for (int off = 16; off > 0; off >>= 1) {
+                acc_g += __shfl_down_sync(0xffffffff, acc_g, off);
+                acc_u += __shfl_down_sync(0xffffffff, acc_u, off);
+            }
+            if (lane == 0) {
+                A_out[r * CX_DCOL + row] = d_silu(acc_g) * acc_u;
+            }
+        }
+        __syncthreads();
+    }
+}
+
+__global__ void k_tier2_r16_cholesky_inv(const float* A, float* G_inv_out, int R, float ridge) {
+    // Single-block exact R x R (R <= 16) Gram matrix + Cholesky inverse in GPU shared memory!
+    __shared__ float G[16][16];
+    __shared__ float L[16][16];
+    __shared__ float Linv[16][16];
+    int tid = threadIdx.x;
+
+    // Form G[i][j] = dot(A[i], A[j]) + ridge * delta_ij
+    if (tid < R * R) {
+        int i = tid / R, j = tid % R;
+        float s = (i == j) ? ridge : 0.0f;
+        const float* ai = A + i * CX_DCOL;
+        const float* aj = A + j * CX_DCOL;
+        for (int h = 0; h < CX_DCOL; ++h) s += ai[h] * aj[h];
+        G[i][j] = s;
+        L[i][j] = 0.0f;
+        Linv[i][j] = 0.0f;
+    }
+    __syncthreads();
+
+    if (tid == 0) {
+        // Cholesky factorization: G = L * L^T
+        for (int i = 0; i < R; ++i) {
+            for (int j = 0; j <= i; ++j) {
+                float s = G[i][j];
+                for (int k = 0; k < j; ++k) s -= L[i][k] * L[j][k];
+                if (i == j) L[i][j] = sqrtf(fmaxf(s, 1e-6f));
+                else        L[i][j] = s / L[j][j];
+            }
+        }
+        // Invert lower triangular L -> Linv
+        for (int i = 0; i < R; ++i) {
+            Linv[i][i] = 1.0f / L[i][i];
+            for (int j = 0; j < i; ++j) {
+                float s = 0.0f;
+                for (int k = j; k < i; ++k) s -= L[i][k] * Linv[k][j];
+                Linv[i][j] = s / L[i][i];
+            }
+        }
+    }
+    __syncthreads();
+
+    // G_inv = Linv^T * Linv
+    if (tid < R * R) {
+        int i = tid / R, j = tid % R;
+        float s = 0.0f;
+        for (int k = max(i, j); k < R; ++k) s += Linv[k][i] * Linv[k][j];
+        G_inv_out[i * R + j] = s;
+    }
+}
+
+__global__ void k_tier2_r16_woodbury_wd(float* Wd, const __nv_bfloat16* Y_delta_r,
+                                        const float* G_inv, const float* A, int R, float clamp_v) {
+    size_t idx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= CX_COL_WD_N) return;
+    int d = (int)(idx / CX_DCOL);
+    int h = (int)(idx % CX_DCOL);
+    float acc = 0.0f;
+    for (int i = 0; i < R; ++i) {
+        float yi = bf2f(Y_delta_r[(size_t)i * CX_D + d]);
+        float ga = 0.0f;
+        for (int j = 0; j < R; ++j) {
+            ga += G_inv[i * R + j] * A[j * CX_DCOL + h];
+        }
+        acc += yi * ga;
+    }
+    Wd[idx] = fmaxf(-clamp_v, fminf(clamp_v, acc));
+}
+
+// Useful AI O2-Apex (Cortex Omega v7): DFHR Register-Parallel Thalamus Pre-Router!
+//   - Conditioned on `(p_holo - p_holo_mean) + relay_gamma * diag_proj(S_relay)` (ZERO Attention!)
+//   - Tier-1 [0..t1): Core [0..core_end), Mid [core_end..fc), CCOA [ob..pb), O1/O2-Plastic [pb..t1)
+//   - Tier-2 [t1..E): 4,576 Rank-16 1.58-bit Ternary-SR Knowledge Basins (287.90B)!
 //   - ALWAYS outputs BOTH Primary Pair (K_in=2) AND Secondary Synthesis Pair (+2 -> K_out=4 = 2.0x Asymmetric!)
 __global__ void k_thalamus_route_all_layers_v3(const __nv_bfloat16* p_holo,
                                                const __nv_bfloat16* p_holo_mean,
                                                const __nv_bfloat16* d_router,
+                                               const float* relay_diag,
+                                               float relay_gamma,
                                                int* out_ids, float* out_w,
                                                int L, int E, int fact_cols, int op_begin,
                                                int plastic_begin, int op_id) {
@@ -1277,7 +1438,7 @@ __global__ void k_thalamus_route_all_layers_v3(const __nv_bfloat16* p_holo,
     __shared__ float sm_n[8];
     float ss = 0.0f;
     for (int d = threadIdx.x; d < CX_D; d += blockDim.x) {
-        float c = bf2f(p_holo[d]) - bf2f(p_holo_mean[d]);
+        float c = (bf2f(p_holo[d]) - bf2f(p_holo_mean[d])) + (relay_diag ? (relay_gamma * relay_diag[d]) : 0.0f);
         pc[d] = c;
         ss += c * c;
     }
@@ -1684,11 +1845,12 @@ struct CortexEngine {
     uint8_t*       d_pl_pack; // [CX_COL_PACK_B]
     half*          d_pl_meta; // [CX_COL_NGROUPS * 2]
 
-    // Tier-2 287.9B Woodbury Dual-Ridge + 1.58-bit Ternary-SR Forge Scratch (~9 MB VRAM!)
-    float         *d_t2_wgu, *d_t2_wd, *d_t2_act, *d_t2_norm2;
+    // Tier-2 287.9B Rank-16 Block-Woodbury + 1.58-bit Ternary-SR Forge Scratch (~10 MB VRAM!)
+    float         *d_t2_wgu, *d_t2_wd, *d_t2_act, *d_t2_norm2, *d_t2_ginv;
     __nv_bfloat16 *d_t2_x, *d_t2_y;
     uint8_t       *d_t2_pack;
     half          *d_t2_meta;
+    float         *d_relay_diag; // Cortex Omega v7 DFHR [CX_D] steering vector (+4 KB VRAM!)
 
     // Hyper-ABC Tile Buffers
     float *d_abc_G, *d_abc_B, *d_abc_Wgu, *d_abc_Wd;
@@ -1869,10 +2031,18 @@ static void thalamus_prepare_active_columns(CortexEngine* E, int op_id, int* hit
     int h_ids[CX_MAX_LAYERS * 4];
     float h_w[CX_MAX_LAYERS * 3];
 
+    const float* dfhr_diag = nullptr;
+    float dfhr_gamma = 0.0f;
+    if (E->relay_active && E->d_relay_sf && E->d_relay_diag) {
+        k_project_relay_diag<<<1, 256>>>(E->d_relay_sf, E->d_relay_diag, L);
+        dfhr_diag = E->d_relay_diag;
+        dfhr_gamma = 0.20f;
+    }
+
     if (E->cfg.n_cols >= 1024) {
-        // Fast Shared-Centroid Layer-0 Route (16x less router DRAM bandwidth -> saves ~7ms on 300.38B!)
+        // Fast Shared-Centroid Layer-0 DFHR Route (16x less router DRAM bandwidth -> saves ~7ms on 300.38B!)
         k_thalamus_route_all_layers_v3<<<1, 256>>>(
-            E->d_p_holo, E->d_w + E->lo.p_holo_mean, E->d_router,
+            E->d_p_holo, E->d_w + E->lo.p_holo_mean, E->d_router, dfhr_diag, dfhr_gamma,
             E->d_top_ids, E->d_top_w, 1, E->cfg.n_cols, fact_cols, op_begin, plastic_begin, op_id);
         int id0[4]; float w0[3];
         CX_CHECK(cudaMemcpy(id0, E->d_top_ids, 4 * sizeof(int),   cudaMemcpyDeviceToHost));
@@ -1888,7 +2058,7 @@ static void thalamus_prepare_active_columns(CortexEngine* E, int op_id, int* hit
         }
     } else {
         k_thalamus_route_all_layers_v3<<<L, 256>>>(
-            E->d_p_holo, E->d_w + E->lo.p_holo_mean, E->d_router,
+            E->d_p_holo, E->d_w + E->lo.p_holo_mean, E->d_router, dfhr_diag, dfhr_gamma,
             E->d_top_ids, E->d_top_w, L, E->cfg.n_cols, fact_cols, op_begin, plastic_begin, op_id);
         CX_CHECK(cudaMemcpy(h_ids, E->d_top_ids, (size_t)L * 4 * sizeof(int),   cudaMemcpyDeviceToHost));
         CX_CHECK(cudaMemcpy(h_w,   E->d_top_w,   (size_t)L * 3 * sizeof(float), cudaMemcpyDeviceToHost));
@@ -2226,7 +2396,9 @@ void* cortex_create(CortexConfig cfg, uint64_t seed) {
         E->d_active_op_bf16   = (__nv_bfloat16*)cx_malloc(E, (size_t)L * 2 * CX_COL_PARAMS * sizeof(__nv_bfloat16));
         E->d_relay_sf         = (float*)cx_malloc(E, (size_t)L * CX_H * CX_DH * CX_DH * sizeof(float));
         E->d_relay_tmp        = (float*)cx_malloc(E, (size_t)CX_H * CX_DH * CX_DH * sizeof(float));
+        E->d_relay_diag       = (float*)cx_malloc(E, (size_t)CX_D * sizeof(float));
         CX_CHECK(cudaMemset(E->d_relay_sf, 0, (size_t)L * CX_H * CX_DH * CX_DH * sizeof(float)));
+        CX_CHECK(cudaMemset(E->d_relay_diag, 0, (size_t)CX_D * sizeof(float)));
         E->d_want_cont        = (int*)cx_malloc(E, sizeof(int));
         E->d_col_gu           = (__nv_bfloat16*)cx_malloc(E, (size_t)CX_K * 2 * CX_DCOL * sizeof(__nv_bfloat16));
         E->d_col_act          = (__nv_bfloat16*)cx_malloc(E, (size_t)CX_K * CX_DCOL * sizeof(__nv_bfloat16));
@@ -2275,8 +2447,8 @@ void cortex_destroy(void* ptr) {
     fre(E->d_ns_x); fre(E->d_ns_y); fre(E->d_ns_a); fre(E->d_ns_a2); fre(E->d_ns_b); fre(E->d_ns_norm);
     fre(E->d_abc_G); fre(E->d_abc_B); fre(E->d_abc_Wgu); fre(E->d_abc_Wd);
     fre(E->d_abc_pack); fre(E->d_abc_meta);
-    fre(E->d_t2_wgu); fre(E->d_t2_wd); fre(E->d_t2_act); fre(E->d_t2_norm2);
-    fre(E->d_t2_x); fre(E->d_t2_y); fre(E->d_t2_pack); fre(E->d_t2_meta);
+    fre(E->d_t2_wgu); fre(E->d_t2_wd); fre(E->d_t2_act); fre(E->d_t2_norm2); fre(E->d_t2_ginv);
+    fre(E->d_t2_x); fre(E->d_t2_y); fre(E->d_t2_pack); fre(E->d_t2_meta); fre(E->d_relay_diag);
     cudaEventDestroy(E->ev_start); cudaEventDestroy(E->ev_stop);
     cublasDestroy(E->cublas);
     delete E;
@@ -3441,6 +3613,99 @@ int cortex_forge_tier2_t158_batch(void* ptr, int col_start, int n_pairs,
         // with Bayesian Precision-Weighted Tier Prior (0.85f vs Tier-1 INT8-SR 1.00f) so
         // 64-step Muon-NS3 Core/Plastic basins NEVER lose routing to single-crystal Tier-2 leaves,
         // while long-tail / 51K GitHub / OOD queries cleanly activate the 287.9B Tier-2 atlas!
+        if (h_centroids_f32) {
+            const float* ctr = h_centroids_f32 + (size_t)p * CX_D;
+            float ss = 0.0f;
+            for (int d = 0; d < CX_D; ++d) ss += ctr[d] * ctr[d];
+            float inv = 0.85f / sqrtf(ss + 1e-8f);
+            for (int d = 0; d < CX_D; ++d) c_bf[d] = __float2bfloat16(ctr[d] * inv);
+            for (int l = 0; l < L; ++l) {
+                size_t rbase = (size_t)l * (size_t)n_cols * CX_D;
+                CX_CHECK(cudaMemcpy(E->d_router + rbase + (size_t)col0 * CX_D, c_bf.data(), CX_D * sizeof(__nv_bfloat16), cudaMemcpyHostToDevice));
+                CX_CHECK(cudaMemcpy(E->d_router + rbase + (size_t)col1 * CX_D, c_bf.data(), CX_D * sizeof(__nv_bfloat16), cudaMemcpyHostToDevice));
+            }
+        }
+    }
+    fflush(E->atlas_fp);
+    return 0;
+}
+
+// Cortex Omega v7: Rank-R (1 <= R <= 16) Block-Woodbury 1.58-bit Ternary-SR Tier-2 Forge!
+// Each Tier-2 basin absorbs up to R=16 clustered academic/code/science crystals via exact
+// R x R Cholesky inverse inside GPU shared memory (16x capacity at exact same 69.77 GiB disk!).
+int cortex_forge_tier2_t158_rank16_batch(void* ptr, int col_start, int n_pairs, int rank_r,
+                                         const float* h_centroids_f32,   // [n_pairs, CX_D]
+                                         const uint16_t* h_xn2_bf16,     // [n_pairs, L, rank_r, CX_D]
+                                         const uint16_t* h_yd_bf16,      // [n_pairs, L, rank_r, CX_D]
+                                         float ridge, uint64_t seed) {
+    CortexEngine* E = (CortexEngine*)ptr;
+    if (!E || !E->atlas_fp || !E->d_router) return -1;
+    int L = E->cfg.layers;
+    int n_cols = E->cfg.n_cols;
+    int t1 = std::min(n_cols, CX_TIER1_COLS);
+    int R = std::max(1, std::min(rank_r, 16));
+    if (col_start < t1 || col_start + n_pairs * 2 > n_cols) return -2;
+
+    if (!E->d_t2_wgu) {
+        E->d_t2_wgu   = (float*)cx_malloc(E, CX_COL_WGU_N * sizeof(float));
+        E->d_t2_wd    = (float*)cx_malloc(E, CX_COL_WD_N  * sizeof(float));
+        E->d_t2_act   = (float*)cx_malloc(E, (size_t)16 * CX_DCOL * sizeof(float));
+        E->d_t2_norm2 = (float*)cx_malloc(E, sizeof(float));
+        E->d_t2_ginv  = (float*)cx_malloc(E, 16 * 16 * sizeof(float));
+        E->d_t2_x     = (__nv_bfloat16*)cx_malloc(E, (size_t)L * 16 * CX_D * sizeof(__nv_bfloat16));
+        E->d_t2_y     = (__nv_bfloat16*)cx_malloc(E, (size_t)L * 16 * CX_D * sizeof(__nv_bfloat16));
+        E->d_t2_pack  = (uint8_t*)cx_malloc(E, CX_COL_T158_PACK_B);
+        E->d_t2_meta  = (half*)cx_malloc(E, CX_COL_T158_NGROUPS * sizeof(half));
+    } else if (!E->d_t2_ginv) {
+        cudaFree(E->d_t2_act); cudaFree(E->d_t2_x); cudaFree(E->d_t2_y);
+        E->d_t2_act  = (float*)cx_malloc(E, (size_t)16 * CX_DCOL * sizeof(float));
+        E->d_t2_ginv = (float*)cx_malloc(E, 16 * 16 * sizeof(float));
+        E->d_t2_x    = (__nv_bfloat16*)cx_malloc(E, (size_t)L * 16 * CX_D * sizeof(__nv_bfloat16));
+        E->d_t2_y    = (__nv_bfloat16*)cx_malloc(E, (size_t)L * 16 * CX_D * sizeof(__nv_bfloat16));
+    }
+
+    std::vector<uint8_t> col_stream_buf((size_t)L * CX_COL_T158_DISK_B);
+    size_t ng_gu = CX_COL_WGU_N / CX_T158_GRP;
+    size_t ng_d  = CX_COL_WD_N  / CX_T158_GRP;
+    size_t nq_gu = CX_COL_WGU_N / 5;
+    size_t nq_d  = CX_COL_WD_N  / 5;
+
+    bool is_t158 = true;
+    size_t start_off = cx_col_disk_offset(L, n_cols, 0, col_start, is_t158);
+    FSEEK64(E->atlas_fp, (int64_t)start_off, SEEK_SET);
+
+    std::vector<__nv_bfloat16> c_bf(CX_D);
+    size_t basin_elems = (size_t)L * (size_t)R * CX_D;
+    for (int p = 0; p < n_pairs; ++p) {
+        int col0 = col_start + p * 2;
+        int col1 = col0 + 1;
+
+        CX_CHECK(cudaMemcpy(E->d_t2_x, h_xn2_bf16 + (size_t)p * basin_elems, basin_elems * sizeof(__nv_bfloat16), cudaMemcpyHostToDevice));
+        CX_CHECK(cudaMemcpy(E->d_t2_y, h_yd_bf16  + (size_t)p * basin_elems, basin_elems * sizeof(__nv_bfloat16), cudaMemcpyHostToDevice));
+
+        for (int k = 0; k < 2; ++k) {
+            int col = (k == 0) ? col0 : col1;
+            for (int l = 0; l < L; ++l) {
+                uint64_t cseed = seed ^ ((uint64_t)(l + 1) * 0x517cc1b727220a95ULL) ^ ((uint64_t)(col + 1) * 0x9e3779b97f4a7c15ULL);
+                const __nv_bfloat16* xl = E->d_t2_x + (size_t)l * (size_t)R * CX_D;
+                const __nv_bfloat16* yl = E->d_t2_y + (size_t)l * (size_t)R * CX_D;
+                k_tier2_r16_init_wgu_and_acts<<<CX_DCOL, 256>>>(E->d_t2_wgu, xl, E->d_t2_act, R, cseed);
+                k_tier2_r16_cholesky_inv<<<1, 256>>>(E->d_t2_act, E->d_t2_ginv, R, ridge);
+                k_tier2_r16_woodbury_wd<<<(int)((CX_COL_WD_N + 255) / 256), 256>>>(
+                    E->d_t2_wd, yl, E->d_t2_ginv, E->d_t2_act, R, 0.045f);
+
+                k_t158_scales_f32<<<(int)((ng_gu + 255) / 256), 256>>>(E->d_t2_wgu, E->d_t2_meta, ng_gu);
+                k_t158_scales_f32<<<(int)((ng_d  + 255) / 256), 256>>>(E->d_t2_wd,  E->d_t2_meta + ng_gu, ng_d);
+                k_t158_pack5_f32<<<(int)((nq_gu + 255) / 256), 256>>>(E->d_t2_wgu, E->d_t2_meta, E->d_t2_pack, nq_gu, cseed ^ 0x1111ULL);
+                k_t158_pack5_f32<<<(int)((nq_d  + 255) / 256), 256>>>(E->d_t2_wd,  E->d_t2_meta + ng_gu, E->d_t2_pack + nq_gu, nq_d, cseed ^ 0x2222ULL);
+
+                uint8_t* dst = col_stream_buf.data() + (size_t)l * CX_COL_T158_DISK_B;
+                CX_CHECK(cudaMemcpy(dst, E->d_t2_pack, CX_COL_T158_PACK_B, cudaMemcpyDeviceToHost));
+                CX_CHECK(cudaMemcpy(dst + CX_COL_T158_PACK_B, E->d_t2_meta, CX_COL_T158_META_B, cudaMemcpyDeviceToHost));
+            }
+            fwrite(col_stream_buf.data(), 1, col_stream_buf.size(), E->atlas_fp);
+        }
+
         if (h_centroids_f32) {
             const float* ctr = h_centroids_f32 + (size_t)p * CX_D;
             float ss = 0.0f;

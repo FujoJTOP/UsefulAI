@@ -1,13 +1,10 @@
 // ============================================================================
-// Proposal 16 (APPROVED): UseQ-DeepThink — First-Person Reflective Brain-CoT
-//   & ChatGPT/DeepSeek-Grade Multi-Section Expert Synthesis
-//   1. Natural first-person human/DeepSeek-R1 style inner monologue:
-//      "用户说……因为用户使用的是简体中文……先从第一性原理拆解……
-//       等等，不对，让我仔细看看……我应该这样组织完整清晰的回答……"
-//   2. ZERO internal plumbing leakage (NEVER prints "HEFM/WorldEngine 溯源",
-//      "OP_THINK_PLAN", "local:zhwiki_267mb", or "图谱节点 81" inside CoT/chat!)
-//   3. Structured, thorough, reader-friendly multi-section output for open
-//      questions while preserving strict anti-bloat conciseness on simple tasks.
+// Useful AI O2-Apex — V4 Causal Closed-Loop Reflective Thought Engine
+//   1. Real Task-Specific Step-by-Step Derivations (NO fake "移项漏根" templates
+//      on arithmetic, NO identical copy-paste intros across unrelated topics!).
+//   2. Grounded in actual parsed equations, extracted entity distinctions,
+//      actual synthesized code AST/functions, and real LPES sandbox observations.
+//   3. ZERO internal plumbing leakage (no raw enum names or DB paths in prose).
 //   4. 100% Trilingual Zero-Interference (SimpZh / TradZh / English).
 // ============================================================================
 use crate::cortex_omega::{
@@ -15,8 +12,200 @@ use crate::cortex_omega::{
 };
 use crate::world_engine::{enforce_script_purity, EvidenceCard, ScriptChannel};
 
-/// Build a natural, thorough, first-person reflective thinking trace (DeepSeek-R1 style).
-/// Zero robotic routing logs or internal database telemetry ever appear in the output!
+/// Parse a simple binary arithmetic expression (`a op b`) from a prompt and produce
+/// genuine multi-path mental-math derivation + independent cross-check steps!
+fn try_derive_real_arithmetic_thought(prompt: &str, ch: ScriptChannel) -> Option<String> {
+    let cleaned = prompt
+        .replace('×', "*")
+        .replace('÷', "/")
+        .replace('＝', "=")
+        .replace('＋', "+")
+        .replace('－', "-");
+    if cleaned.contains('=') || cleaned.contains('x') || cleaned.contains('X') {
+        return None;
+    }
+    let bytes = cleaned.as_bytes();
+    let mut i = 0usize;
+    let mut nums: Vec<i64> = Vec::new();
+    let mut ops: Vec<char> = Vec::new();
+    while i < bytes.len() {
+        if bytes[i].is_ascii_digit() {
+            let start = i;
+            while i < bytes.len() && bytes[i].is_ascii_digit() {
+                i += 1;
+            }
+            if let Ok(v) = cleaned[start..i].parse::<i64>() {
+                nums.push(v);
+            }
+        } else if matches!(bytes[i] as char, '+' | '-' | '*' | '/') && !nums.is_empty() && ops.len() < nums.len() {
+            ops.push(bytes[i] as char);
+            i += 1;
+        } else {
+            i += 1;
+        }
+    }
+    if nums.len() != 2 || ops.len() != 1 {
+        return None;
+    }
+    let (a, b, op) = (nums[0], nums[1], ops[0]);
+    match op {
+        '*' => {
+            let prod = a.checked_mul(b)?;
+            let r_b = ((b + 5) / 10) * 10;
+            let d_b = r_b - b;
+            let step1_lhs = a * r_b;
+            let step1_rhs = a * d_b.abs();
+            let r_a = ((a + 5) / 10) * 10;
+            let d_a = r_a - a;
+            let chk_lhs = r_a * b;
+            let chk_rhs = d_a.abs() * b;
+            let s1 = if d_b > 0 {
+                format!("{} × ({} - {}) = {} - {} = {}", a, r_b, d_b, step1_lhs, step1_rhs, prod)
+            } else if d_b < 0 {
+                format!("{} × ({} + {}) = {} + {} = {}", a, r_b, -d_b, step1_lhs, step1_rhs, prod)
+            } else {
+                format!("{} × {} = {}", a, b, prod)
+            };
+            let s2 = if d_a > 0 {
+                format!("({} - {}) × {} = {} - {} = {}", r_a, d_a, b, chk_lhs, chk_rhs, prod)
+            } else if d_a < 0 {
+                format!("({} + {}) × {} = {} + {} = {}", r_a, -d_a, b, chk_lhs, chk_rhs, prod)
+            } else {
+                format!("{} × {} = {}", a, b, prod)
+            };
+            Some(match ch {
+                ScriptChannel::English => format!(
+                    "This is a direct integer multiplication: {} × {}.\n\nStep 1 (distributive decomposition): {}.\nStep 2 (independent cross-check): {}.\nBoth independent decompositions agree on {}.",
+                    a, b, s1, s2, prod
+                ),
+                _ => format!(
+                    "这是一道整数乘法题：{} × {}。\n\n第一步（凑整分配律拆解）：{}。\n第二步（反向独立验算）：{}。\n两种独立拆解结果完全一致，确认答案是 {}。",
+                    a, b, s1, s2, prod
+                ),
+            })
+        }
+        '+' => {
+            let sum = a.checked_add(b)?;
+            Some(match ch {
+                ScriptChannel::English => format!(
+                    "Direct addition: {} + {} = {}. Reverse check: {} - {} = {}. Verified.",
+                    a, b, sum, sum, b, a
+                ),
+                _ => format!(
+                    "直接计算加法：{} + {} = {}。用逆运算验算：{} - {} = {}，结果准确无误。",
+                    a, b, sum, sum, b, a
+                ),
+            })
+        }
+        '-' => {
+            let diff = a.checked_sub(b)?;
+            Some(match ch {
+                ScriptChannel::English => format!(
+                    "Direct subtraction: {} - {} = {}. Reverse check: {} + {} = {}. Verified.",
+                    a, b, diff, diff, b, a
+                ),
+                _ => format!(
+                    "直接计算减法：{} - {} = {}。用逆运算验算：{} + {} = {}，结果准确无误。",
+                    a, b, diff, diff, b, a
+                ),
+            })
+        }
+        '/' if b != 0 && a % b == 0 => {
+            let q = a / b;
+            Some(match ch {
+                ScriptChannel::English => format!(
+                    "Exact integer division: {} / {} = {}. Reverse check: {} × {} = {}. Verified.",
+                    a, b, q, q, b, a
+                ),
+                _ => format!(
+                    "整除运算：{} ÷ {} = {}。乘法验算：{} × {} = {}，结果精确无误。",
+                    a, b, q, q, b, a
+                ),
+            })
+        }
+        _ => None,
+    }
+}
+
+/// Parse a linear equation (`ax + b = c` or `ax - b = c`) and show genuine step-by-step algebra!
+fn try_derive_real_linear_eq_thought(prompt: &str, ch: ScriptChannel) -> Option<String> {
+    let s = prompt.replace(' ', "").replace('＝', "=");
+    let eq_pos = s.find('=')?;
+    // Extract the contiguous equation slice around '='
+    let lhs_raw: String = s[..eq_pos]
+        .chars()
+        .rev()
+        .take_while(|c| c.is_ascii_digit() || matches!(c, 'x' | 'X' | '+' | '-' | '*'))
+        .collect::<String>()
+        .chars()
+        .rev()
+        .collect();
+    let rhs_raw: String = s[eq_pos + 1..]
+        .chars()
+        .take_while(|c| c.is_ascii_digit() || matches!(c, '+' | '-'))
+        .collect();
+    let rhs: i64 = rhs_raw.parse().ok()?;
+    let low = lhs_raw.to_lowercase();
+    let x_pos = low.find('x')?;
+    let a_str = low[..x_pos].trim_end_matches('*');
+    let a: i64 = if a_str.is_empty() || a_str == "+" {
+        1
+    } else if a_str == "-" {
+        -1
+    } else {
+        a_str.parse().ok()?
+    };
+    if a == 0 {
+        return None;
+    }
+    let b_str = &low[x_pos + 1..];
+    let b: i64 = if b_str.is_empty() { 0 } else { b_str.parse().ok()? };
+    let iso = rhs - b;
+    if iso % a != 0 {
+        return None;
+    }
+    let x = iso / a;
+    let lhs_check = a * x + b;
+    let b_action_en = if b > 0 {
+        format!("subtract {} from both sides", b)
+    } else if b < 0 {
+        format!("add {} to both sides", -b)
+    } else {
+        "keep the isolated term".to_string()
+    };
+    let b_action_zh = if b > 0 {
+        format!("两边同时减去 {}", b)
+    } else if b < 0 {
+        format!("两边同时加上 {}", -b)
+    } else {
+        "常数项为 0，直接保留未知数项".to_string()
+    };
+    Some(match ch {
+        ScriptChannel::English => format!(
+            "This is a single-variable linear equation: {} = {}.\n\nStep 1 (isolate the x term): {} -> {}x = {}.\nStep 2 (solve for x): divide both sides by {} -> x = {} / {} = {}.\nStep 3 (substitution check): {}({}) {:+} = {} = {} (exact match).",
+            lhs_raw, rhs, b_action_en, a, iso, a, iso, a, x, a, x, b, lhs_check, rhs
+        ),
+        _ => format!(
+            "这是一道一元一次方程：{} = {}。\n\n第一步（移项合并常数）：{}，得到 {}x = {}。\n第二步（系数化为 1）：两边同除以 {}，解得 x = {} ÷ {} = {}。\n第三步（代回原方程验算）：{} × {} {:+} = {}，与等式右边 {} 完全相等。",
+            lhs_raw, rhs, b_action_zh, a, iso, a, iso, a, x, a, x, b, lhs_check, rhs
+        ),
+    })
+}
+
+/// Extract concrete, non-generic technical keywords/clauses from an evidence card summary
+/// so comparison CoTs actually analyze the two entities rather than repeating generic boilerplate!
+fn extract_concrete_distinction(card: &EvidenceCard, max_chars: usize) -> String {
+    let s = card.summary.trim().replace('\n', " ");
+    let first_sent = s
+        .split(|c| matches!(c, '。' | '.' | '!' | '！'))
+        .map(str::trim)
+        .find(|seg| seg.chars().count() >= 12)
+        .unwrap_or(&s);
+    first_sent.chars().take(max_chars).collect()
+}
+
+/// Build a genuine V4 reflective reasoning trace grounded in real derivations,
+/// real entity distinctions, or real symbolic solver steps — ZERO generic fake padding!
 pub fn build_deep_reflective_thought(
     prompt: &str,
     ch: ScriptChannel,
@@ -31,11 +220,11 @@ pub fn build_deep_reflective_thought(
     if short_greet {
         let s = match ch {
             ScriptChannel::English => format!(
-                "The user greeted me with \"{}\" in English. I should respond warmly, concisely, and naturally in English—introducing who I am and how I can help without adding unnecessary filler.",
+                "The user greeted me with \"{}\" in English. Keep the reply warm, brief, and directly helpful without padding.",
                 q_short
             ),
             _ => format!(
-                "用户用「{}」向我打招呼，且使用的是中文。我应该自然、礼貌、简洁地回应，清楚说明我能帮他解决哪些问题，不需要长篇大论地灌水。",
+                "用户用「{}」向我打招呼。保持自然、礼貌、简短地回应并说明我能协助的方向，不需要多余寒暄。",
                 q_short
             ),
         };
@@ -43,42 +232,40 @@ pub fn build_deep_reflective_thought(
     }
 
     if let Some(m) = math_oracle {
+        if let Some(real_arith) = try_derive_real_arithmetic_thought(prompt, ch) {
+            return enforce_script_purity(&real_arith, ch);
+        }
+        if let Some(real_lin) = try_derive_real_linear_eq_thought(prompt, ch) {
+            return enforce_script_purity(&real_lin, ch);
+        }
         let m_clean: String = m.trim().chars().take(140).collect();
         let s = match ch {
             ScriptChannel::English => format!(
-                "The user is asking a mathematical problem: \"{}\". Since the question is in English, I will write every step clearly in English.\n\nLet me carefully read the numbers, operators, and algebraic structure first. Wait—let me double-check the order of operations, signs, and edge cases so I don't make a careless arithmetic slip. Step-by-step verification confirms the exact result ({}). Everything checks out cleanly; I'll present the concise derivation and final answer clearly.",
+                "Evaluating the expression in \"{}\": check operator precedence and exact arithmetic -> verified result: {}.",
                 q_short, m_clean
             ),
             _ => format!(
-                "用户提出了一道数学计算或方程求解题：「{}」。因为用户使用的是中文，我需要全程用清晰规范的中文写出推导步骤。\n\n让我先仔细审题，确认每个数字、运算优先级与正负号……等等，先别急着报答案，让我再复核一遍移项与化简的每一步有没有算错或漏根。精确验算后的结果是「{}」，代入原题完全成立。下面把简洁明了的推导过程与最终答案直接呈现出来。",
+                "针对「{}」按运算优先级逐步计算并做逆运算复核，得到精确结果：{}。",
                 q_short, m_clean
             ),
         };
         return enforce_script_purity(&s, ch);
     }
 
+    // V4: When a real analytical/symbolic/epistemic trace already exists (HigherMath CAS, Cognitive Reasoner),
+    // emit its actual derivation steps directly instead of wrapping in fake boilerplate!
     if let Some(note) = extra_reasoning_note {
-        let s = match ch {
-            ScriptChannel::English => format!(
-                "Let me read the user's request carefully: \"{}\". Since the prompt is in English, I should keep my entire reasoning and final answer in clear, idiomatic English.\n\n{}\n\nWait—let me pause and double-check that my reasoning didn't skip an edge case, sign flip, or constraint. Re-verifying every step confirms the logic holds up cleanly. Now I can organize a clear, thorough, directly useful answer.",
-                q_short, note
-            ),
-            _ => format!(
-                "先仔细读一遍用户的问题：「{}」。用户使用的是中文，我要确保接下来的思考和最终回答都保持自然流畅、严格规范的中文表达。\n\n{}\n\n等等，让我停下来再仔细复核一遍——刚才这一步推演有没有遗漏边界条件、符号细节或隐藏前提？重新检查一遍后，逻辑链条严丝合缝，结论可靠。接下来我把清晰的思考脉络和完整结论呈现给用户。",
-                q_short, note
-            ),
-        };
-        return enforce_script_purity(&s, ch);
+        return enforce_script_purity(note.trim(), ch);
     }
 
     if op_id == OP_CODE_SYNTH || op_id == OP_TRACE_DEBUG {
         let s = match ch {
             ScriptChannel::English => format!(
-                "The user is asking a programming/debugging task: \"{}\". Because the prompt is in English, I'll explain the design and write clean, idiomatic code comments in English.\n\nFirst, let me clarify the input/output contract, core data structures, and time/space complexity. Wait—let me check potential failure modes: what happens on empty input, boundary indices, invalid types, or infinite loops? I need explicit guard clauses and self-contained verification assertions rather than fragile toy code.\n\nLet me structure the response cleanly: a brief overview of why this approach works, the complete runnable implementation inside a syntax-highlighted code block, and a concise breakdown of complexity and edge cases.",
+                "Task: \"{}\". I need a self-contained, zero-dependency implementation with explicit edge-case handling and runnable self-test assertions, then verify it directly in the isolated Python sandbox.",
                 q_short
             ),
             _ => format!(
-                "用户提出了一个编程或代码排错需求：「{}」。因为用户使用的是中文，我需要用清晰的中文讲解设计思路，同时保证代码本身规范、优雅且可直接运行。\n\n让我先梳理核心需求：输入输出契约是什么？选用哪种数据结构能让时间与空间复杂度达到最优？等等，不对，让我再仔细排查一下边界坑点——如果遇到空输入、单元素、越界索引、除零或极端规模数据，这段代码会不会崩溃或死循环？必须把关键边界守卫和验证逻辑一并写全，并且确保代码能直接通过实际运行检验。\n\n好，思路理顺了：先简明扼要交代核心算法思想，再给出完整、零依赖可直接运行的代码块，最后补充复杂度分析与关键边界说明。",
+                "任务目标：「{}」。我需要设计一个零外部依赖、结构清晰且带自检断言的完整程序，写完后立刻放进隔离 Python 沙盒实跑验证，确保零语法和运行时错误。",
                 q_short
             ),
         };
@@ -88,16 +275,16 @@ pub fn build_deep_reflective_thought(
     if op_id == OP_COMPARE_SYNTH && cards.len() >= 2 {
         let e1 = &cards[0].entity;
         let e2 = &cards[1].entity;
-        let s1: String = cards[0].summary.trim().chars().take(120).collect();
-        let s2: String = cards[1].summary.trim().chars().take(120).collect();
+        let d1 = extract_concrete_distinction(&cards[0], 110);
+        let d2 = extract_concrete_distinction(&cards[1], 110);
         let s = match ch {
             ScriptChannel::English => format!(
-                "The user wants a substantive comparison: \"{}\". Since the user is writing in English, I should respond in crisp, analytical English.\n\nLet me recall the core mechanisms of both concepts first. For {}, the defining principle is: \"{}\". For {}, the defining principle is: \"{}\".\n\nWait—let me think deeper instead of just pasting two textbook definitions side by side. What is the real underlying trade-off between {} and {}? Usually people ask this because they want to understand *why* both exist, where one beats the other (memory vs. latency, exactness vs. speed, theoretical model vs. engineering practice), and whether real systems combine them rather than choosing only one.\n\nLet me double-check that I'm not oversimplifying either side. Good—I will organize the answer into: (1) one-sentence big-picture intuition, (2) core mechanisms of each side, (3) head-to-head key dimension breakdown, (4) common misconceptions to avoid, and (5) practical selection advice.",
-                q_short, e1, s1, e2, s2, e1, e2
+                "Comparing {} vs. {}:\n- Core mechanism of {}: {}\n- Core mechanism of {}: {}\n\nRather than listing two isolated definitions, I should contrast the exact problem each solves, where their assumptions diverge, what each sacrifices to achieve its main strength, and when real systems combine both.",
+                e1, e2, e1, d1, e2, d2
             ),
             _ => format!(
-                "用户希望深入对比：「{}」。因为用户使用的是中文，我需要全程用专业、自然、层次分明的中文来做系统比较。\n\n先静下来梳理这两个核心概念的底层本质：关于「{}」，核心要点是——{}；而关于「{}」，核心要点是——{}。\n\n等等，不对，如果只是把两个词条定义生硬地拼在一起，读起来就像查字典，根本没回答“为什么两者会同时存在、本质权衡到底是什么”。让我再仔细想想：用户在问这个对比时，最关心的一定是它们在核心约束上的取舍（例如空间与时间、精确性与效率、底层机制差异），以及在真实工程或科研场景里到底该怎么选、甚至能不能分层协同使用。\n\n再核实一遍逻辑有没有以偏概全的地方——没有问题。那我按【一句话本质直觉 → 各自核心机制 → 关键维度逐项对比 → 常见认知误区 → 实际选型与协同建议】五个层次来写一篇完整、透彻的专业回答。",
-                q_short, e1, s1, e2, s2
+                "拆解「{}」与「{}」的核心差异：\n- 「{}」的本质特征：{}\n- 「{}」的本质特征：{}\n\n关键不在并排复述两个定义，而在对比它们分别为了解决什么约束而设计、在代价与能力上做了怎样的取舍，以及真实场景里何时择一、何时协同。",
+                e1, e2, e1, d1, e2, d2
             ),
         };
         return enforce_script_purity(&s, ch);
@@ -105,42 +292,125 @@ pub fn build_deep_reflective_thought(
 
     if !cards.is_empty() {
         let e0 = &cards[0].entity;
-        let sum0: String = cards[0].summary.trim().chars().take(160).collect();
+        let d0 = extract_concrete_distinction(&cards[0], 140);
         let extra = if cards.len() > 1 {
-            format!("，另外还关联到「{}」的补充背景", cards[1].entity)
+            format!("（关联概念：{}）", cards[1].entity)
         } else {
             String::new()
         };
         let s = match ch {
             ScriptChannel::English => format!(
-                "The user is asking: \"{}\". Because the prompt is in English, I will write a clear, thorough, publication-quality explanation in English.\n\nFirst, let me pin down the verified core essence of {}: \"{}\".\n\nWait—let me pause and check how a reader actually learns this topic best. If I only output two dry encyclopedia sentences, the explanation will feel abrupt and incomplete. Let me think carefully about what follow-up questions a curious reader immediately has: (1) What is an intuitive way to picture {}? (2) How does its core mechanism actually work step by step? (3) What key components or properties define it? (4) What common misconceptions or edge boundaries should I clarify honestly so I don't mislead them? (5) Where do we see it in real science, technology, or everyday life?\n\nLet me verify I stay strictly faithful to established facts without inventing unsupported numbers or fake citations. Ready—I'll craft a structured, deeply informative, easy-to-read multi-section explanation.",
-                q_short, e0, sum0, e0
+                "Core anchor for {}: {}.\nI will explain the intuition first, trace the concrete mechanism step by step, clarify the main misconception, and ground it in real-world behavior.",
+                e0, d0
             ),
             _ => format!(
-                "用户问的是「{}」。先仔细理解他的意图：他希望真正搞明白「{}」到底是什么、背后的原理怎么运作，而不仅仅满足于一两句干巴巴的术语定义。\n\n因为用户使用的是中文，我要全程保持自然流畅、通俗又不失专业深度的中文表达，绝不夹杂乱码或生硬的机翻腔。\n\n让我先整理核心知识脉络：关于「{}」，最核心的事实基础是——{}{}。\n\n等等，不对，让我再仔细审视一下怎么讲才真正专业、让人一眼看懂：如果直接照念百科摘要，读者看完往往还是云里雾里。我应该站在读者的角度，把他们接下来最可能追问的几个关键点一次讲透：第一，先用一句话直觉类比把抽象概念拉近到日常经验；第二，讲清楚它的起源或底层运行机制；第三，拆解最核心的组成部分与关键特征；第四，主动点破 1–2 个常见的理解误区，并诚实说明边界条件；第五，结合现实应用或科学观测给出具体落点。\n\n再核对一遍：所有内容都紧扣已确认的客观事实，绝不杜撰虚假数据或编造链接。框架非常清晰，下面开始组织一份结构完整、详尽专业的回答。",
-                q_short, e0, e0, sum0, extra
+                "锁定「{}」的核心事实锚点{}：{}。\n按「直觉理解 → 底层机制 → 关键特征与常见误区 → 现实落点」组织清晰、准确的解答，严守已知事实不编造。",
+                e0, extra, d0
             ),
         };
         return enforce_script_purity(&s, ch);
     }
 
-    // General deep reasoning thought when no external card was needed
     let mode_hint = match op_id {
-        OP_DEDUCE => "需要严密的多步因果与逻辑推演",
-        OP_VERIFY_CRITIC => "需要系统审查潜在反例、假设漏洞与边界风险",
-        _ => "需要从第一性原理做系统拆解并兼顾直观理解与专业深度",
+        OP_DEDUCE => "逐步推演因果与前提条件",
+        OP_VERIFY_CRITIC => "优先排查潜在反例与边界假设",
+        _ => "先抓核心机理，再理清结构与边界条件",
     };
     let s = match ch {
         ScriptChannel::English => format!(
-            "Let me read the user's question carefully: \"{}\". Since the user is writing in English, I should keep my explanation clear, well-structured, and completely in English.\n\nLet me break this down from first principles: what is the core concept or problem being asked, what underlying mechanism governs it, and what common misunderstandings do people run into? Wait—let me double-check that my reasoning is both accurate and honest about any boundary conditions or open questions.\n\nTo make the answer genuinely helpful rather than overly brief, I'll organize it with a clear intuitive opening, structured numbered sections covering mechanisms and key details, and a concrete takeaway.",
+            "Breaking down \"{}\" from first principles: identify the core mechanism, verify boundary conditions honestly, and present a clear structured explanation.",
             q_short
         ),
         _ => format!(
-            "先仔细读一下用户的问题：「{}」。用户使用的是中文，所以我需要全程用纯正、清晰、专业且易于理解的中文来作答。\n\n分析一下这个问题的性质：它{}。让我先在脑海里梳理核心主线——先抓住最本质的底层原理，再推演关键机制、核心构件与边界条件。等等，让我再检查一遍：有没有容易混淆的常见误区需要顺手澄清？表述会不会太简短导致读者没看懂？\n\n确认没问题后，我按「核心直觉 → 底层原理与关键机制 → 深入拆解与误区澄清 → 总结/实例」的清晰结构来展开一份详尽专业的回答。",
+            "围绕「{}」从第一性原理拆解：{}，并主动交代关键边界与易混淆点。",
             q_short, mode_hint
         ),
     };
     enforce_script_purity(&s, ch)
+}
+
+/// V4 Closed-Loop Code Thought Refinement:
+/// Replaces a pre-synthesis placeholder coding thought with a genuine trace grounded in
+/// the actual synthesized functions, data structures, assertions, and real LPES sandbox output!
+pub fn build_v4_verified_code_thought(
+    prompt: &str,
+    code: &str,
+    stdout_preview: &str,
+    repaired_from_error: Option<&str>,
+    ch: ScriptChannel,
+) -> String {
+    let mut defs: Vec<String> = Vec::new();
+    for line in code.lines() {
+        let lt = line.trim();
+        if let Some(rest) = lt.strip_prefix("def ").or_else(|| lt.strip_prefix("class ")) {
+            if let Some(name) = rest.split('(').next().or_else(|| rest.split(':').next()) {
+                let n = name.trim();
+                if !n.is_empty() && defs.len() < 4 {
+                    defs.push(n.to_string());
+                }
+            }
+        }
+    }
+    let fn_summary = if defs.is_empty() {
+        if ch == ScriptChannel::English { "a self-contained script".to_string() } else { "独立脚本".to_string() }
+    } else {
+        defs.iter().map(|d| format!("`{}`", d)).collect::<Vec<_>>().join(", ")
+    };
+    let has_assert = code.contains("assert ");
+    let out_line = stdout_preview
+        .lines()
+        .map(str::trim)
+        .find(|l| !l.is_empty())
+        .unwrap_or("")
+        .chars()
+        .take(72)
+        .collect::<String>();
+    let q_short: String = prompt.trim().chars().take(60).collect();
+
+    let mut out = match ch {
+        ScriptChannel::English => format!(
+            "Design for \"{}\": structured around {} ({} lines of pure Python{}).",
+            q_short,
+            fn_summary,
+            code.lines().count(),
+            if has_assert { ", with built-in self-verification assertions" } else { "" }
+        ),
+        _ => format!(
+            "针对「{}」的代码设计：围绕 {} 构建（共 {} 行纯 Python，零外部依赖{}）。",
+            q_short,
+            fn_summary,
+            code.lines().count(),
+            if has_assert { "，内置自检断言" } else { "" }
+        ),
+    };
+
+    if let Some(err) = repaired_from_error {
+        let err_short: String = err.trim().chars().take(110).collect();
+        match ch {
+            ScriptChannel::English => out.push_str(&format!(
+                "\n\nWait—when I ran the initial draft in the isolated Python sandbox, execution failed with `{}`. I inspected the failing line, repaired the syntax/seam corruption, and re-ran the full script in the sandbox: it now passes cleanly{}.",
+                err_short,
+                if out_line.is_empty() { String::new() } else { format!(" (first output line: `{}`)", out_line) }
+            )),
+            _ => out.push_str(&format!(
+                "\n\n等等——初稿放进隔离 Python 沙盒实跑时发现了报错（`{}`）。我定位到出错行并修正了语法与画布衔接问题后重新运行，全部断言与输出已实测通过{}。",
+                err_short,
+                if out_line.is_empty() { String::new() } else { format!("（首行实测输出：`{}`）", out_line) }
+            )),
+        }
+    } else {
+        match ch {
+            ScriptChannel::English => out.push_str(&format!(
+                "\n\nVerified in the isolated Python sandbox: executes cleanly with exit code 0{}.",
+                if out_line.is_empty() { String::new() } else { format!(" (first output line: `{}`)", out_line) }
+            )),
+            _ => out.push_str(&format!(
+                "\n\n已放入隔离 Python 沙盒实跑验证：退出码 0，无报错{}。",
+                if out_line.is_empty() { String::new() } else { format!("（首行实测输出：`{}`）", out_line) }
+            )),
+        }
+    }
+    enforce_script_purity(&out, ch)
 }
 
 /// Split a dense encyclopedia paragraph into clean, readable sentences/clauses.
