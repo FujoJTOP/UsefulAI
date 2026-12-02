@@ -91,6 +91,12 @@ flowchart LR
 
 ## 📊 Verified Hardware Benchmarks
 
+<div align="center">
+  <img src="assets/benchmark_aa_300b.png" alt="Useful AI Preview DEV O1 (300.38B) vs. Peer 300B-Class Models — Honest Offline AA-Frontier-420 Benchmark Comparison" width="100%" />
+</div>
+
+<br />
+
 > All figures below are measured directly on a single **NVIDIA RTX 4080 Laptop GPU (12 GB)** and archived in [`checkpoints/`](checkpoints/) JSON reports.
 
 | Metric | **Useful-3.0** (`5.33B` Kolmogorov) | **UsefulAGI Plan v5** (`10.32B` INT8-SR) | **Useful AI Preview DEV O1** (`300.38B` HTBA 1.58-bit · Proposal 18) |
@@ -193,7 +199,7 @@ Built directly into [`useful_ai/src/bin/useful_web.rs`](useful_ai/src/bin/useful
 
 ```text
 .
-├── assets/                          # Brand visual assets (icon PNG/SVG, banner, preview video)
+├── assets/                          # Brand visual assets (icon PNG/SVG, banner, AA-300B benchmark chart)
 ├── docs/                            # All 19 approved architectural proposals + FAQ (100% English)
 ├── scripts/                         # Zero-disk GitHub 51K harvester, K-Sieve v2 corpus & eval scripts
 ├── useful_ai/                       # Core Rust + CUDA crate
