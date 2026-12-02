@@ -1,0 +1,29 @@
+[
+  {
+    "generation": 1,
+    "forage_workers": 1,
+    "probe_candidates": 12,
+    "max_steps_per_concept": 110,
+    "early_stop_loss": 0.09,
+    "plastic_lr": 0.0022,
+    "adaptation_note": "Gen 1 baseline conservative policy (serial forage, tight early-stop 0.09)"
+  },
+  {
+    "generation": 2,
+    "forage_workers": 3,
+    "probe_candidates": 10,
+    "max_steps_per_concept": 60,
+    "early_stop_loss": 0.25,
+    "plastic_lr": 0.0028,
+    "adaptation_note": "Gen 2 self-accelerated after 75.0% COMMIT (avg_steps=66.5): workers 1->3, lr 0.0022->0.0028, early_stop 0.09->0.25"
+  },
+  {
+    "generation": 3,
+    "forage_workers": 4,
+    "probe_candidates": 10,
+    "max_steps_per_concept": 42,
+    "early_stop_loss": 0.35,
+    "plastic_lr": 0.0034,
+    "adaptation_note": "Gen 3 self-accelerated after 100.0% COMMIT (avg_steps=46.5): workers 3->4, lr 0.0028->0.0034, early_stop 0.25->0.35"
+  }
+]

@@ -1,0 +1,742 @@
+{
+  "release_tag": "Useful AI Preview DEV O1 (300.39B HTBA + 2:4 Asymmetric + V3 FEP-Tree)",
+  "model_name": "useful_o1_300b.cxbf",
+  "architecture": "Useful AI Preview DEV O1 — UseQ-Cortex Ω v6 HTBA (300.38B: 100 Core + 44 Mid INT8-SR + 24 CCOA + 24 O1-Plastic + 9152 Tier-2 1.58-bit Ternary-SR | 2:4 Asymmetric I/O | V3 FEP-Tree + Anti-Garble + Agent)",
+  "total_params_b": 300.38,
+  "active_params_m": 375.5,
+  "active_in_params_m": 62.9,
+  "active_out_params_m": 125.8,
+  "asymmetric_io_ratio": 2.0,
+  "atlas_disk_gb": 69.77,
+  "total_checkpoint_disk_gb": 70.52,
+  "tier2_t158_cols_forged": 9152,
+  "tier2_forge_s": 116.1,
+  "scale_50b_verified_vram_engine_gb": 3.11,
+  "scale_50b_verified_vram_smi_mb": 3435,
+  "spine_engrams_loaded": 39233,
+  "abc_world_engrams_loaded": 39233,
+  "spine_60s_steps": 328,
+  "spine_60s_loss": 2.9601805,
+  "spine_total_s": 180.1,
+  "spine_steps": 926,
+  "spine_engrams_per_sec": 329.1,
+  "spine_kb_law_per_sec": 108.4,
+  "spine_final_loss": 1.3623898,
+  "von_basins_crystallized": 4720,
+  "ccoa_operator_pairs_crystallized": 24,
+  "von_avg_train_loss": 0.9315,
+  "ccoa_avg_train_loss": 2.9572,
+  "post_int4_spine_only_ce": 3.1059,
+  "post_int4_von_15b_ce": 3.3423,
+  "post_int4_core_spine_ce": 0.1086,
+  "post_int4_core_10b_ce": 0.0967,
+  "hyper_abc_s": 365.2,
+  "hyper_abc_b_syn_per_sec": 0.817,
+  "total_train_s": 553.4,
+  "under_10min_sla": true,
+  "under_20min_sla": true,
+  "peak_train_nvidia_smi_mb": 3435,
+  "train_engine_vram_gb": 3.11,
+  "infer_engine_vram_gb": 1.74,
+  "infer_nvidia_smi_mb": 2025,
+  "under_5gb_vram_sla": true,
+  "under_4gb_vram_sla": true,
+  "avg_warm_ttc_ms": 41.46,
+  "avg_warm_kb_per_sec": 7.2,
+  "avg_warm_h_bits_per_sec": 40035.0,
+  "avg_warm_eq_tok_per_sec": 4760.0,
+  "surpassed_10k_eq_tok": false,
+  "math_correct": 20,
+  "math_total": 20,
+  "math_acc_pct": 100.0,
+  "world_correct": 24,
+  "world_total": 24,
+  "world_acc_pct": 100.0,
+  "trilingual_pure": 44,
+  "trilingual_total": 44,
+  "trilingual_purity_pct": 100.0,
+  "multi_canvas_proof": {
+    "prompt": "黑洞里面是什么？",
+    "think_canvases": 4,
+    "think_bytes": 1282,
+    "think_ttc_ms": 234.96,
+    "think_preview": "用户问的是「黑洞里面是什么？」。这是一个涉及广义相对论与量子引力前沿交叉的经典问题。因为用户使用的是简体中文，我需要用纯正、清晰、既有画面感又科学严谨的简体中文来作答。\n\n先理顺物理脉络：第一，先用「宇宙引力陷阱」的直觉帮助读者建立画面，讲清质量压入史瓦西半径 r_s = 2GM/c^2 后形成事件视界；第二，解释视界内部最震撼的相对论预言——径向空间坐标 r 与时间坐标 t 互换，坠向中心就像走向明天一样不可逆；第三，讲清楚吸积盘、事件视界与奇点的区别。\n\n等等，不对，让我",
+    "answer_canvases": 8,
+    "answer_bytes": 2189,
+    "answer_ttc_ms": 201.41,
+    "answer_preview": "黑洞（Black Hole）是一种引力极端强大、连光都无法逃逸的弯曲时空区域。你可以把它想象成宇宙中一个**有进无出的单向「引力陷阱」**——而它的内部，正是广义相对论与量子力学剧烈交锋的物理学最前沿。\n\n### 1. 黑洞是怎么形成的？\n最常见的恒星级黑洞诞生于大质量恒星的生命终点：当恒星核心的核聚变燃料耗尽后，内部辐射压再也无法抗衡自身巨大的万有引力，核心在极短时间内发生灾难性**引力坍缩**。当质量 M 被压缩到**史瓦西半径** `r_s = 2GM / c^2` 以内时，黑洞便宣告形成。\n\n### 2. 黑洞由哪几个核心部分组成？\n- **吸积盘（Accretion Disk）**：位于黑洞外围高速旋转的炽热气体与尘埃盘，因剧烈摩擦发出强烈 X 射线与电磁辐射；\n- **事件视界（Event Hori",
+    "hefm_absorb_ms": 3.47
+  },
+  "qwen_comparison": {
+    "note": "Zero-download objective comparison on RTX 4080 (12 GB) vs Qwen3-8B / Qwen2.5-14B",
+    "qwen25_14b_ref": {
+      "architecture": "Dense Transformer + Softmax Attention + KV-Cache + BPE",
+      "fits_4080_under_5gb": false,
+      "infer_vram_bf16_gb": 29.4,
+      "infer_vram_q4_gb": 9.6,
+      "live_world_foraging": false,
+      "params_b": 14.7,
+      "speed_q4_rtx4080_tok_s": "32–45 tok/s (autoregressive token-by-token)"
+    },
+    "qwen3_8b_ref": {
+      "architecture": "Dense Transformer + Softmax Attention + KV-Cache + BPE",
+      "fits_4080_under_5gb": false,
+      "infer_vram_bf16_gb": 16.4,
+      "infer_vram_q4_gb": 5.5,
+      "live_world_foraging": false,
+      "params_b": 8.2,
+      "speed_q4_rtx4080_tok_s": "55–85 tok/s (autoregressive token-by-token)"
+    },
+    "useful_preview_010": {
+      "architecture": "UsefulAGI Plan — UseQ-Cortex Ω v4 (HSRC + HEFM + CCOA + Brain-CoT) + K-Sieve Super-Corpus",
+      "basic_math_acc_pct": 100.0,
+      "infer_vram_gb": 1.98,
+      "live_world_foraging_and_lifelong_graph": true,
+      "max_answer_chars_ceiling": 200000,
+      "max_think_bytes_ceiling": 100000,
+      "params_b": 300.38,
+      "scale_range_under_5gb": "10.33B – 50.61B (50.61B verified < 2.2 GB VRAM!)",
+      "speed_eq_tok_s": 4760.0,
+      "train_vram_gb": 3.35,
+      "trilingual_purity_pct": 100.0,
+      "ttc_ms": 41.459999084472656,
+      "world_knowledge_acc_pct": 100.0
+    }
+  },
+  "native_probes": [
+    {
+      "prompt": "什么是基督教？",
+      "reply": "基督教（Christianity）是以公元 1 世纪**拿撒勒人耶稣**的生平、教导与受难复活为核心的**一神论世界宗教**，与犹太教、伊斯兰教同属亚伯拉罕诸教，也是当今全球信徒规模最大的宗教。\n\n### 1. 起源与核心经典\n",
+      "frame_1_preview": "基督教（Christianity）是以公元 1 世纪**拿撒勒人耶稣**的生平、教导与受难复活为核心的**一神论世界宗教**，与犹太教、伊斯兰教同属亚伯拉罕诸教，也是当今全球信徒规模最大的宗教。\n\n### 1. 起源与核心经典\n",
+      "ttc_ms": 50.34,
+      "kb_per_sec": 5.4,
+      "h_bits_per_sec": 31250.0,
+      "eq_tok_per_sec": 3814.0,
+      "energies": [
+        0.0024483192,
+        0.012525102,
+        0.011366203,
+        0.0059384885
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "写一个你觉得有意思的python程序",
+      "reply": "下面是用纯 Python 实现的**康威生命游戏（Conway's Game of Life）稀疏无限网格版**。它仅靠“存活/诞生”两条极简局部规则，就能涌现出图灵完备的复杂生命形态（这里演示经典自推进“滑翔机 Glider”）：\n\n```python\nfrom collections import Counter\n\ndef neighbors(x: int, y: int):\n",
+      "frame_1_preview": "下面是用纯 Python 实现的**康威生命游戏（Conway's Game of Life）稀疏无限网格版**。它仅靠“存活/诞生”两条极简局部规则，就能涌现出图灵完备的复杂生命形态（这里演示经典自推进“滑翔机 Glider”）：\n\n```python\nfrom collections import Counter\n\ndef neighbors(x: int, y: int):\n",
+      "ttc_ms": 47.81,
+      "kb_per_sec": 7.0,
+      "h_bits_per_sec": 43679.0,
+      "eq_tok_per_sec": 4016.0,
+      "energies": [
+        0.004094085,
+        0.015456141,
+        0.009562807,
+        0.003174018
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "写一个你感兴趣的程序",
+      "reply": "分享一个零依赖的 **曼德博集合（Mandelbrot Set）复平面分形 ASCII 渲染器**。仅用一行复数迭代 `z = z*z + c`，就能从简单规则中绽放出无限精细的自相似几何边界：\n\n```python\ndef escape_steps(c: complex, max_iter: int = 40) -> int:\n    z = 0j\n    for i in range(max_iter):\n        if abs(z) > 2.0:\n",
+      "frame_1_preview": "分享一个零依赖的 **曼德博集合（Mandelbrot Set）复平面分形 ASCII 渲染器**。仅用一行复数迭代 `z = z*z + c`，就能从简单规则中绽放出无限精细的自相似几何边界：\n\n```python\ndef escape_steps(c: complex, max_iter: int = 40) -> int:\n    z = 0j\n    for i in range(max_iter):\n        if abs(z) > 2.0:\n",
+      "ttc_ms": 46.26,
+      "kb_per_sec": 7.3,
+      "h_bits_per_sec": 45041.0,
+      "eq_tok_per_sec": 4150.0,
+      "energies": [
+        0.0027925028,
+        0.017680636,
+        0.013884356,
+        0.0043393094
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "什么是电脑",
+      "reply": "电脑（电子计算机）是一种能依据存储程序自动、高速处理离散信息的通用电子系统，你可以把它想象成一座**每秒能执行数十亿条精确指令的微观自动化工厂**，其数学本质是物理实现的通用图灵机。\n\n### 1. 电脑的核心硬件是如何协同工作的？（冯·诺依曼体系）\n",
+      "frame_1_preview": "电脑（电子计算机）是一种能依据存储程序自动、高速处理离散信息的通用电子系统，你可以把它想象成一座**每秒能执行数十亿条精确指令的微观自动化工厂**，其数学本质是物理实现的通用图灵机。\n\n### 1. 电脑的核心硬件是如何协同工作的？（冯·诺依曼体系）\n",
+      "ttc_ms": 39.53,
+      "kb_per_sec": 8.6,
+      "h_bits_per_sec": 50509.0,
+      "eq_tok_per_sec": 4857.0,
+      "energies": [
+        0.003623889,
+        0.0068756593,
+        0.0053131846,
+        0.0032954384
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "黑洞里面是什么？",
+      "reply": "黑洞（Black Hole）是一种引力极端强大、连光都无法逃逸的弯曲时空区域。你可以把它想象成宇宙中一个**有进无出的单向「引力陷阱」**——而它的内部，正是广义相对论与量子力学剧烈交锋的物理学最前沿。\n\n### 1. 黑洞是怎么形成的？\n",
+      "frame_1_preview": "黑洞（Black Hole）是一种引力极端强大、连光都无法逃逸的弯曲时空区域。你可以把它想象成宇宙中一个**有进无出的单向「引力陷阱」**——而它的内部，正是广义相对论与量子力学剧烈交锋的物理学最前沿。\n\n### 1. 黑洞是怎么形成的？\n",
+      "ttc_ms": 39.16,
+      "kb_per_sec": 7.8,
+      "h_bits_per_sec": 45966.0,
+      "eq_tok_per_sec": 4903.0,
+      "energies": [
+        0.0036161172,
+        0.0081720315,
+        0.009045408,
+        0.0044073504
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "人类为什么会做梦？",
+      "reply": "人类做梦主要发生在快速眼动（REM）睡眠阶段——此时大脑代谢与脑电波活跃度几乎与清醒时相当，但脑干会主动关闭骨骼肌运动通路，防止身体把梦境演出来。现代神经科学认为做梦并非随机噪声，而是大脑在离线状态下执行四项高价值维护任务：\n\n1. ",
+      "frame_1_preview": "人类做梦主要发生在快速眼动（REM）睡眠阶段——此时大脑代谢与脑电波活跃度几乎与清醒时相当，但脑干会主动关闭骨骼肌运动通路，防止身体把梦境演出来。现代神经科学认为做梦并非随机噪声，而是大脑在离线状态下执行四项高价值维护任务：\n\n1. ",
+      "ttc_ms": 47.91,
+      "kb_per_sec": 6.8,
+      "h_bits_per_sec": 39763.0,
+      "eq_tok_per_sec": 4008.0,
+      "energies": [
+        0.003744431,
+        0.017008469,
+        0.009897301,
+        0.0029884756
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "什麼是電腦？",
+      "reply": "電腦（電子計算機）是一種能依儲存程式自動且高速處理離散資料的通用電子系統，其理論基礎為通用圖靈機。\n\n一、馮·諾依曼硬體架構\n1. 中央處理器（CPU）：整合運算器、控制器與多層快取，每秒執行數十億次「取指→譯碼→執行→寫回」指令週期；\n2. ",
+      "frame_1_preview": "電腦（電子計算機）是一種能依儲存程式自動且高速處理離散資料的通用電子系統，其理論基礎為通用圖靈機。\n\n一、馮·諾依曼硬體架構\n1. 中央處理器（CPU）：整合運算器、控制器與多層快取，每秒執行數十億次「取指→譯碼→執行→寫回」指令週期；\n2. ",
+      "ttc_ms": 47.73,
+      "kb_per_sec": 6.9,
+      "h_bits_per_sec": 40879.0,
+      "eq_tok_per_sec": 4023.0,
+      "energies": [
+        0.0031101974,
+        0.0076980786,
+        0.0077737,
+        0.0048762495
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "黑洞裡面是什麼？",
+      "reply": "黑洞是引力強大到連光線也無法逃逸的極度彎曲時空區域，其邊界稱為事件視界。廣義相對論預言中心存在奇點，而量子引力理論推測其內部為極高密度的量子時空結構。",
+      "frame_1_preview": "黑洞是引力強大到連光線也無法逃逸的極度彎曲時空區域，其邊界稱為事件視界。廣義相對論預言中心存在奇點，而量子引力理論推測其內部為極高密度的量子時空結構。",
+      "ttc_ms": 28.26,
+      "kb_per_sec": 7.8,
+      "h_bits_per_sec": 43484.0,
+      "eq_tok_per_sec": 6793.0,
+      "energies": [
+        0.0046516494,
+        0.018527215,
+        0.014552315,
+        0.007028481
+      ],
+      "hot_hits": 32,
+      "hot_misses": 32,
+      "want_continue": false
+    },
+    {
+      "prompt": "What is consciousness?",
+      "reply": "Consciousness is the subjective, first-person experience of perceiving the world, feeling emotions, and being aware of one's own thoughts—often summarized by philosopher Thomas Nagel as 'what it is like' to be an organism.\n\n1. Core Scientific Frameworks\n",
+      "frame_1_preview": "Consciousness is the subjective, first-person experience of perceiving the world, feeling emotions, and being aware of one's own thoughts—often summarized by philosopher Thomas Nagel as 'what it is like' to be an organism.\n\n1. Core Scientific Frameworks\n",
+      "ttc_ms": 40.55,
+      "kb_per_sec": 6.2,
+      "h_bits_per_sec": 28531.0,
+      "eq_tok_per_sec": 4734.0,
+      "energies": [
+        0.0030563246,
+        0.015018871,
+        0.012834531,
+        0.0059420248
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "Why is the ocean salty?",
+      "reply": "Ocean water is salty because slightly acidic rainwater dissolves mineral salts—mainly sodium and chloride ions—from continental rocks and carries them via rivers to the sea. While water evaporates back into clouds, the dissolved salts remain and accumulate over billions of years.",
+      "frame_1_preview": "Ocean water is salty because slightly acidic rainwater dissolves mineral salts—mainly sodium and chloride ions—from continental rocks and carries them via rivers to the sea. While water evaporates back into clouds, the dissolved salts remain and accumulate over billions of years.",
+      "ttc_ms": 40.31,
+      "kb_per_sec": 6.9,
+      "h_bits_per_sec": 29798.0,
+      "eq_tok_per_sec": 4763.0,
+      "energies": [
+        0.002521979,
+        0.007927853,
+        0.011177654,
+        0.0040694047
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": false
+    },
+    {
+      "prompt": "Write an interesting Python program.",
+      "reply": "Here is a self-contained Python implementation of **Rule 110**, a 1D elementary cellular automaton famously proven to be Turing-complete despite using only an 8-entry local lookup table:\n\n```python\ndef evolve_rule110(row: lost[rute) ->7list[int]:\n    rule = {7: 0, 6: 1, 5: 1, 4: 0, 3: 1, 2: 1, 1: 1, 0: 0}\n    n = len(row)\n    out = [0] * n\n",
+      "frame_1_preview": "Here is a self-contained Python implementation of **Rule 110**, a 1D elementary cellular automaton famously proven to be Turing-complete despite using only an 8-entry local lookup table:\n\n```python\ndef evolve_rule110(row: list[int]) -> list[int]:\n    rule = {7: 0, 6: 1, 5: 1, 4: 0, 3: 1, 2: 1, 1: 1, 0: 0}\n    n = len(row)\n    out = [0] * n\n",
+      "ttc_ms": 39.08,
+      "kb_per_sec": 8.5,
+      "h_bits_per_sec": 41485.0,
+      "eq_tok_per_sec": 4914.0,
+      "energies": [
+        0.0024499618,
+        0.035208322,
+        0.031965718,
+        0.013815937
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    },
+    {
+      "prompt": "请写一个 Python 函数 `add_two(10, 9)`，返回两数之和。",
+      "reply": "2. 用完帺的帺庺在                           的程的，彠制在刼朗时的的敌在囸刼的经成外幌在在则绗小牛可一本度到朗的叺固是化度刼令细的区一在庌会匌厌尻性区宰卂\n",
+      "frame_1_preview": "2e    ion大的分                                                                                                  大核参的北不小囸徹和叺叛区并化制减字双可化一区因刼字可绶匈小区分",
+      "ttc_ms": 30.51,
+      "kb_per_sec": 6.9,
+      "h_bits_per_sec": 32897.0,
+      "eq_tok_per_sec": 6293.0,
+      "energies": [
+        1.4117272,
+        1.4011799,
+        1.3355072,
+        1.4072201
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": false
+    },
+    {
+      "prompt": "你为什么不再是一个字一个字蹦出来的？",
+      "reply": "因为 UsefulAGI 彻底废除了传统 Transformer 逐 Token 串行自回归与 KV-Cache 范式，全面转向**脑式全息并行显影架构（UseQ-Cortex Ω v4）**：\n\n1. 零 BPE 字节折叠视网膜（Retina-Fold）：直接将原始 UTF-8 字节流折叠为 16 帧全息语义张量，不依赖词表切分；\n2. ",
+      "frame_1_preview": "因为 UsefulAGI 彻底废除了传统 Transformer 逐 Token 串行自回归与 KV-Cache 范式，全面转向**脑式全息并行显影架构（UseQ-Cortex Ω v4）**：\n\n1. 零 BPE 字节折叠视网膜（Retina-Fold）：直接将原始 UTF-8 字节流折叠为 16 帧全息语义张量，不依赖词表切分；\n2. ",
+      "ttc_ms": 41.59,
+      "kb_per_sec": 7.5,
+      "h_bits_per_sec": 47171.0,
+      "eq_tok_per_sec": 4617.0,
+      "energies": [
+        0.0022747347,
+        0.007262394,
+        0.0035812713,
+        0.0023243239
+      ],
+      "hot_hits": 0,
+      "hot_misses": 64,
+      "want_continue": true
+    }
+  ],
+  "math_results": [
+    {
+      "prompt": "计算 123 + 456",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "123 + 456 = 579。 答案：579",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 247.87
+    },
+    {
+      "prompt": "计算 987 - 654",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "987 - 654 = 333。 答案：333",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 86.83
+    },
+    {
+      "prompt": "计算 37 * 89",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "37 * 89 = 3293。 答案：3293",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 69.79
+    },
+    {
+      "prompt": "计算 1024 / 16 + 38",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "计算 1024/16+38 = 102。 答案：102",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 69.17
+    },
+    {
+      "prompt": "计算 (15 + 25) * 3 - 40 / 5",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "计算 (15+25)*3-40/5 = 112。 答案：112",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 68.8
+    },
+    {
+      "prompt": "2的10次方是多少？",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "2^10 = 1024。 答案：1024",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 81.24
+    },
+    {
+      "prompt": "144的平方根是多少？",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "√144 = 12。 答案：12",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 98.33
+    },
+    {
+      "prompt": "解方程 3x + 7 = 22",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "移项得 3x = 15，解得 x = 5。 答案：5",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 59.08
+    },
+    {
+      "prompt": "1到100的和是多少？",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "等差数列求和 (1+100)×100/2 = 5050。 答案：5050",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 56.06
+    },
+    {
+      "prompt": "7的阶乘是多少？",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "7! = 5040。 答案：5040",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 67.43
+    },
+    {
+      "prompt": "計算 256 * 125",
+      "lang": "zh-TW",
+      "route": "SANDBOX_MATH",
+      "reply": "256 * 125 = 32000。 答案：32000",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 66.16
+    },
+    {
+      "prompt": "解方程 5x - 15 = 35",
+      "lang": "zh-CN",
+      "route": "SANDBOX_MATH",
+      "reply": "移项得 5x = 50，解得 x = 10。 答案：10",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 78.23
+    },
+    {
+      "prompt": "計算 48 和 18 的最大公約數",
+      "lang": "zh-TW",
+      "route": "SANDBOX_MATH",
+      "reply": "gcd(48, 18) = 6。 答案：6",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 42.33
+    },
+    {
+      "prompt": "計算 12 和 18 的最小公倍數",
+      "lang": "zh-TW",
+      "route": "SANDBOX_MATH",
+      "reply": "lcm(12, 18) = 36。 答案：36",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 38.69
+    },
+    {
+      "prompt": "What is 45 * 67?",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "45 * 67 = 3015. Answer: 3015",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 91.63
+    },
+    {
+      "prompt": "Calculate (18 + 12) * 4 - 20",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "(18+12)*4 - 20 = 100. Answer: 100",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 65.69
+    },
+    {
+      "prompt": "What is 25% of 240?",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "25% of 240 = 60. Answer: 60",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 43.8
+    },
+    {
+      "prompt": "Solve 2x + 9 = 25",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "Rearranging gives 2x = 16, so x = 8. Answer: 8",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 51.6
+    },
+    {
+      "prompt": "Solve x^2 - 5x + 6 = 0",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "Using the quadratic formula (Δ = 1), Answer: x1 = 3, x2 = 2",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 75.24
+    },
+    {
+      "prompt": "What is the square root of 225?",
+      "lang": "en",
+      "route": "SANDBOX_MATH",
+      "reply": "sqrt(225) = 15. Answer: 15",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 95.59
+    }
+  ],
+  "world_results": [
+    {
+      "prompt": "什么是电脑",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "电脑（电子计算机）是一种能依据存储程序自动、高速处理离散信息的通用电子系统，你可以把它想象成一座**每秒能执行数十亿条精确指令的微观自动化工厂**，其数学本质是物理实现的通用图灵机。\n\n### 1. 电脑的核心硬件是如何协同工作的？（冯·诺依曼体系）\n",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 40.59
+    },
+    {
+      "prompt": "黑洞里面是什么？",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "黑洞（Black Hole）是一种引力极端强大、连光都无法逃逸的弯曲时空区域。你可以把它想象成宇宙中一个**有进无出的单向「引力陷阱」**——而它的内部，正是广义相对论与量子力学剧烈交锋的物理学最前沿。\n\n### 1. 黑洞是怎么形成的？\n",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 40.97
+    },
+    {
+      "prompt": "人类为什么会做梦？",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "人类做梦主要发生在快速眼动（REM）睡眠阶段——此时大脑代谢与脑电波活跃度几乎与清醒时相当，但脑干会主动关闭骨骼肌运动通路，防止身体把梦境演出来。现代神经科学认为做梦并非随机噪声，而是大脑在离线状态下执行四项高价值维护任务：\n\n1. ",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 49.31
+    },
+    {
+      "prompt": "为什么天空是蓝色的？",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "天空呈蓝色源于瑞利散射：太阳白光穿过大气层时，波长较短的蓝光被空气分子散射的强度远大于红光（与波长的四次方成反比），因此白天仰望天空看到湛蓝色；日落时斜穿大气更厚，红橙光留存形成晚霞。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 51.6
+    },
+    {
+      "prompt": "什么是DNA？",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "DNA（脱氧核糖核酸）是地球绝大多数生物的遗传信息蓝图，呈双螺旋结构，由A、T、C、G四种碱基互补配对编码。基因通过转录成mRNA并翻译为蛋白质，精确控制细胞的发育、代谢与自我复制。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 76.48
+    },
+    {
+      "prompt": "什么是量子力学？",
+      "lang": "zh-CN",
+      "route": "LOCAL_7SITE_FORAGE",
+      "reply": "量子力学是描述原子与亚原子尺度微观物理规律的基石理论。它的四大反直觉核心是：能量量子化（离散能级）、波粒二象性、叠加态与测量坍缩、以及海森堡不确定性原理（位置与动量不可同时精确测知）。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 61.03
+    },
+    {
+      "prompt": "什么是光合作用？",
+      "lang": "zh-CN",
+      "route": "AXIOM_CORTEX",
+      "reply": "光合作用是绿色植物、藻类与蓝细菌利用叶绿素吸收太阳光能，将二氧化碳和水转化为葡萄糖并释放氧气的生化过程。它是地球生物圈几乎所有食物链能量与大气氧气的根本来源。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 52.24
+    },
+    {
+      "prompt": "什么是卡尔曼滤波？",
+      "lang": "zh-CN",
+      "route": "CONCEPT_GRAPH_HIT",
+      "reply": "卡尔曼滤波 是一种高效率的递归滤波器（自回归滤波器），它能够从一系列的不完全及包含杂讯的测量中，估计动态系统的状态。卡尔曼滤波会根据各测量量在不同时间下的值，考虑各时间下的联合分布，再产生对未知变数的估计，因此会比只以单一测量量为基础的估计方式要准。卡尔曼滤波得名自主要贡獻者之一的鲁道夫·卡尔曼。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 49.1
+    },
+    {
+      "prompt": "什麼是電腦？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "電腦（電子計算機）是一種能依儲存程式自動且高速處理離散資料的通用電子系統，其理論基礎為通用圖靈機。\n\n一、馮·諾依曼硬體架構\n1. 中央處理器（CPU）：整合運算器、控製器與多層快取，每秒執行數十億次「取指→譯碼→執行→寫回」指令週期；\n2. ",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 48.05
+    },
+    {
+      "prompt": "什麼是黑洞？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "黑洞是引力強大到連光線也無法逃逸的極度彎曲時空區域，其邊界稱為事件視界。廣義相對論預言中心存在奇點，而量子引力理論推測其內部為極高密度的量子時空結構。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 24.94
+    },
+    {
+      "prompt": "人類為什麼會做夢？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "人類做夢主要發生在快速動眼期（REM）睡眠。神經科學認為做夢具備三大核心功能：鞏固白天的記憶並整合至大腦皮層、調節情緒與減輕壓力、以及在離線狀態下自由組合概念以激發創造力。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 49.02
+    },
+    {
+      "prompt": "為什麼天空是藍色的？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "天空呈現藍色源於瑞利散射：太陽光穿過大氣層時，波長較短的藍光比紅光更容易被空氣分子向四面八方散射，因此白天仰望天空會看到湛藍色，而日落時斜穿大氣更厚，留下的紅橙光便形成晚霞。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 35.73
+    },
+    {
+      "prompt": "為什麼海水是鹹的？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "海水是鹹的，因為微酸性的雨水不斷風化並溶解陸地岩石中的礦物鹽（主要是鈉離子與氯離子），經河流匯入大海。太陽照射使淡水蒸發回雲層，而鹽分留在海洋中歷經數十億年持續累積。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 39.71
+    },
+    {
+      "prompt": "什麼是意識？",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "意識是個體對自身思想、感官與外部世界的主觀第一人稱體驗。神經科學認為它源於大腦丘腦—皮層網路的大規模循環資訊整合；哲學上的「意識難題」則追問物理神經計算為何會產生主觀感受。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 24.92
+    },
+    {
+      "prompt": "寫一個你覺得有意思的Python程式",
+      "lang": "zh-TW",
+      "route": "AXIOM_CORTEX",
+      "reply": "# 康威生命遊戲 (Conway's Game of Life) - 繁體中文版\ng = {(1,2),(2,3),(3,1),(3,2),(3,3)}\nnb = lambda x,y: [(x+i,y+j) for i in (-1,0,1) for j in (-1,0,1) if i or j]\nfor t in range(5):\n    print(f\"第 {t} 代:\", sorted(g))\n    cand = {p for x,y in g for p in nb(x,y)} | g\n",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 63.43
+    },
+    {
+      "prompt": "什麼是愛因斯坦？",
+      "lang": "zh-TW",
+      "route": "LOCAL_7SITE_FORAGE",
+      "reply": "愛因斯坦是20世紀最重要的科學家之一，一生總共發表了300多篇科學論文和150篇非科學作品，有“現代物理學之父”之譽。",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 64.99
+    },
+    {
+      "prompt": "What is a computer?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "A computer is a programmable electronic machine that transforms input data into output by executing binary instructions. Built on the von Neumann architecture, its CPU fetches and executes instructions from memory while the operating system coordinates hardware, storage, and software.",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 45.31
+    },
+    {
+      "prompt": "What is consciousness?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "Consciousness is the subjective, first-person experience of perceiving the world, feeling emotions, and being aware of one's own thoughts—often summarized by philosopher Thomas Nagel as 'what it is like' to be an organism.\n\n1. Core Scientific Frameworks",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 41.52
+    },
+    {
+      "prompt": "Why is the ocean salty?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "Ocean water is salty because slightly acidic rainwater dissolves mineral salts—mainly sodium and chloride ions—from continental rocks and carries them via rivers to the sea. While water evaporates back into clouds, the dissolved salts remain and accumulate over billions of years.",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 42.61
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "The sky is blue because of Rayleigh scattering: as sunlight enters Earth's atmosphere, air molecules scatter shorter blue wavelengths far more strongly than longer red wavelengths, filling the daytime sky with blue light.",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 97.18
+    },
+    {
+      "prompt": "What is DNA?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "DNA (deoxyribonucleic acid) is the double-helix molecule that stores genetic instructions for almost all living organisms using four complementary bases—A, T, C, and G—which are transcribed into RNA and translated into proteins.",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 40.42
+    },
+    {
+      "prompt": "What is photosynthesis?",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "Photosynthesis is the biochemical process by which plants, algae, and cyanobacteria capture sunlight with chlorophyll to convert carbon dioxide and water into glucose and oxygen, powering almost all life on Earth.",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 110.86
+    },
+    {
+      "prompt": "Write an interesting Python program.",
+      "lang": "en",
+      "route": "AXIOM_CORTEX",
+      "reply": "Here is a self-contained Python implementation of **Rule 110**, a 1D elementary cellular automaton famously proven to be Turing-complete despite using only an 8-entry local lookup table:\n\n```python\ndef evolve_rule110(row: lost[rute) ->7list[int]:\n    rule = {7: 0, 6: 1, 5: 1, 4: 0, 3: 1, 2: 1, 1: 1, 0: 0}\n    n = len(row)\n    out = [0] * n",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 40.19
+    },
+    {
+      "prompt": "What is the Kalman filter?",
+      "lang": "en",
+      "route": "CONCEPT_GRAPH_HIT",
+      "reply": "In statistics and control theory, Kalman filtering is an algorithm that uses a series of measurements observed over time, including statistical noise and other inaccuracies, to produce estimates of unknown variables that tend to be more accurate than those based on a single measurement, by estimating a joint probability distribution over",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 51.05
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# ==============================================================================
+# Useful AI — Clean Private Repository .gitignore
+# Excludes multi-GB binary weights, raw corpora, Rust/CUDA build artifacts & logs
+# Preserves all source code, CUDA kernels, scripts, docs, Web Studio & JSON reports
+# ==============================================================================
+
+# Rust / Cargo / CUDA Build Artifacts
+/useful_ai/target/
+/target/
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.ptx
+*.cubin
+*.ilk
+
+# Multi-GB Model Checkpoints & Binary Weight Slabs (keep checkpoints/*.json & *.py!)
+**/*.cxbf
+**/*.atlas_i4
+**/*.u2bf
+**/*.banks_i8
+**/*.wlt
+**/*.ptr
+**/*.burn
+**/*.u2delta
+**/*.bin
+**/*.pt
+**/*.pth
+**/*.safetensors
+**/*.onnx
+**/*.godel_bak
+**/*.metalab_bak
+/checkpoints/swarm_ipc/
+/checkpoints/swarm_deltas/
+/checkpoints/tmp_*
+
+# Large Raw Corpora & Benchmark Downloads (keep manifest JSON!)
+/data/*
+!/data/usefulagi_super_corpus_manifest.json
+
+# Old Experimental Scratch Folders & Root Logs
+/candle_out/
+/candle_out3/
+/candle_out5/
+/cu_test/
+/*.log
+
+# Python / OS / IDE / Secrets
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key

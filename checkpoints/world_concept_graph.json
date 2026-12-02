@@ -1,0 +1,1001 @@
+{
+  "en:boyer–moore majority vote algorithm": {
+    "canonical_key": "en:boyer–moore majority vote algorithm",
+    "query": "What is Boyer–Moore majority vote algorithm?",
+    "summary_zh": "博耶-摩尔多数投票算法,中文常作多数投票算法、摩尔投票算法等，是一种用来寻找一组元素中占多数元素的常数空间复杂度、线性时间复杂度算法。这一算法也是处理数据流的一种典型算法。",
+    "summary_en": "The Boyer–Moore majority vote algorithm is an algorithm for finding the majority of a sequence of elements using linear time and a constant number of words of memory. It is named after Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/多数投票算法 | https://en.wikipedia.org/wiki/Boyer–Moore_majority_vote_algorithm | openalex:Boyer–Moore majority vote algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-TW:適應性霍夫曼編碼": {
+    "canonical_key": "zh-TW:適應性霍夫曼編碼",
+    "query": "什麼是適應性霍夫曼編碼？",
+    "summary_zh": "适应性霍夫曼编码，又称动态霍夫曼编码，是基于霍夫曼编码的适自适应编码技术。它允许在符号正在传输时构建代码，允许一次编码并适应数据中变化的条件，即随着数据流的到达，动态地收集和更新符号的概率。",
+    "summary_en": "Adaptive Huffman coding is an adaptive coding technique based on Huffman coding. It permits building the code as the symbols are being transmitted, having no initial knowledge of source distribution, that allows one-pass encoding and adaptation to changing conditions in data.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/適應性霍夫曼編碼 | https://en.wikipedia.org/wiki/Adaptive_Huffman_coding | openalex:Adaptive Huffman coding(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:dream": {
+    "canonical_key": "zh-CN:dream",
+    "query": "Dream",
+    "summary_zh": "Dreamcatcher，是韩国Dreamcatcher Company旗下的K-POP七人女子团体。由祉攸、秀雅、始娟、韩东、裕賢、多美及佳泫及组成。于2017年1月13日以单曲专辑《惡梦》正式出道。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/Dreamcatcher",
+    "verified_unix": 1796202691,
+    "recall_hits": 1
+  },
+  "en:embedded zerotrees of wavelet transforms": {
+    "canonical_key": "en:embedded zerotrees of wavelet transforms",
+    "query": "What is Embedded zerotrees of wavelet transforms?",
+    "summary_zh": "嵌入式零树小波EmbeddedZerotreesofWavelettransforms是一种有损的影像压缩演算法。在高压缩率的情况下，大部分次频带转换所产生的的係数都会是0，或是非常接近0。",
+    "summary_en": "Embedded zerotrees of wavelet transforms is a lossy image compression algorithm. At low bit rates, i.e.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/嵌入式零樹小波 | https://en.wikipedia.org/wiki/Embedded_zerotrees_of_wavelet_transforms | openalex:Embedded zerotrees of wavelet transforms(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:dynamic markov compression": {
+    "canonical_key": "en:dynamic markov compression",
+    "query": "What is Dynamic Markov compression?",
+    "summary_zh": "动态马可夫压缩是一种无损压缩演算法，由GordanCormack和NigelHorspool发明。该演算法类似预测性算术编码，不同的是输入资料预测是以位元为单位，而非位元组。",
+    "summary_en": "Dynamic Markov compression is a lossless data compression algorithm developed by Gordon Cormack and Nigel Horspool. It uses predictive arithmetic coding similar to prediction by partial matching, except that the input is predicted one bit at a time.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/動態馬可夫壓縮 | https://en.wikipedia.org/wiki/Dynamic_Markov_compression | openalex:Dynamic Markov compression(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:algorithmic composition": {
+    "canonical_key": "en:algorithmic composition",
+    "query": "What is Algorithmic composition?",
+    "summary_zh": "算法作曲，亦称自动作曲，是指使用演算法或明确的形式化规则来创作音乐的技术与实踐。在此过程中，一个由人类设计或由机器学习生成的程序，会有意地参与音乐的创作决策。",
+    "summary_en": "Algorithmic composition is the technique of using algorithms to create music. Algorithms have been used to compose music for centuries; the procedures used to plot voice-leading in Western counterpoint, for example, can often be reduced to algorithmic determinacy.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法作曲 | https://en.wikipedia.org/wiki/Algorithmic_composition | openalex:Algorithmic composition(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:迪杰斯特拉算法": {
+    "canonical_key": "zh-TW:迪杰斯特拉算法",
+    "query": "什麼是迪杰斯特拉算法？",
+    "summary_zh": "戴克斯特拉算法，又称迪杰斯特拉算法、Dijkstra算法，是由荷兰计算机科学家艾兹赫尔·戴克斯特拉在1956年发现的算法，并于3年后在期刊上发表。戴克斯特拉算法使用类似广度优先搜索的方法解决赋权图的单源最短路径问题。",
+    "summary_en": "Dijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a weighted graph, which may represent, for example, a road network. It was conceived by computer scientist Edsger W. Dijkstra in 1956 and published three years later.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/戴克斯特拉算法 | https://en.wikipedia.org/wiki/Dijkstra's algorithm | openalex:Dijkstra's algorithm(105911_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "en:bibcode": {
+    "canonical_key": "en:bibcode",
+    "query": "What is Bibcode?",
+    "summary_zh": "bibcode是许多天文学数据系统用于指定参考文献的标识符。bibcode研发用于SIMBAD和NASA/IPAC外银河系数据库，但目前已经获得更广阔的适用范围，如NASA的天体物理数据系统。",
+    "summary_en": "The bibcode is a compact identifier used by several astronomical data systems to uniquely specify literature references.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Bibcode | https://en.wikipedia.org/wiki/Bibcode | openalex:Bibcode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:blake": {
+    "canonical_key": "zh-CN:blake",
+    "query": "什么是BLAKE？",
+    "summary_zh": "BLAKE和BLAKE2是基于丹尼尔·J·伯恩斯坦ChaCha流密码的密码散列函数。与SHA-2一样，有两种不同字大小的变体。",
+    "summary_en": "BLAKE is a cryptographic hash function based on Daniel J. Bernstein's ChaCha stream cipher, but a permuted copy of the input block, XORed with round constants, is added before each ChaCha round.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/BLAKE | https://en.wikipedia.org/wiki/BLAKE_(hash_function) | openalex:BLAKE (hash function)(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:迪菲-赫爾曼密钥交换": {
+    "canonical_key": "zh-TW:迪菲-赫爾曼密钥交换",
+    "query": "什麼是迪菲-赫爾曼密钥交换？",
+    "summary_zh": "迪菲-赫尔曼密鑰交换 是一种安全协议。它可以让双方在完全没有对方任何预先信息的条件下通过不安全信道建立起一个密钥。这个密钥可以在后续的通讯中作为对称密钥来加密通讯内容。公鑰交换的概念最早由瑞夫·墨克 提出，而这个密鑰交换方法由惠特菲尔德·迪菲 和马丁·赫尔曼 于1976年首次发表。马丁·赫尔曼曾主张这个密鑰交换方法，应被称为迪菲-赫尔曼-墨克密鑰交换。",
+    "summary_en": "Diffie–Hellman (DH) key exchange is a mathematical method of securely generating a symmetric cryptographic key over a public channel. It is named after Whitfield Diffie and Martin Hellman who published it in 1976. DH is one of the earliest practical examples of key exchange implemented within the field of cryptography.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/迪菲-赫爾曼密鑰交換 | https://en.wikipedia.org/wiki/Diffie–Hellman key exchange | openalex:Diffie-Hellman key exchange(23542_papers)",
+    "verified_unix": 1796195565,
+    "recall_hits": 0
+  },
+  "zh-TW:動態馬可夫壓縮": {
+    "canonical_key": "zh-TW:動態馬可夫壓縮",
+    "query": "什麼是動態馬可夫壓縮？",
+    "summary_zh": "动态马可夫压缩是一种无损压缩演算法，由GordanCormack和NigelHorspool发明。该演算法类似预测性算术编码，不同的是输入资料预测是以位元为单位，而非位元组。",
+    "summary_en": "Dynamic Markov compression is a lossless data compression algorithm developed by Gordon Cormack and Nigel Horspool. It uses predictive arithmetic coding similar to prediction by partial matching, except that the input is predicted one bit at a time.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/動態馬可夫壓縮 | https://en.wikipedia.org/wiki/Dynamic_Markov_compression | openalex:Dynamic Markov compression(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:disjoint-set data structure": {
+    "canonical_key": "en:disjoint-set data structure",
+    "query": "What is Disjoint-set data structure?",
+    "summary_zh": "在计算机科学中，并查集 是一种数据结构，用于处理一些不交集 的合并及查询问题。并查集支持如下操作：\n查询（find）：查询某个元素属于哪个集合，通常是返回集合内的一个“代表元素”。这个操作是为了判断两个元素是否在同一个集合之中。\n合并（unite/merge）：将两个集合合并为一个。\n添加：添加一个新集合，其中有一个新元素。添加操作不如查询和合并操作重要，常常被忽略。",
+    "summary_en": "In computer science, a disjoint-set data structure, also called a union–find data structure or merge–find set, is a data structure that stores a collection of disjoint (non-overlapping) sets. Equivalently, it stores a partition of a set into disjoint subsets. It provides operations for adding new sets, merging sets, and finding",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/并查集 | https://en.wikipedia.org/wiki/Disjoint-set data structure | openalex:Disjoint-set data structure(301094_papers)",
+    "verified_unix": 1796195660,
+    "recall_hits": 0
+  },
+  "zh-TW:統一碼二進製有序壓縮": {
+    "canonical_key": "zh-TW:統一碼二進製有序壓縮",
+    "query": "什麼是統一碼二進製有序壓縮？",
+    "summary_zh": "统一码二进制有序压缩是统一码技术注解文件所定义的规范，可以兼容MIME的统一码压缩方案。",
+    "summary_en": "Binary Ordered Compression for Unicode is a MIME-compatible Unicode compression scheme. BOCU-1 combines the wide applicability of UTF-8 with the compactness of Standard Compression Scheme for Unicode.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/統一碼二進制有序壓縮 | https://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode | openalex:Binary Ordered Compression for Unicode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:burrows-wheeler变换": {
+    "canonical_key": "zh-CN:burrows-wheeler变换",
+    "query": "什么是Burrows-Wheeler变换？",
+    "summary_zh": "Burrows–WheelerTransform，是一个被应用在数据压缩技术中的算法。该算法于1994年被MichaelBurrows和DavidWheeler在位于加利福尼亚州帕洛阿尔托的DEC系统研究中心发明。",
+    "summary_en": "The Burrows–Wheeler transform rearranges a character string into runs of similar characters, in a manner that can be reversed to recover the original string.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Burrows-Wheeler变换 | https://en.wikipedia.org/wiki/Burrows–Wheeler_transform | openalex:Burrows–Wheeler transform(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:raft (algorithm)": {
+    "canonical_key": "en:raft (algorithm)",
+    "query": "What is Raft (algorithm)?",
+    "summary_zh": "",
+    "summary_en": "Raft is a consensus algorithm designed as an alternative to the Paxos family of algorithms. It was meant to be more understandable than Paxos by means of separation of logic, but it is also formally proven safe and offers some additional features. Raft offers a generic way to distribute a state machine across a cluster of comput",
+    "source": "ExoRSI: https://en.wikipedia.org/wiki/Raft (algorithm) | openalex:Raft (algorithm)(46400_papers)",
+    "verified_unix": 1796195765,
+    "recall_hits": 0
+  },
+  "zh-CN:卡尔曼滤波": {
+    "canonical_key": "zh-CN:卡尔曼滤波",
+    "query": "什么是卡尔曼滤波？",
+    "summary_zh": "卡尔曼滤波 是一种高效率的递归滤波器（自回归滤波器），它能够从一系列的不完全及包含杂讯的测量中，估计动态系统的状态。卡尔曼滤波会根据各测量量在不同时间下的值，考慮各时间下的联合分布，再产生对未知变数的估计，因此会比只以单一测量量为基础的估计方式要准。卡尔曼滤波得名自主要贡獻者之一的鲁道夫·卡尔曼。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/卡尔曼滤波",
+    "verified_unix": 1796194766,
+    "recall_hits": 1
+  },
+  "zh-CN:零知识证明": {
+    "canonical_key": "zh-CN:零知识证明",
+    "query": "什么是零知识证明？",
+    "summary_zh": "密码学中，零知识证明 或零知识协议 是一方（证明者）向另一方（检验者）证明某命题的方法，特点是过程中除「该命题为真」之事外，不泄露任何资讯。因此，可理解成「零洩密证明」。例如，欲向人证明自己拥有某情报，则直接公开该情报即可，但如此则会将该细节亦一并泄露；零知识证明的精粹在于，如何证明自己拥有该情报而不必透露情报内容。这也是零知识证明的难点。",
+    "summary_en": "In cryptography, a zero-knowledge proof is a protocol in which one party can convince another party that some given statement is true, without conveying to the verifier any information beyond the mere fact of that statement's truth. The intuition behind the nontriviality of zero-knowledge proofs is that it is trivial to prove po",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/零知识证明 | https://en.wikipedia.org/wiki/Zero-knowledge proof | openalex:Zero-knowledge proof(856584_papers)",
+    "verified_unix": 1796195663,
+    "recall_hits": 0
+  },
+  "zh-CN:lz4": {
+    "canonical_key": "zh-CN:lz4",
+    "query": "什么是LZ4？",
+    "summary_zh": "LZ4是一种无损数据压缩算法，着重于压缩和解压缩速度，它属于面向字节的LZ77压缩类型。",
+    "summary_en": "LZ4 is a lossless data compression algorithm optimized for fast compression and decompression. It belongs to the LZ77 family of byte-oriented compression schemes.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/LZ4 | https://en.wikipedia.org/wiki/LZ4_(compression_algorithm) | openalex:LZ4 (compression algorithm)(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "zh-TW:kmp算法": {
+    "canonical_key": "zh-TW:kmp算法",
+    "query": "什麼是KMP算法？",
+    "summary_zh": "在计算机科学中，克努斯-莫里斯-普拉特字符串查找算法 可在一个字符串S内查找一个词W的出现位置。一个词在不匹配时本身就包含足够的信息来确定下一个匹配可能的开始位置，此算法利用这一特性以避免重新检查先前配对的字符。",
+    "summary_en": "In computer science, the Knuth–Morris–Pratt algorithm is a string-searching algorithm that searches for occurrences of a \"word\" W within a main \"text string\" S by employing the observation that when a mismatch occurs, the word itself embodies sufficient information to determine where the next match could begin, thus bypassing re",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/KMP算法 | https://en.wikipedia.org/wiki/Knuth–Morris–Pratt algorithm | openalex:Knuth-Morris-Pratt algorithm(2738_papers)",
+    "verified_unix": 1796195662,
+    "recall_hits": 0
+  },
+  "zh-TW:自動化定理證明": {
+    "canonical_key": "zh-TW:自動化定理證明",
+    "query": "什麼是自動化定理證明？",
+    "summary_zh": "自动化定理证明是自动推理体系中发展最成熟的子领域，其目的是使用电子计算机程序来进行数学定理的证明。对于不同的公理系统，自动定理证明器能够推论出一个定理在此系统下是正确的、不可证明的还是错误的。",
+    "summary_en": "Automated theorem proving, also known as automated deduction, is a subfield of automated reasoning and mathematical logic dealing with proving mathematical theorems by computer programs. Automated reasoning over mathematical proof was a major motivating factor for the development of computer science.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/自動化定理證明 | https://en.wikipedia.org/wiki/Automated_theorem_proving | openalex:Automated theorem proving(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:a律编码": {
+    "canonical_key": "zh-CN:a律编码",
+    "query": "什么是A律编码？",
+    "summary_zh": "A律编码，也称作A律压缩、A律压扩，是一种非均匀编码算法。该编码算法通过为小信号提供更高的量化精度，以优化语音等模拟信号量化为数字信号后的动态范围。",
+    "summary_en": "An A-law algorithm is a standard companding algorithm, used in European eight-bit PCM digital communications systems to optimize, i.e. modify, the dynamic range of an analog signal for digitizing.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/A律编码 | https://en.wikipedia.org/wiki/A-law_algorithm | openalex:A-law algorithm(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:多数投票算法": {
+    "canonical_key": "zh-CN:多数投票算法",
+    "query": "什么是多数投票算法？",
+    "summary_zh": "博耶-摩尔多数投票算法,中文常作多数投票算法、摩尔投票算法等，是一种用来寻找一组元素中占多数元素的常数空间复杂度、线性时间复杂度算法。这一算法也是处理数据流的一种典型算法。",
+    "summary_en": "The Boyer–Moore majority vote algorithm is an algorithm for finding the majority of a sequence of elements using linear time and a constant number of words of memory. It is named after Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/多数投票算法 | https://en.wikipedia.org/wiki/Boyer–Moore_majority_vote_algorithm | openalex:Boyer–Moore majority vote algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-TW:並查集": {
+    "canonical_key": "zh-TW:並查集",
+    "query": "什麼是並查集？",
+    "summary_zh": "在计算机科学中，并查集 是一种数据结构，用于处理一些不交集 的合并及查询问题。并查集支持如下操作：\n查询（find）：查询某个元素属于哪个集合，通常是返回集合内的一个“代表元素”。这个操作是为了判断两个元素是否在同一个集合之中。\n合并（unite/merge）：将两个集合合并为一个。\n添加：添加一个新集合，其中有一个新元素。添加操作不如查询和合并操作重要，常常被忽略。",
+    "summary_en": "In computer science, a disjoint-set data structure, also called a union–find data structure or merge–find set, is a data structure that stores a collection of disjoint (non-overlapping) sets. Equivalently, it stores a partition of a set into disjoint subsets. It provides operations for adding new sets, merging sets, and finding",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/并查集 | https://en.wikipedia.org/wiki/Disjoint-set data structure | openalex:Disjoint-set data structure(301094_papers)",
+    "verified_unix": 1796195660,
+    "recall_hits": 0
+  },
+  "en:automated theorem proving": {
+    "canonical_key": "en:automated theorem proving",
+    "query": "What is Automated theorem proving?",
+    "summary_zh": "自动化定理证明是自动推理体系中发展最成熟的子领域，其目的是使用电子计算机程序来进行数学定理的证明。对于不同的公理系统，自动定理证明器能够推论出一个定理在此系统下是正确的、不可证明的还是错误的。",
+    "summary_en": "Automated theorem proving, also known as automated deduction, is a subfield of automated reasoning and mathematical logic dealing with proving mathematical theorems by computer programs. Automated reasoning over mathematical proof was a major motivating factor for the development of computer science.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/自動化定理證明 | https://en.wikipedia.org/wiki/Automated_theorem_proving | openalex:Automated theorem proving(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "en:chinese remainder theorem": {
+    "canonical_key": "en:chinese remainder theorem",
+    "query": "What is Chinese remainder theorem?",
+    "summary_zh": "中国剩余定理 又称孙子定理、中国余数定理，是数论中的一个关于一元线性同余方程组的定理，说明了一元线性同余方程组有解的准则以及求解方法。该定理在中国古代也被称为「韩信点兵」、「求一术」 、「鬼谷算」 、「隔墻算」 、「剪管术」 、「秦王暗点兵」、「物不知数」等。",
+    "summary_en": "In mathematics, the Chinese remainder theorem states that if one knows the remainders of the Euclidean division of an integer n by several integers, then one can determine uniquely the remainder of the division of n by the product of these integers, under the condition that the divisors are pairwise coprime.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/中国剩余定理 | https://en.wikipedia.org/wiki/Chinese remainder theorem | openalex:Chinese remainder theorem(75848_papers)",
+    "verified_unix": 1796195658,
+    "recall_hits": 0
+  },
+  "zh-CN:kmp算法": {
+    "canonical_key": "zh-CN:kmp算法",
+    "query": "什么是KMP算法？",
+    "summary_zh": "在计算机科学中，克努斯-莫里斯-普拉特字符串查找算法 可在一个字符串S内查找一个词W的出现位置。一个词在不匹配时本身就包含足够的信息来确定下一个匹配可能的开始位置，此算法利用这一特性以避免重新检查先前配对的字符。",
+    "summary_en": "In computer science, the Knuth–Morris–Pratt algorithm is a string-searching algorithm that searches for occurrences of a \"word\" W within a main \"text string\" S by employing the observation that when a mismatch occurs, the word itself embodies sufficient information to determine where the next match could begin, thus bypassing re",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/KMP算法 | https://en.wikipedia.org/wiki/Knuth–Morris–Pratt algorithm | openalex:Knuth-Morris-Pratt algorithm(2738_papers)",
+    "verified_unix": 1796195662,
+    "recall_hits": 0
+  },
+  "zh-CN:尼德曼-翁施算法": {
+    "canonical_key": "zh-CN:尼德曼-翁施算法",
+    "query": "什么是尼德曼-翁施算法？",
+    "summary_zh": "尼德曼-翁施算法是基于生物信息学的知识来匹配蛋白序列或者DNA序列的算法。这是将动态算法应用于生物序列的比较的最早期的几个实例之一。",
+    "summary_en": "The Needleman–Wunsch algorithm is an algorithm used in bioinformatics to align protein or nucleotide sequences. It was one of the first applications of dynamic programming to compare biological sequences.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/尼德曼-翁施算法 | https://en.wikipedia.org/wiki/Needleman–Wunsch_algorithm | openalex:Needleman–Wunsch algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-CN:黑洞": {
+    "canonical_key": "zh-CN:黑洞",
+    "query": "黑洞",
+    "summary_zh": "黑洞 是一种天体，因自身极高的密度而产生极大的引力，以致所有的粒子与光等电磁辐射都无法逃逸。广义相对论预测，足够紧密的质量可以扭曲时空形成黑洞；不可能从该区域逃离的边界称为事件视界。雖然事件视界的范围决定了穿越黑洞的物体是否被吸入其中，但其边界本身并没有可被观测的特征：黑洞不会反光，就像一个理想的黑体。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/黑洞",
+    "verified_unix": 1796202689,
+    "recall_hits": 3
+  },
+  "en:euler's totient function": {
+    "canonical_key": "en:euler's totient function",
+    "query": "What is Euler's totient function?",
+    "summary_zh": "",
+    "summary_en": "In number theory, Euler's totient function counts the positive integers up to a given integer that are relatively prime to. It is written using the Greek letter phi as or, and may also be called Euler's phi function. In other words, it is the number of integers in the range for which the greatest common divisor is equal to 1. Th",
+    "source": "ExoRSI: https://en.wikipedia.org/wiki/Euler's totient function | openalex:Euler's totient function(9453_papers)",
+    "verified_unix": 1796195566,
+    "recall_hits": 0
+  },
+  "zh-CN:伊丽莎白二世": {
+    "canonical_key": "zh-CN:伊丽莎白二世",
+    "query": "伊丽莎白二世是谁",
+    "summary_zh": "伊利沙伯二世，全名伊莉莎白·亚历山德拉·瑪丽，是1952年至2022年间联合王国暨其他英联邦王国女王及英联邦元首。她生前曾担任32个主权国家的女王，逝世时则为15个王国的君主。其前后共在位70年余，是英国历史上在位时间最长的君主、全世界主权国家在位时间第二长的君主，也是世界历史上在位时间最长的女性君主。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/伊丽莎白二世",
+    "verified_unix": 1796196395,
+    "recall_hits": 1
+  },
+  "zh-TW:零知識證明": {
+    "canonical_key": "zh-TW:零知識證明",
+    "query": "什麼是零知識證明？",
+    "summary_zh": "密码学中，零知识证明 或零知识协议 是一方（证明者）向另一方（检验者）证明某命题的方法，特点是过程中除「该命题为真」之事外，不泄露任何资讯。因此，可理解成「零洩密证明」。例如，欲向人证明自己拥有某情报，则直接公开该情报即可，但如此则会将该细节亦一并泄露；零知识证明的精粹在于，如何证明自己拥有该情报而不必透露情报内容。这也是零知识证明的难点。",
+    "summary_en": "In cryptography, a zero-knowledge proof is a protocol in which one party can convince another party that some given statement is true, without conveying to the verifier any information beyond the mere fact of that statement's truth. The intuition behind the nontriviality of zero-knowledge proofs is that it is trivial to prove po",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/零知识证明 | https://en.wikipedia.org/wiki/Zero-knowledge proof | openalex:Zero-knowledge proof(856584_papers)",
+    "verified_unix": 1796195663,
+    "recall_hits": 0
+  },
+  "zh-CN:博耶-穆尔字符串搜索算法": {
+    "canonical_key": "zh-CN:博耶-穆尔字符串搜索算法",
+    "query": "什么是博耶-穆尔字符串搜索算法？",
+    "summary_zh": "在计算机科学里，博耶-穆尔字符串搜索算法是一种非常高效的字符串搜索算法。它由罗伯特·斯蒂芬·博耶和J·斯特罗瑟·穆尔设计于1977年。",
+    "summary_en": "In computer science, the Boyer–Moore string-search algorithm is an efficient string-searching algorithm that is the standard benchmark for practical string-search literature. It was developed by Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博耶-穆尔字符串搜索算法 | https://en.wikipedia.org/wiki/Boyer–Moore_string-search_algorithm | openalex:Boyer–Moore string-search algorithm(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:马尔可夫链": {
+    "canonical_key": "zh-CN:马尔可夫链",
+    "query": "什么是马尔可夫链？",
+    "summary_zh": "马尔可夫链，又称离散时间马可夫链，因俄国数学家安德烈·马尔可夫得名，为狀态空间中经过从一个状态到另一个状态的转换的随机过程。该过程要求具备“无记忆”的性质：下一状态的概率分布只能由当前状态决定，在时间序列中它前面的事件均与之无关。这种特定类型的“无记忆性”称作马可夫性质。马尔科夫链作为实际过程的统计模型具有许多应用。",
+    "summary_en": "In probability theory and statistics, a Markov chain or Markov process is a stochastic process describing a sequence of possible events in which the probability of each event depends only on the state attained in the previous event. A countably infinite sequence, in which the chain moves state at discrete time steps, gives a dis",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/马尔可夫链 | https://en.wikipedia.org/wiki/Markov chain | openalex:Markov chain(659192_papers)",
+    "verified_unix": 1796195761,
+    "recall_hits": 0
+  },
+  "zh-TW:电子计算机": {
+    "canonical_key": "zh-TW:电子计算机",
+    "query": "电子计算机",
+    "summary_zh": "电子计算机，也称为电脑或计算机，是利用模拟或者数字电路、根据一系列指令指示并且自动执行任意算术或逻辑操作序列的电子设备。电子计算机也被视为通用计算机，因其有能执行被称为“计算机程序”的能力而使得它们能够执行极其广泛的任务。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/电子计算机",
+    "verified_unix": 1796202692,
+    "recall_hits": 3
+  },
+  "zh-TW:中日韩統一表意文字 (unicode區段)": {
+    "canonical_key": "zh-TW:中日韩統一表意文字 (unicode區段)",
+    "query": "什麼是中日韩統一表意文字 (Unicode區段)？",
+    "summary_zh": "中日韩统一表意文字是Unicode区段，收录了现代汉语与日语最常用的汉字。也称「中日韩统一表意文字基本区」。",
+    "summary_en": "CJK Unified Ideographs is a Unicode block containing the most common CJK ideographs used in modern Chinese, Japanese, Korean and Vietnamese characters. When contrasted with other blocks containing CJK Unified Ideographs, it is also referred to as the Unified Repertoire and Ordering.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/中日韓統一表意文字 (Unicode區段) | https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block) | openalex:CJK Unified Ideographs (Unicode block)(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-CN:迪菲-赫尔曼密钥交换": {
+    "canonical_key": "zh-CN:迪菲-赫尔曼密钥交换",
+    "query": "什么是迪菲-赫尔曼密钥交换？",
+    "summary_zh": "迪菲-赫尔曼密鑰交换 是一种安全协议。它可以让双方在完全没有对方任何预先信息的条件下通过不安全信道建立起一个密钥。这个密钥可以在后续的通讯中作为对称密钥来加密通讯内容。公鑰交换的概念最早由瑞夫·墨克 提出，而这个密鑰交换方法由惠特菲尔德·迪菲 和马丁·赫尔曼 于1976年首次发表。马丁·赫尔曼曾主张这个密鑰交换方法，应被称为迪菲-赫尔曼-墨克密鑰交换。",
+    "summary_en": "Diffie–Hellman (DH) key exchange is a mathematical method of securely generating a symmetric cryptographic key over a public channel. It is named after Whitfield Diffie and Martin Hellman who published it in 1976. DH is one of the earliest practical examples of key exchange implemented within the field of cryptography.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/迪菲-赫爾曼密鑰交換 | https://en.wikipedia.org/wiki/Diffie–Hellman key exchange | openalex:Diffie-Hellman key exchange(23542_papers)",
+    "verified_unix": 1796195565,
+    "recall_hits": 0
+  },
+  "en:adaptive huffman coding": {
+    "canonical_key": "en:adaptive huffman coding",
+    "query": "What is Adaptive Huffman coding?",
+    "summary_zh": "适应性霍夫曼编码，又称动态霍夫曼编码，是基于霍夫曼编码的适自适应编码技术。它允许在符号正在传输时构建代码，允许一次编码并适应数据中变化的条件，即随着数据流的到达，动态地收集和更新符号的概率。",
+    "summary_en": "Adaptive Huffman coding is an adaptive coding technique based on Huffman coding. It permits building the code as the symbols are being transmitted, having no initial knowledge of source distribution, that allows one-pass encoding and adaptation to changing conditions in data.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/適應性霍夫曼編碼 | https://en.wikipedia.org/wiki/Adaptive_Huffman_coding | openalex:Adaptive Huffman coding(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:rsa加密算法": {
+    "canonical_key": "zh-CN:rsa加密算法",
+    "query": "什么是RSA加密算法？",
+    "summary_zh": "RSA加密演算法是一种非对称加密演算法，在公开密钥加密和电子商业中被广泛使用。RSA是由罗纳德·李维斯特、阿迪·萨莫尔和伦纳德·阿德曼在1977年一起提出的。当时他们三人都在麻省理工学院工作。RSA 就是他们三人姓氏开头字母拼在一起组成的。",
+    "summary_en": "The RSA (Rivest–Shamir–Adleman) cryptosystem is a family of public-key cryptosystems, widely used for secure data transmission. The initialism \"RSA\" comes from the last-names of Ron Rivest, Adi Shamir and Leonard Adleman, who publicly described the algorithm in 1977. An equivalent system was developed secretly in 1973 at Governm",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/RSA加密演算法 | https://en.wikipedia.org/wiki/RSA cryptosystem | openalex:RSA cryptosystem(31495_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "zh-TW:地理信息系統": {
+    "canonical_key": "zh-TW:地理信息系統",
+    "query": "什麼是地理信息系統？",
+    "summary_zh": "地理资讯系统是一门综合性学科，结合地理学与地图学，已经广泛的应用在不同的领域，是用于输入、存储、查询、分析和显示地理数据的计算机系统，可以分为以下五部分：人员，是GIS中最重要的组成部分。",
+    "summary_en": "A geographic information system consists of integrated computer hardware and software that store, manage, analyze, edit, output, and visualize geographic data. Geographic data is often stored within a spatial database; however, this is not essential to meet the definition of a GIS.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/地理信息系统 | https://en.wikipedia.org/wiki/Geographic_information_system | openalex:Geographic information system(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:算法效率": {
+    "canonical_key": "zh-CN:算法效率",
+    "query": "什么是算法效率？",
+    "summary_zh": "计算机科学中，算法效率是算法的一种属性，算法效率与算法使用的计算资源量的大小有关。分析算法以确定其资源使用情况，即可根据不同资源的使用情况来衡量算法的效率。",
+    "summary_en": "In computer science, algorithmic efficiency is a property of an algorithm which relates to the amount of computational resources used by the algorithm. Algorithmic efficiency can be thought of as analogous to engineering productivity for a repeating or continuous process.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法效率 | https://en.wikipedia.org/wiki/Algorithmic_efficiency | openalex:Algorithmic efficiency(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-TW:尼德曼-翁施算法": {
+    "canonical_key": "zh-TW:尼德曼-翁施算法",
+    "query": "什麼是尼德曼-翁施算法？",
+    "summary_zh": "尼德曼-翁施算法是基于生物信息学的知识来匹配蛋白序列或者DNA序列的算法。这是将动态算法应用于生物序列的比较的最早期的几个实例之一。",
+    "summary_en": "The Needleman–Wunsch algorithm is an algorithm used in bioinformatics to align protein or nucleotide sequences. It was one of the first applications of dynamic programming to compare biological sequences.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/尼德曼-翁施算法 | https://en.wikipedia.org/wiki/Needleman–Wunsch_algorithm | openalex:Needleman–Wunsch algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "en:string-searching algorithm": {
+    "canonical_key": "en:string-searching algorithm",
+    "query": "What is String-searching algorithm?",
+    "summary_zh": "字串搜寻演算法又称字串比对演算法是一种搜索算法，是字串演算法中的一类，用以试图在一长字符串或文章中，找出其是否包含某一个或多个字符串，以及其位置。",
+    "summary_en": "A string-searching algorithm, sometimes called string-matching algorithm, is an algorithm that searches a body of text for portions that match by pattern. A basic example of string searching is when the pattern and the searched text are arrays of elements of an alphabet Σ.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/字串搜尋演算法 | https://en.wikipedia.org/wiki/String-searching_algorithm | openalex:String-searching algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "en:fenwick tree": {
+    "canonical_key": "en:fenwick tree",
+    "query": "What is Fenwick tree?",
+    "summary_zh": "树状数组或二元索引树，又以其发明者命名为芬威克树，最早由彼得·M·芬威克 于1994年以《A New Data Structure for Cumulative Frequency Tables》为题发表在SOFTWARE PRACTICE AND EXPERIENCE。其初衷是解决数据压缩里的累积频率 的计算问题，现多用于高效计算数列的前缀和， 区间和。它可以以的时间得到任意前缀和，并同时支持在时间内支持动态单点值的修改。空间复杂度。",
+    "summary_en": "A Fenwick tree or binary indexed tree (BIT) is a data structure that stores an array of values and can efficiently compute prefix sums of the values and update the values. It also supports an efficient rank-search operation for finding the longest prefix whose sum is no more than a specified value. Its primary use is operating o",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/树状数组 | https://en.wikipedia.org/wiki/Fenwick tree | openalex:Fenwick tree(10473_papers)",
+    "verified_unix": 1796195763,
+    "recall_hits": 0
+  },
+  "zh-CN:bibcode": {
+    "canonical_key": "zh-CN:bibcode",
+    "query": "什么是Bibcode？",
+    "summary_zh": "bibcode是许多天文学数据系统用于指定参考文献的标识符。bibcode研发用于SIMBAD和NASA/IPAC外银河系数据库，但目前已经获得更广阔的适用范围，如NASA的天体物理数据系统。",
+    "summary_en": "The bibcode is a compact identifier used by several astronomical data systems to uniquely specify literature references.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Bibcode | https://en.wikipedia.org/wiki/Bibcode | openalex:Bibcode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "en:cjk unified ideographs (unicode block)": {
+    "canonical_key": "en:cjk unified ideographs (unicode block)",
+    "query": "What is CJK Unified Ideographs (Unicode block)?",
+    "summary_zh": "中日韩统一表意文字是Unicode区段，收录了现代汉语与日语最常用的汉字。也称「中日韩统一表意文字基本区」。",
+    "summary_en": "CJK Unified Ideographs is a Unicode block containing the most common CJK ideographs used in modern Chinese, Japanese, Korean and Vietnamese characters. When contrasted with other blocks containing CJK Unified Ideographs, it is also referred to as the Unified Repertoire and Ordering.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/中日韓統一表意文字 (Unicode區段) | https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block) | openalex:CJK Unified Ideographs (Unicode block)(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-TW:一致性哈希": {
+    "canonical_key": "zh-TW:一致性哈希",
+    "query": "什麼是一致性哈希？",
+    "summary_zh": "一致哈希 是一种特殊的哈希算法。在使用一致哈希算法后，哈希表槽位数（大小）的改变平均只需要对 个关键字重新映射，其中 是关键字的数量，是槽位数量。然而在传统的哈希表中，添加或删除一个槽位的几乎需要对所有关键字进行重新映射。",
+    "summary_en": "In computer science, consistent hashing is a special kind of hashing technique such that when a hash table is resized, only keys need to be remapped on average where is the number of keys and is the number of slots. Consistent hashing evenly distributes cache keys across shards, even if some of the shards crash or become unavail",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/一致哈希 | https://en.wikipedia.org/wiki/Consistent hashing | openalex:Consistent hashing(202402_papers)",
+    "verified_unix": 1796195664,
+    "recall_hits": 0
+  },
+  "zh-CN:博多式电报机": {
+    "canonical_key": "zh-CN:博多式电报机",
+    "query": "什么是博多式电报机？",
+    "summary_zh": "博多式电报机是法国人埃米尔‧博多于1874年发明的“印字电报机”。主要特点是字符用5比特编码，采用两个字符集。",
+    "summary_en": "The Baudot code is an early character encoding for telegraphy invented by Émile Baudot in the 1870s. It was the predecessor to the International Telegraph Alphabet No.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博多式电报机 | https://en.wikipedia.org/wiki/Baudot_code | openalex:Baudot code(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:字串搜尋演算法": {
+    "canonical_key": "zh-TW:字串搜尋演算法",
+    "query": "什麼是字串搜尋演算法？",
+    "summary_zh": "字串搜寻演算法又称字串比对演算法是一种搜索算法，是字串演算法中的一类，用以试图在一长字符串或文章中，找出其是否包含某一个或多个字符串，以及其位置。",
+    "summary_en": "A string-searching algorithm, sometimes called string-matching algorithm, is an algorithm that searches a body of text for portions that match by pattern. A basic example of string searching is when the pattern and the searched text are arrays of elements of an alphabet Σ.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/字串搜尋演算法 | https://en.wikipedia.org/wiki/String-searching_algorithm | openalex:String-searching algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "en:binary ordered compression for unicode": {
+    "canonical_key": "en:binary ordered compression for unicode",
+    "query": "What is Binary Ordered Compression for Unicode?",
+    "summary_zh": "统一码二进制有序压缩是统一码技术注解文件所定义的规范，可以兼容MIME的统一码压缩方案。",
+    "summary_en": "Binary Ordered Compression for Unicode is a MIME-compatible Unicode compression scheme. BOCU-1 combines the wide applicability of UTF-8 with the compactness of Standard Compression Scheme for Unicode.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/統一碼二進制有序壓縮 | https://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode | openalex:Binary Ordered Compression for Unicode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:树状数组": {
+    "canonical_key": "zh-CN:树状数组",
+    "query": "什么是树状数组？",
+    "summary_zh": "树状数组或二元索引树，又以其发明者命名为芬威克树，最早由彼得·M·芬威克 于1994年以《A New Data Structure for Cumulative Frequency Tables》为题发表在SOFTWARE PRACTICE AND EXPERIENCE。其初衷是解决数据压缩里的累积频率 的计算问题，现多用于高效计算数列的前缀和， 区间和。它可以以的时间得到任意前缀和，并同时支持在时间内支持动态单点值的修改。空间复杂度。",
+    "summary_en": "A Fenwick tree or binary indexed tree (BIT) is a data structure that stores an array of values and can efficiently compute prefix sums of the values and update the values. It also supports an efficient rank-search operation for finding the longest prefix whose sum is no more than a specified value. Its primary use is operating o",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/树状数组 | https://en.wikipedia.org/wiki/Fenwick tree | openalex:Fenwick tree(10473_papers)",
+    "verified_unix": 1796195763,
+    "recall_hits": 0
+  },
+  "en:consistent hashing": {
+    "canonical_key": "en:consistent hashing",
+    "query": "What is Consistent hashing?",
+    "summary_zh": "一致哈希 是一种特殊的哈希算法。在使用一致哈希算法后，哈希表槽位数（大小）的改变平均只需要对 个关键字重新映射，其中 是关键字的数量，是槽位数量。然而在传统的哈希表中，添加或删除一个槽位的几乎需要对所有关键字进行重新映射。",
+    "summary_en": "In computer science, consistent hashing is a special kind of hashing technique such that when a hash table is resized, only keys need to be remapped on average where is the number of keys and is the number of slots. Consistent hashing evenly distributes cache keys across shards, even if some of the shards crash or become unavail",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/一致哈希 | https://en.wikipedia.org/wiki/Consistent hashing | openalex:Consistent hashing(202402_papers)",
+    "verified_unix": 1796195664,
+    "recall_hits": 0
+  },
+  "琐罗亚斯德": {
+    "canonical_key": "琐罗亚斯德",
+    "query": "琐罗亚斯德",
+    "summary_zh": "瑣罗亚斯德，古波斯先知，瑣罗亚斯德教（又称祆教、拜火教）创始人。琐罗亚斯德宣称阿胡拉·马兹达是创造一切的神，因此他后来成为琐罗亚斯德教的最高神。该教延续了二千五百年，至今仍有信徒。他还是瑣罗亚斯德教经典《阿维斯塔》（即“波斯古经”）中《伽萨》的作者。另传其生卒更早。该教古经中自称“阿胡拉教”、“马兹达教”，因其信奉至高善神阿胡拉·马兹达故。",
+    "summary_en": "",
+    "source": "O1-WebAgent (https://zh.wikipedia.org/wiki/琐罗亚斯德)",
+    "verified_unix": 1796213440,
+    "recall_hits": 1
+  },
+  "zh-TW:lz4": {
+    "canonical_key": "zh-TW:lz4",
+    "query": "什麼是LZ4？",
+    "summary_zh": "LZ4是一种无损数据压缩算法，着重于压缩和解压缩速度，它属于面向字节的LZ77压缩类型。",
+    "summary_en": "LZ4 is a lossless data compression algorithm optimized for fast compression and decompression. It belongs to the LZ77 family of byte-oriented compression schemes.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/LZ4 | https://en.wikipedia.org/wiki/LZ4_(compression_algorithm) | openalex:LZ4 (compression algorithm)(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:knuth-morris-pratt algorithm": {
+    "canonical_key": "en:knuth-morris-pratt algorithm",
+    "query": "What is Knuth-Morris-Pratt algorithm?",
+    "summary_zh": "在计算机科学中，克努斯-莫里斯-普拉特字符串查找算法 可在一个字符串S内查找一个词W的出现位置。一个词在不匹配时本身就包含足够的信息来确定下一个匹配可能的开始位置，此算法利用这一特性以避免重新检查先前配对的字符。",
+    "summary_en": "In computer science, the Knuth–Morris–Pratt algorithm is a string-searching algorithm that searches for occurrences of a \"word\" W within a main \"text string\" S by employing the observation that when a mismatch occurs, the word itself embodies sufficient information to determine where the next match could begin, thus bypassing re",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/KMP算法 | https://en.wikipedia.org/wiki/Knuth–Morris–Pratt algorithm | openalex:Knuth-Morris-Pratt algorithm(2738_papers)",
+    "verified_unix": 1796195662,
+    "recall_hits": 0
+  },
+  "en:lz4 (compression algorithm)": {
+    "canonical_key": "en:lz4 (compression algorithm)",
+    "query": "What is LZ4 (compression algorithm)?",
+    "summary_zh": "LZ4是一种无损数据压缩算法，着重于压缩和解压缩速度，它属于面向字节的LZ77压缩类型。",
+    "summary_en": "LZ4 is a lossless data compression algorithm optimized for fast compression and decompression. It belongs to the LZ77 family of byte-oriented compression schemes.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/LZ4 | https://en.wikipedia.org/wiki/LZ4_(compression_algorithm) | openalex:LZ4 (compression algorithm)(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "zh-CN:中日韩统一表意文字 (unicode区段)": {
+    "canonical_key": "zh-CN:中日韩统一表意文字 (unicode区段)",
+    "query": "什么是中日韩统一表意文字 (Unicode区段)？",
+    "summary_zh": "中日韩统一表意文字是Unicode区段，收录了现代汉语与日语最常用的汉字。也称「中日韩统一表意文字基本区」。",
+    "summary_en": "CJK Unified Ideographs is a Unicode block containing the most common CJK ideographs used in modern Chinese, Japanese, Korean and Vietnamese characters. When contrasted with other blocks containing CJK Unified Ideographs, it is also referred to as the Unified Repertoire and Ordering.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/中日韓統一表意文字 (Unicode區段) | https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block) | openalex:CJK Unified Ideographs (Unicode block)(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "en:geographic information system": {
+    "canonical_key": "en:geographic information system",
+    "query": "What is Geographic information system?",
+    "summary_zh": "地理资讯系统是一门综合性学科，结合地理学与地图学，已经广泛的应用在不同的领域，是用于输入、存储、查询、分析和显示地理数据的计算机系统，可以分为以下五部分：人员，是GIS中最重要的组成部分。",
+    "summary_en": "A geographic information system consists of integrated computer hardware and software that store, manage, analyze, edit, output, and visualize geographic data. Geographic data is often stored within a spatial database; however, this is not essential to meet the definition of a GIS.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/地理信息系统 | https://en.wikipedia.org/wiki/Geographic_information_system | openalex:Geographic information system(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:贝叶斯定理": {
+    "canonical_key": "zh-CN:贝叶斯定理",
+    "query": "什么是贝叶斯定理？",
+    "summary_zh": "贝叶斯定理 是概率论中的一个定理，描述在已知一些条件下，某事件的发生机率。比如，如果已知某种健康问题与寿命有关，使用贝叶斯定理则可以通过得知某人年龄，来更加准确地计算出某人有某种健康问题的机率。",
+    "summary_en": "In probability theory, Bayes' theorem, named after Thomas Bayes, gives a mathematical rule for inverting conditional probabilities, allowing the probability of a cause to be found given its effect. For example, with Bayes' theorem, the probability that a patient has a disease given that they tested positive for that disease can",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/贝叶斯定理 | https://en.wikipedia.org/wiki/Bayes' theorem | openalex:Bayes' theorem(220060_papers)",
+    "verified_unix": 1796195560,
+    "recall_hits": 0
+  },
+  "zh-TW:rsa加密算法": {
+    "canonical_key": "zh-TW:rsa加密算法",
+    "query": "什麼是RSA加密算法？",
+    "summary_zh": "RSA加密演算法是一种非对称加密演算法，在公开密钥加密和电子商业中被广泛使用。RSA是由罗纳德·李维斯特、阿迪·萨莫尔和伦纳德·阿德曼在1977年一起提出的。当时他们三人都在麻省理工学院工作。RSA 就是他们三人姓氏开头字母拼在一起组成的。",
+    "summary_en": "The RSA (Rivest–Shamir–Adleman) cryptosystem is a family of public-key cryptosystems, widely used for secure data transmission. The initialism \"RSA\" comes from the last-names of Ron Rivest, Adi Shamir and Leonard Adleman, who publicly described the algorithm in 1977. An equivalent system was developed secretly in 1973 at Governm",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/RSA加密演算法 | https://en.wikipedia.org/wiki/RSA cryptosystem | openalex:RSA cryptosystem(31495_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "zh-TW:樹状數組": {
+    "canonical_key": "zh-TW:樹状數組",
+    "query": "什麼是樹状數組？",
+    "summary_zh": "树状数组或二元索引树，又以其发明者命名为芬威克树，最早由彼得·M·芬威克 于1994年以《A New Data Structure for Cumulative Frequency Tables》为题发表在SOFTWARE PRACTICE AND EXPERIENCE。其初衷是解决数据压缩里的累积频率 的计算问题，现多用于高效计算数列的前缀和， 区间和。它可以以的时间得到任意前缀和，并同时支持在时间内支持动态单点值的修改。空间复杂度。",
+    "summary_en": "A Fenwick tree or binary indexed tree (BIT) is a data structure that stores an array of values and can efficiently compute prefix sums of the values and update the values. It also supports an efficient rank-search operation for finding the longest prefix whose sum is no more than a specified value. Its primary use is operating o",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/树状数组 | https://en.wikipedia.org/wiki/Fenwick tree | openalex:Fenwick tree(10473_papers)",
+    "verified_unix": 1796195763,
+    "recall_hits": 0
+  },
+  "zh-CN:近似算法": {
+    "canonical_key": "zh-CN:近似算法",
+    "query": "什么是近似算法？",
+    "summary_zh": "在计算机科学和运筹学中，近似算法是指能为最优化问题寻找近似解的算法，该类算法找到的近似解与最优解之间的差值需能证明不超过某个值。由于人们普遍猜测P≠NP，许多优化问题因此无法在多项式时间内得到精确解决。",
+    "summary_en": "In computer science and operations research, approximation algorithms are efficient algorithms that find approximate solutions to optimization problems with provable guarantees on the distance of the returned solution to the optimal one.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/近似算法 | https://en.wikipedia.org/wiki/Approximation_algorithm | openalex:Approximation algorithm(2030460_papers)",
+    "verified_unix": 1796200133,
+    "recall_hits": 0
+  },
+  "zh-TW:布隆過滤器": {
+    "canonical_key": "zh-TW:布隆過滤器",
+    "query": "什麼是布隆過滤器？",
+    "summary_zh": "布隆过滤器 是1970年由伯顿·霍华德·布隆 提出的高空间效率的概率数据结构。由一个通过一系列散列函数对样本元素映射而成的二进制位数组组成。布隆过滤器可用于检索一个元素是否在一个集合中，其空间效率和查询时间效率都远超一般算法。它不会产生假阴性（漏报），但有一定的假阳性（误报）率且难以删除元素。",
+    "summary_en": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/布隆过滤器 | https://en.wikipedia.org/wiki/Bloom filter | openalex:Bloom filter(244371_papers)",
+    "verified_unix": 1796195564,
+    "recall_hits": 0
+  },
+  "zh-TW:中國剩余定理": {
+    "canonical_key": "zh-TW:中國剩余定理",
+    "query": "什麼是中國剩余定理？",
+    "summary_zh": "中国剩余定理 又称孙子定理、中国余数定理，是数论中的一个关于一元线性同余方程组的定理，说明了一元线性同余方程组有解的准则以及求解方法。该定理在中国古代也被称为「韩信点兵」、「求一术」 、「鬼谷算」 、「隔墻算」 、「剪管术」 、「秦王暗点兵」、「物不知数」等。",
+    "summary_en": "In mathematics, the Chinese remainder theorem states that if one knows the remainders of the Euclidean division of an integer n by several integers, then one can determine uniquely the remainder of the division of n by the product of these integers, under the condition that the divisors are pairwise coprime.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/中国剩余定理 | https://en.wikipedia.org/wiki/Chinese remainder theorem | openalex:Chinese remainder theorem(75848_papers)",
+    "verified_unix": 1796195658,
+    "recall_hits": 0
+  },
+  "zh-TW:貝葉斯定理": {
+    "canonical_key": "zh-TW:貝葉斯定理",
+    "query": "什麼是貝葉斯定理？",
+    "summary_zh": "贝叶斯定理 是概率论中的一个定理，描述在已知一些条件下，某事件的发生机率。比如，如果已知某种健康问题与寿命有关，使用贝叶斯定理则可以通过得知某人年龄，来更加准确地计算出某人有某种健康问题的机率。",
+    "summary_en": "In probability theory, Bayes' theorem, named after Thomas Bayes, gives a mathematical rule for inverting conditional probabilities, allowing the probability of a cause to be found given its effect. For example, with Bayes' theorem, the probability that a patient has a disease given that they tested positive for that disease can",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/贝叶斯定理 | https://en.wikipedia.org/wiki/Bayes' theorem | openalex:Bayes' theorem(220060_papers)",
+    "verified_unix": 1796195560,
+    "recall_hits": 0
+  },
+  "zh-TW:算法作曲": {
+    "canonical_key": "zh-TW:算法作曲",
+    "query": "什麼是算法作曲？",
+    "summary_zh": "算法作曲，亦称自动作曲，是指使用演算法或明确的形式化规则来创作音乐的技术与实踐。在此过程中，一个由人类设计或由机器学习生成的程序，会有意地参与音乐的创作决策。",
+    "summary_en": "Algorithmic composition is the technique of using algorithms to create music. Algorithms have been used to compose music for centuries; the procedures used to plot voice-leading in Western counterpoint, for example, can often be reduced to algorithmic determinacy.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法作曲 | https://en.wikipedia.org/wiki/Algorithmic_composition | openalex:Algorithmic composition(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:算法效率": {
+    "canonical_key": "zh-TW:算法效率",
+    "query": "什麼是算法效率？",
+    "summary_zh": "计算机科学中，算法效率是算法的一种属性，算法效率与算法使用的计算资源量的大小有关。分析算法以确定其资源使用情况，即可根据不同资源的使用情况来衡量算法的效率。",
+    "summary_en": "In computer science, algorithmic efficiency is a property of an algorithm which relates to the amount of computational resources used by the algorithm. Algorithmic efficiency can be thought of as analogous to engineering productivity for a repeating or continuous process.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法效率 | https://en.wikipedia.org/wiki/Algorithmic_efficiency | openalex:Algorithmic efficiency(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "en:dijkstra's algorithm": {
+    "canonical_key": "en:dijkstra's algorithm",
+    "query": "What is Dijkstra's algorithm?",
+    "summary_zh": "戴克斯特拉算法，又称迪杰斯特拉算法、Dijkstra算法，是由荷兰计算机科学家艾兹赫尔·戴克斯特拉在1956年发现的算法，并于3年后在期刊上发表。戴克斯特拉算法使用类似广度优先搜索的方法解决赋权图的单源最短路径问题。",
+    "summary_en": "Dijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a weighted graph, which may represent, for example, a road network. It was conceived by computer scientist Edsger W. Dijkstra in 1956 and published three years later.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/戴克斯特拉算法 | https://en.wikipedia.org/wiki/Dijkstra's algorithm | openalex:Dijkstra's algorithm(105911_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "en:zero-knowledge proof": {
+    "canonical_key": "en:zero-knowledge proof",
+    "query": "What is Zero-knowledge proof?",
+    "summary_zh": "密码学中，零知识证明 或零知识协议 是一方（证明者）向另一方（检验者）证明某命题的方法，特点是过程中除「该命题为真」之事外，不泄露任何资讯。因此，可理解成「零洩密证明」。例如，欲向人证明自己拥有某情报，则直接公开该情报即可，但如此则会将该细节亦一并泄露；零知识证明的精粹在于，如何证明自己拥有该情报而不必透露情报内容。这也是零知识证明的难点。",
+    "summary_en": "In cryptography, a zero-knowledge proof is a protocol in which one party can convince another party that some given statement is true, without conveying to the verifier any information beyond the mere fact of that statement's truth. The intuition behind the nontriviality of zero-knowledge proofs is that it is trivial to prove po",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/零知识证明 | https://en.wikipedia.org/wiki/Zero-knowledge proof | openalex:Zero-knowledge proof(856584_papers)",
+    "verified_unix": 1796195663,
+    "recall_hits": 0
+  },
+  "zh-TW:bibcode": {
+    "canonical_key": "zh-TW:bibcode",
+    "query": "什麼是Bibcode？",
+    "summary_zh": "bibcode是许多天文学数据系统用于指定参考文献的标识符。bibcode研发用于SIMBAD和NASA/IPAC外银河系数据库，但目前已经获得更广阔的适用范围，如NASA的天体物理数据系统。",
+    "summary_en": "The bibcode is a compact identifier used by several astronomical data systems to uniquely specify literature references.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Bibcode | https://en.wikipedia.org/wiki/Bibcode | openalex:Bibcode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:迪杰斯特拉算法": {
+    "canonical_key": "zh-CN:迪杰斯特拉算法",
+    "query": "什么是迪杰斯特拉算法？",
+    "summary_zh": "戴克斯特拉算法，又称迪杰斯特拉算法、Dijkstra算法，是由荷兰计算机科学家艾兹赫尔·戴克斯特拉在1956年发现的算法，并于3年后在期刊上发表。戴克斯特拉算法使用类似广度优先搜索的方法解决赋权图的单源最短路径问题。",
+    "summary_en": "Dijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a weighted graph, which may represent, for example, a road network. It was conceived by computer scientist Edsger W. Dijkstra in 1956 and published three years later.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/戴克斯特拉算法 | https://en.wikipedia.org/wiki/Dijkstra's algorithm | openalex:Dijkstra's algorithm(105911_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "zh-CN:地理信息系统": {
+    "canonical_key": "zh-CN:地理信息系统",
+    "query": "什么是地理信息系统？",
+    "summary_zh": "地理资讯系统是一门综合性学科，结合地理学与地图学，已经广泛的应用在不同的领域，是用于输入、存储、查询、分析和显示地理数据的计算机系统，可以分为以下五部分：人员，是GIS中最重要的组成部分。",
+    "summary_en": "A geographic information system consists of integrated computer hardware and software that store, manage, analyze, edit, output, and visualize geographic data. Geographic data is often stored within a spatial database; however, this is not essential to meet the definition of a GIS.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/地理信息系统 | https://en.wikipedia.org/wiki/Geographic_information_system | openalex:Geographic information system(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:并查集": {
+    "canonical_key": "zh-CN:并查集",
+    "query": "什么是并查集？",
+    "summary_zh": "在计算机科学中，并查集 是一种数据结构，用于处理一些不交集 的合并及查询问题。并查集支持如下操作：\n查询（find）：查询某个元素属于哪个集合，通常是返回集合内的一个“代表元素”。这个操作是为了判断两个元素是否在同一个集合之中。\n合并（unite/merge）：将两个集合合并为一个。\n添加：添加一个新集合，其中有一个新元素。添加操作不如查询和合并操作重要，常常被忽略。",
+    "summary_en": "In computer science, a disjoint-set data structure, also called a union–find data structure or merge–find set, is a data structure that stores a collection of disjoint (non-overlapping) sets. Equivalently, it stores a partition of a set into disjoint subsets. It provides operations for adding new sets, merging sets, and finding",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/并查集 | https://en.wikipedia.org/wiki/Disjoint-set data structure | openalex:Disjoint-set data structure(301094_papers)",
+    "verified_unix": 1796195660,
+    "recall_hits": 0
+  },
+  "zh-CN:动态马可夫压缩": {
+    "canonical_key": "zh-CN:动态马可夫压缩",
+    "query": "什么是动态马可夫压缩？",
+    "summary_zh": "动态马可夫压缩是一种无损压缩演算法，由GordanCormack和NigelHorspool发明。该演算法类似预测性算术编码，不同的是输入资料预测是以位元为单位，而非位元组。",
+    "summary_en": "Dynamic Markov compression is a lossless data compression algorithm developed by Gordon Cormack and Nigel Horspool. It uses predictive arithmetic coding similar to prediction by partial matching, except that the input is predicted one bit at a time.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/動態馬可夫壓縮 | https://en.wikipedia.org/wiki/Dynamic_Markov_compression | openalex:Dynamic Markov compression(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "zh-TW:blake": {
+    "canonical_key": "zh-TW:blake",
+    "query": "什麼是BLAKE？",
+    "summary_zh": "BLAKE和BLAKE2是基于丹尼尔·J·伯恩斯坦ChaCha流密码的密码散列函数。与SHA-2一样，有两种不同字大小的变体。",
+    "summary_en": "BLAKE is a cryptographic hash function based on Daniel J. Bernstein's ChaCha stream cipher, but a permuted copy of the input block, XORed with round constants, is added before each ChaCha round.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/BLAKE | https://en.wikipedia.org/wiki/BLAKE_(hash_function) | openalex:BLAKE (hash function)(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "en:baudot code": {
+    "canonical_key": "en:baudot code",
+    "query": "What is Baudot code?",
+    "summary_zh": "博多式电报机是法国人埃米尔‧博多于1874年发明的“印字电报机”。主要特点是字符用5比特编码，采用两个字符集。",
+    "summary_en": "The Baudot code is an early character encoding for telegraphy invented by Émile Baudot in the 1870s. It was the predecessor to the International Telegraph Alphabet No.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博多式电报机 | https://en.wikipedia.org/wiki/Baudot_code | openalex:Baudot code(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:馬爾可夫鏈": {
+    "canonical_key": "zh-TW:馬爾可夫鏈",
+    "query": "什麼是馬爾可夫鏈？",
+    "summary_zh": "马尔可夫链，又称离散时间马可夫链，因俄国数学家安德烈·马尔可夫得名，为狀态空间中经过从一个状态到另一个状态的转换的随机过程。该过程要求具备“无记忆”的性质：下一状态的概率分布只能由当前状态决定，在时间序列中它前面的事件均与之无关。这种特定类型的“无记忆性”称作马可夫性质。马尔科夫链作为实际过程的统计模型具有许多应用。",
+    "summary_en": "In probability theory and statistics, a Markov chain or Markov process is a stochastic process describing a sequence of possible events in which the probability of each event depends only on the state attained in the previous event. A countably infinite sequence, in which the chain moves state at discrete time steps, gives a dis",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/马尔可夫链 | https://en.wikipedia.org/wiki/Markov chain | openalex:Markov chain(659192_papers)",
+    "verified_unix": 1796195761,
+    "recall_hits": 0
+  },
+  "zh-CN:高级综合": {
+    "canonical_key": "zh-CN:高级综合",
+    "query": "什么是高级综合？",
+    "summary_zh": "高级综合，或译高层次综合，也称C合成、电子系统层次合成，是将电路设计规范的算法级或行为级描述在一定的约束条件下转化为电路结构描述的方法和过程。高层次综合又称为行为级综合、算法级综合等。",
+    "summary_en": "High-level synthesis, sometimes referred to as C synthesis, electronic system-level synthesis, algorithmic synthesis, or behavioral synthesis, is an automated design process that takes an abstract behavioral specification of a digital system and finds a register-transfer level structure that realizes the give",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/高级综合 | https://en.wikipedia.org/wiki/High-level_synthesis | openalex:High-level synthesis(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "en:bloom filter": {
+    "canonical_key": "en:bloom filter",
+    "query": "What is Bloom filter?",
+    "summary_zh": "布隆过滤器 是1970年由伯顿·霍华德·布隆 提出的高空间效率的概率数据结构。由一个通过一系列散列函数对样本元素映射而成的二进制位数组组成。布隆过滤器可用于检索一个元素是否在一个集合中，其空间效率和查询时间效率都远超一般算法。它不会产生假阴性（漏报），但有一定的假阳性（误报）率且难以删除元素。",
+    "summary_en": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/布隆过滤器 | https://en.wikipedia.org/wiki/Bloom filter | openalex:Bloom filter(244371_papers)",
+    "verified_unix": 1796195564,
+    "recall_hits": 0
+  },
+  "en:rsa cryptosystem": {
+    "canonical_key": "en:rsa cryptosystem",
+    "query": "What is RSA cryptosystem?",
+    "summary_zh": "RSA加密演算法是一种非对称加密演算法，在公开密钥加密和电子商业中被广泛使用。RSA是由罗纳德·李维斯特、阿迪·萨莫尔和伦纳德·阿德曼在1977年一起提出的。当时他们三人都在麻省理工学院工作。RSA 就是他们三人姓氏开头字母拼在一起组成的。",
+    "summary_en": "The RSA (Rivest–Shamir–Adleman) cryptosystem is a family of public-key cryptosystems, widely used for secure data transmission. The initialism \"RSA\" comes from the last-names of Ron Rivest, Adi Shamir and Leonard Adleman, who publicly described the algorithm in 1977. An equivalent system was developed secretly in 1973 at Governm",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/RSA加密演算法 | https://en.wikipedia.org/wiki/RSA cryptosystem | openalex:RSA cryptosystem(31495_papers)",
+    "verified_unix": 1796195562,
+    "recall_hits": 0
+  },
+  "zh-CN:一致性哈希": {
+    "canonical_key": "zh-CN:一致性哈希",
+    "query": "什么是一致性哈希？",
+    "summary_zh": "一致哈希 是一种特殊的哈希算法。在使用一致哈希算法后，哈希表槽位数（大小）的改变平均只需要对 个关键字重新映射，其中 是关键字的数量，是槽位数量。然而在传统的哈希表中，添加或删除一个槽位的几乎需要对所有关键字进行重新映射。",
+    "summary_en": "In computer science, consistent hashing is a special kind of hashing technique such that when a hash table is resized, only keys need to be remapped on average where is the number of keys and is the number of slots. Consistent hashing evenly distributes cache keys across shards, even if some of the shards crash or become unavail",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/一致哈希 | https://en.wikipedia.org/wiki/Consistent hashing | openalex:Consistent hashing(202402_papers)",
+    "verified_unix": 1796195664,
+    "recall_hits": 0
+  },
+  "en:boyer–moore string-search algorithm": {
+    "canonical_key": "en:boyer–moore string-search algorithm",
+    "query": "What is Boyer–Moore string-search algorithm?",
+    "summary_zh": "在计算机科学里，博耶-穆尔字符串搜索算法是一种非常高效的字符串搜索算法。它由罗伯特·斯蒂芬·博耶和J·斯特罗瑟·穆尔设计于1977年。",
+    "summary_en": "In computer science, the Boyer–Moore string-search algorithm is an efficient string-searching algorithm that is the standard benchmark for practical string-search literature. It was developed by Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博耶-穆尔字符串搜索算法 | https://en.wikipedia.org/wiki/Boyer–Moore_string-search_algorithm | openalex:Boyer–Moore string-search algorithm(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "en:diffie-hellman key exchange": {
+    "canonical_key": "en:diffie-hellman key exchange",
+    "query": "What is Diffie-Hellman key exchange?",
+    "summary_zh": "迪菲-赫尔曼密鑰交换 是一种安全协议。它可以让双方在完全没有对方任何预先信息的条件下通过不安全信道建立起一个密钥。这个密钥可以在后续的通讯中作为对称密钥来加密通讯内容。公鑰交换的概念最早由瑞夫·墨克 提出，而这个密鑰交换方法由惠特菲尔德·迪菲 和马丁·赫尔曼 于1976年首次发表。马丁·赫尔曼曾主张这个密鑰交换方法，应被称为迪菲-赫尔曼-墨克密鑰交换。",
+    "summary_en": "Diffie–Hellman (DH) key exchange is a mathematical method of securely generating a symmetric cryptographic key over a public channel. It is named after Whitfield Diffie and Martin Hellman who published it in 1976. DH is one of the earliest practical examples of key exchange implemented within the field of cryptography.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/迪菲-赫爾曼密鑰交換 | https://en.wikipedia.org/wiki/Diffie–Hellman key exchange | openalex:Diffie-Hellman key exchange(23542_papers)",
+    "verified_unix": 1796195565,
+    "recall_hits": 0
+  },
+  "en:algorithmic efficiency": {
+    "canonical_key": "en:algorithmic efficiency",
+    "query": "What is Algorithmic efficiency?",
+    "summary_zh": "计算机科学中，算法效率是算法的一种属性，算法效率与算法使用的计算资源量的大小有关。分析算法以确定其资源使用情况，即可根据不同资源的使用情况来衡量算法的效率。",
+    "summary_en": "In computer science, algorithmic efficiency is a property of an algorithm which relates to the amount of computational resources used by the algorithm. Algorithmic efficiency can be thought of as analogous to engineering productivity for a repeating or continuous process.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法效率 | https://en.wikipedia.org/wiki/Algorithmic_efficiency | openalex:Algorithmic efficiency(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "en:needleman–wunsch algorithm": {
+    "canonical_key": "en:needleman–wunsch algorithm",
+    "query": "What is Needleman–Wunsch algorithm?",
+    "summary_zh": "尼德曼-翁施算法是基于生物信息学的知识来匹配蛋白序列或者DNA序列的算法。这是将动态算法应用于生物序列的比较的最早期的几个实例之一。",
+    "summary_en": "The Needleman–Wunsch algorithm is an algorithm used in bioinformatics to align protein or nucleotide sequences. It was one of the first applications of dynamic programming to compare biological sequences.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/尼德曼-翁施算法 | https://en.wikipedia.org/wiki/Needleman–Wunsch_algorithm | openalex:Needleman–Wunsch algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "en:high-level synthesis": {
+    "canonical_key": "en:high-level synthesis",
+    "query": "What is High-level synthesis?",
+    "summary_zh": "高级综合，或译高层次综合，也称C合成、电子系统层次合成，是将电路设计规范的算法级或行为级描述在一定的约束条件下转化为电路结构描述的方法和过程。高层次综合又称为行为级综合、算法级综合等。",
+    "summary_en": "High-level synthesis, sometimes referred to as C synthesis, electronic system-level synthesis, algorithmic synthesis, or behavioral synthesis, is an automated design process that takes an abstract behavioral specification of a digital system and finds a register-transfer level structure that realizes the give",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/高级综合 | https://en.wikipedia.org/wiki/High-level_synthesis | openalex:High-level synthesis(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-CN:字串搜寻演算法": {
+    "canonical_key": "zh-CN:字串搜寻演算法",
+    "query": "什么是字串搜寻演算法？",
+    "summary_zh": "字串搜寻演算法又称字串比对演算法是一种搜索算法，是字串演算法中的一类，用以试图在一长字符串或文章中，找出其是否包含某一个或多个字符串，以及其位置。",
+    "summary_en": "A string-searching algorithm, sometimes called string-matching algorithm, is an algorithm that searches a body of text for portions that match by pattern. A basic example of string searching is when the pattern and the searched text are arrays of elements of an alphabet Σ.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/字串搜尋演算法 | https://en.wikipedia.org/wiki/String-searching_algorithm | openalex:String-searching algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-TW:博多式電報機": {
+    "canonical_key": "zh-TW:博多式電報機",
+    "query": "什麼是博多式電報機？",
+    "summary_zh": "博多式电报机是法国人埃米尔‧博多于1874年发明的“印字电报机”。主要特点是字符用5比特编码，采用两个字符集。",
+    "summary_en": "The Baudot code is an early character encoding for telegraphy invented by Émile Baudot in the 1870s. It was the predecessor to the International Telegraph Alphabet No.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博多式电报机 | https://en.wikipedia.org/wiki/Baudot_code | openalex:Baudot code(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-CN:中国剩余定理": {
+    "canonical_key": "zh-CN:中国剩余定理",
+    "query": "什么是中国剩余定理？",
+    "summary_zh": "中国剩余定理 又称孙子定理、中国余数定理，是数论中的一个关于一元线性同余方程组的定理，说明了一元线性同余方程组有解的准则以及求解方法。该定理在中国古代也被称为「韩信点兵」、「求一术」 、「鬼谷算」 、「隔墻算」 、「剪管术」 、「秦王暗点兵」、「物不知数」等。",
+    "summary_en": "In mathematics, the Chinese remainder theorem states that if one knows the remainders of the Euclidean division of an integer n by several integers, then one can determine uniquely the remainder of the division of n by the product of these integers, under the condition that the divisors are pairwise coprime.",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/中国剩余定理 | https://en.wikipedia.org/wiki/Chinese remainder theorem | openalex:Chinese remainder theorem(75848_papers)",
+    "verified_unix": 1796195658,
+    "recall_hits": 0
+  },
+  "en:burrows–wheeler transform": {
+    "canonical_key": "en:burrows–wheeler transform",
+    "query": "What is Burrows–Wheeler transform?",
+    "summary_zh": "Burrows–WheelerTransform，是一个被应用在数据压缩技术中的算法。该算法于1994年被MichaelBurrows和DavidWheeler在位于加利福尼亚州帕洛阿尔托的DEC系统研究中心发明。",
+    "summary_en": "The Burrows–Wheeler transform rearranges a character string into runs of similar characters, in a manner that can be reversed to recover the original string.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Burrows-Wheeler变换 | https://en.wikipedia.org/wiki/Burrows–Wheeler_transform | openalex:Burrows–Wheeler transform(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "琐罗亚斯德教": {
+    "canonical_key": "琐罗亚斯德教",
+    "query": "琐罗亚斯德教",
+    "summary_zh": "祆（xiān）教 是伊斯兰教诞生之前中东和西亚最具影响力的宗教，为古代波斯帝国的国教。因信徒在火前祷告而又得名为拜火教，又称为火祆教或白头教。",
+    "summary_en": "",
+    "source": "O1-WebAgent (https://zh.wikipedia.org/wiki/琐罗亚斯德教)",
+    "verified_unix": 1796213440,
+    "recall_hits": 1
+  },
+  "en:a-law algorithm": {
+    "canonical_key": "en:a-law algorithm",
+    "query": "What is A-law algorithm?",
+    "summary_zh": "A律编码，也称作A律压缩、A律压扩，是一种非均匀编码算法。该编码算法通过为小信号提供更高的量化精度，以优化语音等模拟信号量化为数字信号后的动态范围。",
+    "summary_en": "An A-law algorithm is a standard companding algorithm, used in European eight-bit PCM digital communications systems to optimize, i.e. modify, the dynamic range of an analog signal for digitizing.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/A律编码 | https://en.wikipedia.org/wiki/A-law_algorithm | openalex:A-law algorithm(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:自动化定理证明": {
+    "canonical_key": "zh-CN:自动化定理证明",
+    "query": "什么是自动化定理证明？",
+    "summary_zh": "自动化定理证明是自动推理体系中发展最成熟的子领域，其目的是使用电子计算机程序来进行数学定理的证明。对于不同的公理系统，自动定理证明器能够推论出一个定理在此系统下是正确的、不可证明的还是错误的。",
+    "summary_en": "Automated theorem proving, also known as automated deduction, is a subfield of automated reasoning and mathematical logic dealing with proving mathematical theorems by computer programs. Automated reasoning over mathematical proof was a major motivating factor for the development of computer science.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/自動化定理證明 | https://en.wikipedia.org/wiki/Automated_theorem_proving | openalex:Automated theorem proving(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-CN:电子计算机": {
+    "canonical_key": "zh-CN:电子计算机",
+    "query": "电子计算机",
+    "summary_zh": "电子计算机，也称为电脑或计算机，是利用模拟或者数字电路、根据一系列指令指示并且自动执行任意算术或逻辑操作序列的电子设备。电子计算机也被视为通用计算机，因其有能执行被称为“计算机程序”的能力而使得它们能够执行极其广泛的任务。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/电子计算机",
+    "verified_unix": 1796202690,
+    "recall_hits": 3
+  },
+  "zh-TW:a律編碼": {
+    "canonical_key": "zh-TW:a律編碼",
+    "query": "什麼是A律編碼？",
+    "summary_zh": "A律编码，也称作A律压缩、A律压扩，是一种非均匀编码算法。该编码算法通过为小信号提供更高的量化精度，以优化语音等模拟信号量化为数字信号后的动态范围。",
+    "summary_en": "An A-law algorithm is a standard companding algorithm, used in European eight-bit PCM digital communications systems to optimize, i.e. modify, the dynamic range of an analog signal for digitizing.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/A律编码 | https://en.wikipedia.org/wiki/A-law_algorithm | openalex:A-law algorithm(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "zh-TW:博耶-穆爾字符串搜索算法": {
+    "canonical_key": "zh-TW:博耶-穆爾字符串搜索算法",
+    "query": "什麼是博耶-穆爾字符串搜索算法？",
+    "summary_zh": "在计算机科学里，博耶-穆尔字符串搜索算法是一种非常高效的字符串搜索算法。它由罗伯特·斯蒂芬·博耶和J·斯特罗瑟·穆尔设计于1977年。",
+    "summary_en": "In computer science, the Boyer–Moore string-search algorithm is an efficient string-searching algorithm that is the standard benchmark for practical string-search literature. It was developed by Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/博耶-穆尔字符串搜索算法 | https://en.wikipedia.org/wiki/Boyer–Moore_string-search_algorithm | openalex:Boyer–Moore string-search algorithm(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "en:markov chain": {
+    "canonical_key": "en:markov chain",
+    "query": "What is Markov chain?",
+    "summary_zh": "马尔可夫链，又称离散时间马可夫链，因俄国数学家安德烈·马尔可夫得名，为狀态空间中经过从一个状态到另一个状态的转换的随机过程。该过程要求具备“无记忆”的性质：下一状态的概率分布只能由当前状态决定，在时间序列中它前面的事件均与之无关。这种特定类型的“无记忆性”称作马可夫性质。马尔科夫链作为实际过程的统计模型具有许多应用。",
+    "summary_en": "In probability theory and statistics, a Markov chain or Markov process is a stochastic process describing a sequence of possible events in which the probability of each event depends only on the state attained in the previous event. A countably infinite sequence, in which the chain moves state at discrete time steps, gives a dis",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/马尔可夫链 | https://en.wikipedia.org/wiki/Markov chain | openalex:Markov chain(659192_papers)",
+    "verified_unix": 1796195761,
+    "recall_hits": 0
+  },
+  "zh-TW:burrows-wheeler變换": {
+    "canonical_key": "zh-TW:burrows-wheeler變换",
+    "query": "什麼是Burrows-Wheeler變换？",
+    "summary_zh": "Burrows–WheelerTransform，是一个被应用在数据压缩技术中的算法。该算法于1994年被MichaelBurrows和DavidWheeler在位于加利福尼亚州帕洛阿尔托的DEC系统研究中心发明。",
+    "summary_en": "The Burrows–Wheeler transform rearranges a character string into runs of similar characters, in a manner that can be reversed to recover the original string.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/Burrows-Wheeler变换 | https://en.wikipedia.org/wiki/Burrows–Wheeler_transform | openalex:Burrows–Wheeler transform(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "en:kalman filter": {
+    "canonical_key": "en:kalman filter",
+    "query": "What is the Kalman filter?",
+    "summary_zh": "",
+    "summary_en": "In statistics and control theory, Kalman filtering is an algorithm that uses a series of measurements observed over time, including statistical noise and other inaccuracies, to produce estimates of unknown variables that tend to be more accurate than those based on a single measurement, by estimating a joint probability distribution over",
+    "source": "web:en.wikipedia.org/Kalman filter",
+    "verified_unix": 1796194767,
+    "recall_hits": 1
+  },
+  "zh-TW:近似算法": {
+    "canonical_key": "zh-TW:近似算法",
+    "query": "什麼是近似算法？",
+    "summary_zh": "在计算机科学和运筹学中，近似算法是指能为最优化问题寻找近似解的算法，该类算法找到的近似解与最优解之间的差值需能证明不超过某个值。由于人们普遍猜测P≠NP，许多优化问题因此无法在多项式时间内得到精确解决。",
+    "summary_en": "In computer science and operations research, approximation algorithms are efficient algorithms that find approximate solutions to optimization problems with provable guarantees on the distance of the returned solution to the optimal one.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/近似算法 | https://en.wikipedia.org/wiki/Approximation_algorithm | openalex:Approximation algorithm(2030460_papers)",
+    "verified_unix": 1796200133,
+    "recall_hits": 0
+  },
+  "zh-CN:统一码二进制有序压缩": {
+    "canonical_key": "zh-CN:统一码二进制有序压缩",
+    "query": "什么是统一码二进制有序压缩？",
+    "summary_zh": "统一码二进制有序压缩是统一码技术注解文件所定义的规范，可以兼容MIME的统一码压缩方案。",
+    "summary_en": "Binary Ordered Compression for Unicode is a MIME-compatible Unicode compression scheme. BOCU-1 combines the wide applicability of UTF-8 with the compactness of Standard Compression Scheme for Unicode.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/統一碼二進制有序壓縮 | https://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode | openalex:Binary Ordered Compression for Unicode(50_papers)",
+    "verified_unix": 1796206691,
+    "recall_hits": 0
+  },
+  "zh-CN:嵌入式零树小波": {
+    "canonical_key": "zh-CN:嵌入式零树小波",
+    "query": "什么是嵌入式零树小波？",
+    "summary_zh": "嵌入式零树小波EmbeddedZerotreesofWavelettransforms是一种有损的影像压缩演算法。在高压缩率的情况下，大部分次频带转换所产生的的係数都会是0，或是非常接近0。",
+    "summary_en": "Embedded zerotrees of wavelet transforms is a lossy image compression algorithm. At low bit rates, i.e.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/嵌入式零樹小波 | https://en.wikipedia.org/wiki/Embedded_zerotrees_of_wavelet_transforms | openalex:Embedded zerotrees of wavelet transforms(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "zh-CN:琐罗亚斯德教": {
+    "canonical_key": "zh-CN:琐罗亚斯德教",
+    "query": "琐罗亚斯德教",
+    "summary_zh": "祆（xiān）教 是伊斯兰教诞生之前中东和西亚最具影响力的宗教，为古代波斯帝国的国教。因信徒在火前祷告而又得名为拜火教，又称为火祆教或白头教。",
+    "summary_en": "",
+    "source": "web:zh.wikipedia.org/祆教",
+    "verified_unix": 1796213745,
+    "recall_hits": 1
+  },
+  "zh-CN:算法作曲": {
+    "canonical_key": "zh-CN:算法作曲",
+    "query": "什么是算法作曲？",
+    "summary_zh": "算法作曲，亦称自动作曲，是指使用演算法或明确的形式化规则来创作音乐的技术与实踐。在此过程中，一个由人类设计或由机器学习生成的程序，会有意地参与音乐的创作决策。",
+    "summary_en": "Algorithmic composition is the technique of using algorithms to create music. Algorithms have been used to compose music for centuries; the procedures used to plot voice-leading in Western counterpoint, for example, can often be reduced to algorithmic determinacy.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/算法作曲 | https://en.wikipedia.org/wiki/Algorithmic_composition | openalex:Algorithmic composition(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "en:blake (hash function)": {
+    "canonical_key": "en:blake (hash function)",
+    "query": "What is BLAKE (hash function)?",
+    "summary_zh": "BLAKE和BLAKE2是基于丹尼尔·J·伯恩斯坦ChaCha流密码的密码散列函数。与SHA-2一样，有两种不同字大小的变体。",
+    "summary_en": "BLAKE is a cryptographic hash function based on Daniel J. Bernstein's ChaCha stream cipher, but a permuted copy of the input block, XORed with round constants, is added before each ChaCha round.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/BLAKE | https://en.wikipedia.org/wiki/BLAKE_(hash_function) | openalex:BLAKE (hash function)(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:高級综合": {
+    "canonical_key": "zh-TW:高級综合",
+    "query": "什麼是高級综合？",
+    "summary_zh": "高级综合，或译高层次综合，也称C合成、电子系统层次合成，是将电路设计规范的算法级或行为级描述在一定的约束条件下转化为电路结构描述的方法和过程。高层次综合又称为行为级综合、算法级综合等。",
+    "summary_en": "High-level synthesis, sometimes referred to as C synthesis, electronic system-level synthesis, algorithmic synthesis, or behavioral synthesis, is an automated design process that takes an abstract behavioral specification of a digital system and finds a register-transfer level structure that realizes the give",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/高级综合 | https://en.wikipedia.org/wiki/High-level_synthesis | openalex:High-level synthesis(50_papers)",
+    "verified_unix": 1796206638,
+    "recall_hits": 0
+  },
+  "zh-TW:多數投票算法": {
+    "canonical_key": "zh-TW:多數投票算法",
+    "query": "什麼是多數投票算法？",
+    "summary_zh": "博耶-摩尔多数投票算法,中文常作多数投票算法、摩尔投票算法等，是一种用来寻找一组元素中占多数元素的常数空间复杂度、线性时间复杂度算法。这一算法也是处理数据流的一种典型算法。",
+    "summary_en": "The Boyer–Moore majority vote algorithm is an algorithm for finding the majority of a sequence of elements using linear time and a constant number of words of memory. It is named after Robert S.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/多数投票算法 | https://en.wikipedia.org/wiki/Boyer–Moore_majority_vote_algorithm | openalex:Boyer–Moore majority vote algorithm(50_papers)",
+    "verified_unix": 1796206739,
+    "recall_hits": 0
+  },
+  "zh-CN:布隆过滤器": {
+    "canonical_key": "zh-CN:布隆过滤器",
+    "query": "什么是布隆过滤器？",
+    "summary_zh": "布隆过滤器 是1970年由伯顿·霍华德·布隆 提出的高空间效率的概率数据结构。由一个通过一系列散列函数对样本元素映射而成的二进制位数组组成。布隆过滤器可用于检索一个元素是否在一个集合中，其空间效率和查询时间效率都远超一般算法。它不会产生假阴性（漏报），但有一定的假阳性（误报）率且难以删除元素。",
+    "summary_en": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/布隆过滤器 | https://en.wikipedia.org/wiki/Bloom filter | openalex:Bloom filter(244371_papers)",
+    "verified_unix": 1796195564,
+    "recall_hits": 0
+  },
+  "en:bayes' theorem": {
+    "canonical_key": "en:bayes' theorem",
+    "query": "What is Bayes' theorem?",
+    "summary_zh": "贝叶斯定理 是概率论中的一个定理，描述在已知一些条件下，某事件的发生机率。比如，如果已知某种健康问题与寿命有关，使用贝叶斯定理则可以通过得知某人年龄，来更加准确地计算出某人有某种健康问题的机率。",
+    "summary_en": "In probability theory, Bayes' theorem, named after Thomas Bayes, gives a mathematical rule for inverting conditional probabilities, allowing the probability of a cause to be found given its effect. For example, with Bayes' theorem, the probability that a patient has a disease given that they tested positive for that disease can",
+    "source": "ExoRSI: https://zh.wikipedia.org/wiki/贝叶斯定理 | https://en.wikipedia.org/wiki/Bayes' theorem | openalex:Bayes' theorem(220060_papers)",
+    "verified_unix": 1796195560,
+    "recall_hits": 0
+  },
+  "zh-TW:嵌入式零樹小波": {
+    "canonical_key": "zh-TW:嵌入式零樹小波",
+    "query": "什麼是嵌入式零樹小波？",
+    "summary_zh": "嵌入式零树小波EmbeddedZerotreesofWavelettransforms是一种有损的影像压缩演算法。在高压缩率的情况下，大部分次频带转换所产生的的係数都会是0，或是非常接近0。",
+    "summary_en": "Embedded zerotrees of wavelet transforms is a lossy image compression algorithm. At low bit rates, i.e.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/嵌入式零樹小波 | https://en.wikipedia.org/wiki/Embedded_zerotrees_of_wavelet_transforms | openalex:Embedded zerotrees of wavelet transforms(50_papers)",
+    "verified_unix": 1796203835,
+    "recall_hits": 0
+  },
+  "zh-CN:适应性霍夫曼编码": {
+    "canonical_key": "zh-CN:适应性霍夫曼编码",
+    "query": "什么是适应性霍夫曼编码？",
+    "summary_zh": "适应性霍夫曼编码，又称动态霍夫曼编码，是基于霍夫曼编码的适自适应编码技术。它允许在符号正在传输时构建代码，允许一次编码并适应数据中变化的条件，即随着数据流的到达，动态地收集和更新符号的概率。",
+    "summary_en": "Adaptive Huffman coding is an adaptive coding technique based on Huffman coding. It permits building the code as the symbols are being transmitted, having no initial knowledge of source distribution, that allows one-pass encoding and adaptation to changing conditions in data.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/適應性霍夫曼編碼 | https://en.wikipedia.org/wiki/Adaptive_Huffman_coding | openalex:Adaptive Huffman coding(50_papers)",
+    "verified_unix": 1796203782,
+    "recall_hits": 0
+  },
+  "en:approximation algorithm": {
+    "canonical_key": "en:approximation algorithm",
+    "query": "What is Approximation algorithm?",
+    "summary_zh": "在计算机科学和运筹学中，近似算法是指能为最优化问题寻找近似解的算法，该类算法找到的近似解与最优解之间的差值需能证明不超过某个值。由于人们普遍猜测P≠NP，许多优化问题因此无法在多项式时间内得到精确解决。",
+    "summary_en": "In computer science and operations research, approximation algorithms are efficient algorithms that find approximate solutions to optimization problems with provable guarantees on the distance of the returned solution to the optimal one.",
+    "source": "ExoRSI-V1.1: https://zh.wikipedia.org/wiki/近似算法 | https://en.wikipedia.org/wiki/Approximation_algorithm | openalex:Approximation algorithm(2030460_papers)",
+    "verified_unix": 1796200133,
+    "recall_hits": 0
+  }
+}

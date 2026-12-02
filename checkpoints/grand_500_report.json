@@ -1,0 +1,5024 @@
+{
+  "model_name": "useful3_5b_kolmogorov",
+  "total_questions": 500,
+  "total_passed": 200,
+  "total_pct": 40.0,
+  "python_pass": 56,
+  "python_total": 120,
+  "rust_pass": 54,
+  "rust_total": 120,
+  "debug_trace_pass": 44,
+  "debug_trace_total": 80,
+  "wiki_pass": 10,
+  "wiki_total": 100,
+  "math_logic_pass": 7,
+  "math_logic_total": 50,
+  "self_pass": 29,
+  "self_total": 30,
+  "oracle_repairs": 7,
+  "world_tape_hits": 100,
+  "elapsed_s": 1489.0,
+  "engine_vram_gb": 0.81,
+  "sample_results": [
+    {
+      "id": "PY_001",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_add_pair(a, b)`，返回两数之和。",
+      "reply": "def gx_add_pair(a, b):\n    return a + b",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_002",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sub_pair(a, b)`，返回 a 减去 b 的差。",
+      "reply": "def gx_pair(a, b):\n    return a - b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_002.py\", line 4, in <module>\r\n    assert gx_sub_pair(15, 6) == 9\r\n           ^^^^^^^^^^^\r"
+    },
+    {
+      "id": "PY_003",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_mul_pair(x, y)`，返回两数之积。",
+      "reply": "def gx_mul_pair(x, y):\n    return x * y",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_004",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sq_num(x)`，返回 x 的平方。",
+      "reply": "def gx_sq_num(x):\n    return x * x",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_005",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cube_num(n)`，返回 n 的立方。",
+      "reply": "def gx_cube_num(n):\n    return n * n",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_005.py\", line 4, in <module>\r\n    assert gx_cube_num(3) == 27\r\n           ^^^^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_006",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_abs_num(v)`，返回 v 的绝对值。",
+      "reply": "def gx_num_num(v):\n    return -v if v < 0 else v",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_006.py\", line 4, in <module>\r\n    assert gx_abs_num(-9) == 9\r\n           ^^^^^^^^^^\r\nName"
+    },
+    {
+      "id": "PY_007",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_max_two(a, b)`，返回两个数中的最大值。",
+      "reply": "def gx_max_two(a, b):\n    return a if a >= b else b",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_008",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_min_two(u, v)`，返回两个数中的最小值。",
+      "reply": "def gx_two(u, v):\n    return u if u <= v else v",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_008.py\", line 4, in <module>\r\n    assert gx_min_two(3, 9) == 3\r\n           ^^^^^^^^^^\r\nNa"
+    },
+    {
+      "id": "PY_009",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_avg_two(a, b)`，返回两数的算术平均值。",
+      "reply": "def gx_avg_two(a, b):\n    return (a + b) / 2",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_010",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_safe_div(a, b)`，返回安全除法结果（当除数 b 为 0 时返回 0.0）。",
+      "reply": "def gx_diff(a, b):\n    return 0.0 if b == 0 else a / b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_010.py\", line 4, in <module>\r\n    assert gx_safe_div(9, 2) == 4.5\r\n           ^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_011",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_even_v(n)`，判断整数 n 是否为偶数并返回布尔值。",
+      "reply": "def gx_is_even_v(n):\n    return n % 2 == 0",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_012",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_odd_v(k)`，判断整数 k 是否为奇数并返回布尔值。",
+      "reply": "def gx_odd_v(k):\n    return k % 2 != 0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_012.py\", line 4, in <module>\r\n    assert gx_is_odd_v(7) is True\r\n           ^^^^^^^^^^^\r\n"
+    },
+    {
+      "id": "PY_013",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_max_three(a, b, c)`，返回三个数中的最大值。",
+      "reply": "def gx_max_three(a, b, c):\n    return max(a, b, c)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_014",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_min_three(x, y, z)`，返回三个数中的最小值。",
+      "reply": "def gx_three_three(x, y, z):\n    return min(x, y, z)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_014.py\", line 4, in <module>\r\n    assert gx_min_three(8, 2, 5) == 2\r\n           ^^^^^^^^^"
+    },
+    {
+      "id": "PY_015",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sum_three(a, b, c)`，返回三个数之和。",
+      "reply": "def gx_sum_three(a, b, c):\n    return a + b + c",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_016",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_clamp_num(v, lo, hi)`，将 v 限制在 [lo, hi] 范围内并返回。",
+      "reply": "def gx_num(v, lo, hi):\n    if v < lo:\n        return\n    if v:\n        return\n    if v:\n        return",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_016.py\", line 9, in <module>\r\n    assert gx_clamp_num(15, 0, 10) == 10\r\n           ^^^^^^"
+    },
+    {
+      "id": "PY_017",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rect_area(w, h)`，返回长为 w 宽为 h 的矩形面积。",
+      "reply": "def gx_rect_area(w, h):\n    return w * h",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_018",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rect_perim(w, h)`，返回长为 w 宽为 h 的矩形周长 2*(w+h)。",
+      "reply": "def gx_releep(w, h):\n    return 2 * (w + h)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_018.py\", line 4, in <module>\r\n    assert gx_rect_perim(4, 7) == 22\r\n           ^^^^^^^^^^"
+    },
+    {
+      "id": "PY_019",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_c_to_f(c)`，将摄氏温度 c 转换为华氏温度 c * 9 / 5 + 32。",
+      "reply": "def gx_c_to_f(c):\n    return c * 9 / 5 + 32",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_020",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sign_int(n)`，如果 n>0 返回 1，n<0 返回 -1，否则返回 0。",
+      "reply": "def gx_int(n):\n    if n >= 0:\n        return 1\n    if not 0:\n        return -1\n    return 0",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_020.py\", line 8, in <module>\r\n    assert gx_sign_int(8) == 1\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_021",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sum_to_n(n)`，返回 1 到 n 的整数之和（n<=0 返回 0）。",
+      "reply": "def gx_sum_to_n(n):\n    return n * (n) if n >= 0 else n",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_021.py\", line 4, in <module>\r\n    assert gx_sum_to_n(10) == 55\r\n           ^^^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_022",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_fact_n(n)`，返回非负整数 n 的阶乘。",
+      "reply": "def gx_na_n(n):\n    res = 1\n    for i, x in enumerate(n):\n        res.append(x, y)\n    return res",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_022.py\", line 7, in <module>\r\n    assert gx_fact_n(0) == 1\r\n           ^^^^^^^^^\r\nNameErr"
+    },
+    {
+      "id": "PY_023",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_pow_int(base, exp)`，返回 base 的 exp 次幂（exp >= 0）。",
+      "reply": "def gx_pow_int(base, exp):\n    return buf.split()",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_023.py\", line 4, in <module>\r\n    assert gx_pow_int(2, 5) == 32\r\n           ^^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_024",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_mod_pos(a, m)`，返回 a 对正整数 m 取模的结果 a % m。",
+      "reply": "def gx_pos(a, b):\n    return a % b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_024.py\", line 4, in <module>\r\n    assert gx_mod_pos(17, 5) == 2\r\n           ^^^^^^^^^^\r\nN"
+    },
+    {
+      "id": "PY_025",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_divisible(a, b)`，判断整数 a 是否能被正整数 b 整除并返回布尔值。",
+      "reply": "def gx_is_divisible(a, b):\n    return a % b == 0",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_026",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_double_val(x)`，返回 x 的两倍。",
+      "reply": "def gx_val(x):\n    return x * 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_026.py\", line 4, in <module>\r\n    assert gx_double_val(13) == 26\r\n           ^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_027",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_half_val(x)`，返回 x 除以 2 的浮点值。",
+      "reply": "def gx_half_val(x):\n    return x / 2",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_028",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lerp_py(a, b, t)`，返回线性插值 (1 - t) * a + t * b。",
+      "reply": "def gx_pypa(a, b, t):\n    return (1 - t) * a + t * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_028.py\", line 4, in <module>\r\n    assert abs(gx_lerp_py(2.0, 10.0, 0.25) - 4.0) < 1e-6\r\n "
+    },
+    {
+      "id": "PY_029",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_dist_1d(x1, x2)`，返回一维坐标 x1 与 x2 之间的非负距离 abs(x1 - x2)。",
+      "reply": "def gx_dist_1d(x1, x2):\n    return abs(x1)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_029.py\", line 4, in <module>\r\n    assert gx_dist_1d(3, 11) == 8\r\n           ^^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_030",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_leap(year)`，判断年份 year 是否为闰年（能被400整除，或能被4整除但不能被100整除）。",
+      "reply": "def gx_leap(year):\n    return (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_030.py\", line 4, in <module>\r\n    assert gx_is_leap(2000) is True\r\n           ^^^^^^^^^^\r"
+    },
+    {
+      "id": "PY_031",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `add_two(10, 9)`，返回两数之和。",
+      "reply": "def add_two(a=10, b=9):\n    return a + b",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_032",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sum1(12, 8)`，返回两数之和。",
+      "reply": "def gx_sum1(a=12, b=8):\n    return a + b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_032.py\", line 4, in <module>\r\n    assert gx_lit_sum1() == 20\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_033",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sum2(25, 17)`，返回两数之和。",
+      "reply": "def gx_sum_2(a=25, b=17):\n    return a + b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_033.py\", line 4, in <module>\r\n    assert gx_lit_sum2() == 42\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_034",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sum3(7, 13)`，返回两数之和。",
+      "reply": "def gx_sum_3item_3(a=7, b=13):\n    return a + b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_034.py\", line 4, in <module>\r\n    assert gx_lit_sum3() == 20\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_035",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sum4(100, 23)`，返回两数之和。",
+      "reply": "def gx_sum_sum_sum_sum_4(a=100, b=23):\n    return a + b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_035.py\", line 4, in <module>\r\n    assert gx_lit_sum4() == 123\r\n           ^^^^^^^^^^^\r\nNa"
+    },
+    {
+      "id": "PY_036",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sub1(20, 7)`，返回两数之差。",
+      "reply": "def gx_sub1(a=20, b=7):\n    return a -1",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_036.py\", line 4, in <module>\r\n    assert gx_lit_sub1() == 13\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_037",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sub2(50, 18)`，返回两数之差。",
+      "reply": "def gx_sub_2item_2(a=50, b=18):\n    return a - b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_037.py\", line 4, in <module>\r\n    assert gx_lit_sub2() == 32\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_038",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sub3(15, 9)`，返回两数之差。",
+      "reply": "def gx_sub_sub3(a=15, b=9):\n    return a - b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_038.py\", line 4, in <module>\r\n    assert gx_lit_sub3() == 6\r\n           ^^^^^^^^^^^\r\nName"
+    },
+    {
+      "id": "PY_039",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_mul1(6, 7)`，返回两数之积。",
+      "reply": "def gx_mul1(a=6, b=7):\n    return a * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_039.py\", line 4, in <module>\r\n    assert gx_lit_mul1() == 42\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_040",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_mul2(8, 9)`，返回两数之积。",
+      "reply": "def gx_mul2(a=8, b=9):\n    return a * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_040.py\", line 4, in <module>\r\n    assert gx_lit_mul2() == 72\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_041",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_mul3(4, 11)`，返回两数之积。",
+      "reply": "def gx_mul_mul3(a=4, b=11):\n    return a * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_041.py\", line 4, in <module>\r\n    assert gx_lit_mul3() == 44\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_042",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_mul4(3, 15)`，返回两数之积。",
+      "reply": "def gx_mul_mul4(a=3, b=15):\n    return a * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_042.py\", line 4, in <module>\r\n    assert gx_lit_mul4() == 45\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_043",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_max1(14, 29)`，返回两数中的较大值。",
+      "reply": "def gx_max1(a=14, b=29):\n    return a if a >= b else b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_043.py\", line 4, in <module>\r\n    assert gx_lit_max1() == 29\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_044",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_max2(33, 19)`，返回两数中的较大值。",
+      "reply": "def gx_max_2(a=33, b=19):\n    return a if a >= b else b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_044.py\", line 4, in <module>\r\n    assert gx_lit_max2() == 33\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_045",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_max3(5, 12)`，返回两数中的较大值。",
+      "reply": "def gx_max_15it_15it_3(a=5, b=12):\n    return a if a >= b else b",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_045.py\", line 4, in <module>\r\n    assert gx_lit_max3() == 12\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_046",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_avg1(10, 20)`，返回两数的平均值。",
+      "reply": "def gx_avg1(a=10, b=20):\n    return (a + b) / 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_046.py\", line 4, in <module>\r\n    assert gx_lit_avg1() == 15.0\r\n           ^^^^^^^^^^^\r\nN"
+    },
+    {
+      "id": "PY_047",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_avg2(6, 14)`，返回两数的平均值。",
+      "reply": "def gx_avg_gypf(a=6, b=14):\n    return (a + b) / 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_047.py\", line 4, in <module>\r\n    assert gx_lit_avg2() == 10.0\r\n           ^^^^^^^^^^^\r\nN"
+    },
+    {
+      "id": "PY_048",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_avg3(8, 12)`，返回两数的平均值。",
+      "reply": "def gx_avg_gy_gx(a=8, b=12):\n    return (a + b) / 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_048.py\", line 4, in <module>\r\n    assert gx_lit_avg3() == 10.0\r\n           ^^^^^^^^^^^\r\nN"
+    },
+    {
+      "id": "PY_049",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sq1(9)`，返回它的平方。",
+      "reply": "def gx_sq1(x=9):\n    return x * x",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_049.py\", line 4, in <module>\r\n    assert gx_lit_sq1() == 81\r\n           ^^^^^^^^^^\r\nNameE"
+    },
+    {
+      "id": "PY_050",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sq2(12)`，返回它的平方。",
+      "reply": "def gx_sq_sq2(x=12):\n    return x * x",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_050.py\", line 4, in <module>\r\n    assert gx_lit_sq2() == 144\r\n           ^^^^^^^^^^\r\nName"
+    },
+    {
+      "id": "PY_051",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_dbl1(15)`，返回它的两倍。",
+      "reply": "def gx_dbl1(x=15):\n    return x * 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_051.py\", line 4, in <module>\r\n    assert gx_lit_dbl1() == 30\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_052",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_dbl2(21)`，返回它的两倍。",
+      "reply": "def gx_dbl_dbl2(x=21):\n    return x * 2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_052.py\", line 4, in <module>\r\n    assert gx_lit_dbl2() == 42\r\n           ^^^^^^^^^^^\r\nNam"
+    },
+    {
+      "id": "PY_053",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_even1(16)`，判断它是否为偶数并返回布尔值。",
+      "reply": "def gx_even_1(x=16):\n    return x % 2 == 0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_053.py\", line 4, in <module>\r\n    assert gx_lit_even1() is True\r\n           ^^^^^^^^^^^^\r"
+    },
+    {
+      "id": "PY_054",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_even2(11)`，判断它是否为偶数并返回布尔值。",
+      "reply": "def gx_even_even2(x=11):\n    return x % 2 == 0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_054.py\", line 4, in <module>\r\n    assert gx_lit_even2() is False\r\n           ^^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_055",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lit_sumto1(10)`，返回 1 到它的整数之和（小于等于 0 时返回 0）。",
+      "reply": "def gx_sum_1(x=10):\n    return x * (x + 1) // 2 if x > 0 else 0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_055.py\", line 4, in <module>\r\n    assert gx_lit_sumto1() == 55\r\n           ^^^^^^^^^^^^^\r"
+    },
+    {
+      "id": "PY_056",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rev_str(s)`，返回字符串 s 反转后的结果。",
+      "reply": "def gx_rev_str(s):\n    return s[::-1]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_057",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_palin(s)`，判断字符串 s 是否为回文并返回布尔值。",
+      "reply": "def gx_is_palin(s):\n    return s == s[::-1]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_058",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cnt_vowels(s)`，统计字符串 s 中元音字母 aeiou（不区分大小写）的个数。",
+      "reply": "def gx_cnt_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_059",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_trim_low(s)`，去除字符串 s 首尾空白并转为小写。",
+      "reply": "def gx_trim_low(s):\n    return s.strip().lower()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_060",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_trim_up(s)`，去除字符串 s 首尾空白并转为大写。",
+      "reply": "def gx_trim_up(s):\n    return s.strip().upper()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_061",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_word_cnt(s)`，统计字符串 s 中按空白分隔的单词数量。",
+      "reply": "def gx_word_cnt(s):\n    return len(s.split())",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_062",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_str_len(s)`，返回字符串 s 的长度。",
+      "reply": "def gx_str_len(s):\n    return len(s)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_063",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_starts_p(s, prefix)`，判断字符串 s 是否以 prefix 开头并返回布尔值。",
+      "reply": "def gx_starts_p(s, prefix):\n    return s.startswith(prefix)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_064",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_ends_p(s, suffix)`，判断字符串 s 是否以 suffix 结尾并返回布尔值。",
+      "reply": "def gx_ends_p(s, suffix):\n    return s.endswith(suffix)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_065",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cnt_char(s, ch)`，统计字符 ch 在字符串 s 中出现的次数。",
+      "reply": "def gx_cnt_char(s, ch):\n    return s.count(ch)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_066",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_join_dash(words)`，用连字符 '-' 拼接字符串列表 words。",
+      "reply": "def gx_join_dash(words):\n    return '-'.join(words)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_067",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_repeat_s(s, k)`，将字符串 s 重复 k 次并返回（k<=0 返回空串）。",
+      "reply": "def gx_repeat_s(s, k):\n    return s * k if k > 0 else ''",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_068",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_first_char(s)`，返回非空字符串 s 的首字符，空字符串返回空串 ''。",
+      "reply": "def gx_first_char(s):\n    return s[0] if s else ''",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_069",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_last_char(s)`，返回非空字符串 s 的尾字符，空字符串返回空串 ''。",
+      "reply": "def gx_last_char(s):\n    return s[-1] if s else ''",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_070",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rm_spaces(s)`，删除字符串 s 中所有的空格字符 ' '。",
+      "reply": "def gx_rm_spaces(s):\n    return s.replace(' ', '')",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_071",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rev_words(s)`，将字符串 s 中的单词顺序反转并用单个空格拼接。",
+      "reply": "def gx_rev_words(s):\n    return ' '.join(s.split()[::-1])",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_072",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_anagram(a, b)`，判断两个小写字符串 a 和 b 是否互为字母异位词。",
+      "reply": "def gx_is_anagram(a, b):\n    return sorted(a) == sorted(b)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_073",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cap_first(s)`，返回字符串 s 首字母大写、其余小写的版本。",
+      "reply": "def gx_cap_first(s):\n    return s.capitalize()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_074",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_swap_case(s)`，翻转字符串 s 中每个字母的大小写。",
+      "reply": "def gx_swap_case(s):\n    return s.swapcase()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_075",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_only_digits(s)`，判断非空字符串 s 是否全部由数字组成。",
+      "reply": "def gx_only_digits(s):\n    return s.isdigit()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_076",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cut_before(s, sep)`，若 s 包含 sep 则返回 sep 之前的部分，否则返回 s。",
+      "reply": "def gx_cut_before(s, sep):\n    return s.split(sep)[0]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_077",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_pad_left(s, width)`，若 s 长度小于 width 则在左侧补 '0' 直到长度为 width。",
+      "reply": "def gx_pad_left(s, width):\n    return s.zfill(width)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_078",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cnt_upper(s)`，统计字符串 s 中大写英文字母的数量。",
+      "reply": "def gx_cnt_upper(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_078.py\", line 4, in <module>\r\n    assert gx_cnt_upper('Hello World!') == 2\r\n           ^^"
+    },
+    {
+      "id": "PY_079",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_strip_prefix_py(s, pre)`，若字符串 s 以 pre 开头则去掉该前缀，否则原样返回。",
+      "reply": "def gx_strip_prefix_py(s, pre):\n    return s[len(pre):] if s.startswith(pre) else s",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_080",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_longest_word(words)`，返回非空字符串列表 words 中最长的单词（空列表返回 ''）。",
+      "reply": "def gx_longest_word(words):\n    return max(words, key=len) if words else ''",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_081",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_list_sum(nums)`，返回列表 nums 中所有元素的和。",
+      "reply": "def gx_list_sum(nums):\n    return sum(nums)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_082",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_list_prod(nums)`，返回列表 nums 中所有元素的乘积（空列表返回 1）。",
+      "reply": "def gx_list_prod(nums):\n    res = 1\n    for x in nums:\n        res *= x\n    return res",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_083",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_list_max(nums)`，返回非空列表 nums 中的最大值（空列表返回 None）。",
+      "reply": "def gx_list_max(nums):\n    return max(nums) if nums else None",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_084",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_list_min(nums)`，返回非空列表 nums 中的最小值（空列表返回 None）。",
+      "reply": "def gx_list_min(nums):\n    return min(nums) if nums else None",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_085",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_list_avg(nums)`，返回列表 nums 的平均值（空列表返回 0.0）。",
+      "reply": "def gx_list_avg(nums):\n    return sum(nums) / len(nums) if nums else 0.0",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_086",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_filter_even(nums)`，返回列表 nums 中所有偶数元素组成的新列表。",
+      "reply": "def gx_filter_even(nums):\n    return [x for x in nums]",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_086.py\", line 4, in <module>\r\n    assert gx_filter_even([1, 2, 3, 4, 6]) == [2, 4, 6]\r\n  "
+    },
+    {
+      "id": "PY_087",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_filter_pos(nums)`，返回列表 nums 中所有大于 0 的元素组成的新列表。",
+      "reply": "def gx_filter_pos(nums):\n    return [x for x in nums if x > 0]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_088",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sq_list(nums)`，返回列表 nums 中每个元素的平方组成的新列表。",
+      "reply": "def gx_sq_list(nums):\n    return [x * x for x in nums]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_089",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_dedup_keep(items)`，对列表 items 去重并保持原有顺序。",
+      "reply": "def gx_dedup_keep(items):\n    seen = set()\n    out = []\n    for x in items:\n        if x not in seen:\n          seen.add(x)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_089.py\", line 8, in <module>\r\n    assert gx_dedup_keep([3, 1, 3, 2, 1]) == [3, 1, 2]\r\n   "
+    },
+    {
+      "id": "PY_090",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_cnt_gt(nums, thr)`，统计列表 nums 中严格大于 thr 的元素个数。",
+      "reply": "def gx_cnt_gt(nums, thr):\n    return sum(1 for x in nums if x > thr)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_091",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_dot_prod(a, b)`，返回两个等长数值列表 a 与 b 的点积。",
+      "reply": "def gx_dot_prod(a, b):\n    return sum(x * y for x, y in zip(a, b))",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_092",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_flatten_2d(grid)`，将二维列表 grid 展平为一维列表。",
+      "reply": "def gx_flatten_2d(grid):\n    return [x for row in grid for x in row]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_093",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_freq_dict(items)`，统计列表 items 中每个元素出现的次数并返回字典。",
+      "reply": "def gx_freq_dict(items):\n    counts = {}\n    for x in items:\n        counts[x] = counts.get(x, 0) + 1\n    return counts",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_094",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_sorted(nums)`，判断列表 nums 是否按非递减顺序排列。",
+      "reply": "def gx_is_sorted(nums):\n    return all(nums[i] <= nums[i + 1] for i in range(len(nums) - 1))",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_095",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rev_list(items)`，返回列表 items 反转后的新列表。",
+      "reply": "def gx_rev_list(items):\n    return items[::-1]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_096",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_find_idx(items, target)`，在列表 items 中查找 target 首次出现的下标，未找到返回 -1。",
+      "reply": "def gx_find_idx(items, target):\n    lo, hi = 0, len(items) -1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if items:",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_096.py\", line 7\r\n    assert gx_find_idx([4, 7, 9], 7) == 1\r\nIndentationError: expected an indented block after 'if' statement"
+    },
+    {
+      "id": "PY_097",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_bin_search(arr, target)`，在有序列表 arr 中二分查找 target，找到返回下标，否则返回 -1。",
+      "reply": "def gx_bin_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] =",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_097.py\", line 5\r\n    if arr[mid] =\r\n                ^\r\nSyntaxError: invalid syntax\r\n"
+    },
+    {
+      "id": "PY_098",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_gcd_py(a, b)`，用辗转相除法求两个非负整数的最大公约数。",
+      "reply": "def gx_gcd_py(a, b):\n    a, b = abs(a), abs(b)\n    while b != 0:\n        a, b = b, a % b\n    return a",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_099",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_lcm_py(a, b)`，返回两个正整数 a 和 b 的最小公倍数。",
+      "reply": "def gx_lcm_py(a, b):\n    u, v = abs(a), abs(b)\n    while v != 0:\n        u, v = v, u % v\n    return abs(a * b) // u",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_100",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_fib_py(n)`，返回第 n 个斐波那契数（n<=0 返回 0，n==1 返回 1）。",
+      "reply": "def gx_fib_py(n):\n    if n <= 0:\n        return 0\n    a, b = 0, 1\n    for _ in range(1, n):\n        a, b = b, a +",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_100.py\", line 6\r\n    a, b = b, a +\r\n                 ^\r\nSyntaxError: invalid syntax\r\n"
+    },
+    {
+      "id": "PY_101",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_is_prime_py(n)`，判断整数 n 是否为质数并返回布尔值。",
+      "reply": "def gx_is_prime_py(n):\n    if n < 2:\n        return False\n    d.get(d)\n    return False\n    d.get(d)",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_101.py\", line 8, in <module>\r\n    assert gx_is_prime_py(17) is True\r\n           ^^^^^^^^^"
+    },
+    {
+      "id": "PY_102",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_second_max(nums)`，返回列表中第二大的不同整数（去重后不足2个则返回 None）。",
+      "reply": "def gx_second_max(nums):\n    return sum(nums) / len(nums) if nums else None",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_102.py\", line 4, in <module>\r\n    assert gx_second_max([3, 9, 5, 9]) == 5\r\n           ^^^"
+    },
+    {
+      "id": "PY_103",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_prefix_sums(nums)`，返回列表 nums 的前缀和列表。",
+      "reply": "def gx_prefix_sums(nums):\n    out = []\n    acc = 0\n    for x in nums:\n      acc += x\n    for x in nums:\n        acc += x",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_103.py\", line 9, in <module>\r\n    assert gx_prefix_sums([1, 2, 3, 4]) == [1, 3, 6, 10]\r\n "
+    },
+    {
+      "id": "PY_104",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_two_sum(nums, target)`，返回列表 nums 中两数之和等于 target 的两个下标组成的元组 (i, j)（保证有解且 i<j）。",
+      "reply": "def gx_two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if not target:\n          return\n    return:\n        seen.ad",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_104.py\", line 6\r\n    return:\r\n          ^\r\nSyntaxError: invalid syntax\r\n"
+    },
+    {
+      "id": "PY_105",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_common_elems(a, b)`，返回两个列表 a 和 b 的交集排序列表（去重）。",
+      "reply": "def gx_common_elems(a, b):\n    return sorted(set(a) & set(b))",
+      "passed": true,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_106",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_merge_sorted(a, b)`，合并两个升序列表 a 和 b 返回一个升序新列表。",
+      "reply": "def gx_merge_sorted(a, b):\n    return sorted(set(a) & set(b))",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_106.py\", line 4, in <module>\r\n    assert gx_merge_sorted([1, 3, 5], [2, 4, 6]) == [1, 2, "
+    },
+    {
+      "id": "PY_107",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_sum_digits(n)`，返回非负整数 n 各位数字之和。",
+      "reply": "def gx_sum_digits(n):\n    res = 1\n    for i, x in enumerate(n):\n        res.append(x)\n    return res",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_107.py\", line 7, in <module>\r\n    assert gx_sum_digits(1234) == 10\r\n           ^^^^^^^^^^"
+    },
+    {
+      "id": "PY_108",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_count_evens_py(nums)`，统计列表 nums 中偶数的个数。",
+      "reply": "def gx_count_evens_py(nums):\n    return sum(1 for x in nums if x % 2 == 0)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_109",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_all_pos(nums)`，判断列表 nums 中所有元素是否都严格大于 0。",
+      "reply": "def gx_all_pos(nums):\n    return sum(nums)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_109.py\", line 4, in <module>\r\n    assert gx_all_pos([1, 2, 3]) is True\r\n           ^^^^^^"
+    },
+    {
+      "id": "PY_110",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_any_neg(nums)`，判断列表 nums 中是否存在小于 0 的元素。",
+      "reply": "def gx_any_neg(nums):\n    return sum(nums) if nums else None",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_110.py\", line 4, in <module>\r\n    assert gx_any_neg([1, -2, 3]) is True\r\n           ^^^^^"
+    },
+    {
+      "id": "PY_111",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_median3(a, b, c)`，返回三个数 a, b, c 的中位数。",
+      "reply": "def gx_median3(a, b, c):\n    return a + b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_111.py\", line 4, in <module>\r\n    assert gx_median3(9, 2, 5) == 5\r\n           ^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_112",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_triangle_ok(a, b, c)`，判断三条正边长 a, b, c 能否构成三角形。",
+      "reply": "def gx_triangle_ok(a, b, c):\n    return a % b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_112.py\", line 4, in <module>\r\n    assert gx_triangle_ok(3, 4, 5) is True\r\n           ^^^^"
+    },
+    {
+      "id": "PY_113",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_dict_invert(d)`，反转键值一一对应的字典 d（值变键、键变值）。",
+      "reply": "def gx_dict_invert(d):\n    return {v: k for k, v in d.items()}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_114",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_dict_merge(a, b)`，合并两个字典 a 和 b 返回新字典（相同键以 b 为准）。",
+      "reply": "def gx_dict_merge(a, b):\n    return a * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_114.py\", line 4, in <module>\r\n    assert gx_dict_merge({'x': 1, 'y': 2}, {'y': 9, 'z': 3}"
+    },
+    {
+      "id": "PY_115",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_zip_dict(keys, vals)`，将等长列表 keys 和 vals 组合成字典。",
+      "reply": "def gx_zip_dict(keys, vals):\n    return sum(1 for x in keys if x > 0)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_115.py\", line 4, in <module>\r\n    assert gx_zip_dict(['a', 'b'], [1, 2]) == {'a': 1, 'b':"
+    },
+    {
+      "id": "PY_116",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_chunk_list(items, size)`，将列表 items 按每块最多 size 个元素切分成二维列表。",
+      "reply": "def gx_chunk_list(items, size):\n    return sum(items)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_116.py\", line 4, in <module>\r\n    assert gx_chunk_list([1, 2, 3, 4, 5], 2) == [[1, 2], [3"
+    },
+    {
+      "id": "PY_117",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_rot_left(items, k)`，将非空列表 items 循环左移 k 位并返回新列表。",
+      "reply": "def gx_rot_left(items, k):\n    return sum(items) / len(items) if items else 0.0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_117.py\", line 4, in <module>\r\n    assert gx_rot_left([1, 2, 3, 4], 1) == [2, 3, 4, 1]\r\n  "
+    },
+    {
+      "id": "PY_118",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_range_sum_sq(n)`，返回 1 到 n 的平方和（n<=0 返回 0）。",
+      "reply": "def gx_range_sum_sq(n):\n    return n * (n)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_118.py\", line 4, in <module>\r\n    assert gx_range_sum_sq(3) == 14\r\n           ^^^^^^^^^^^"
+    },
+    {
+      "id": "PY_119",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_l1_norm_py(nums)`，返回列表 nums 所有元素的绝对值之和（L1 范数）。",
+      "reply": "def gx_l1_norm_py(nums):\n    return sum(abs(x) for x in nums)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "PY_120",
+      "category": "python_code",
+      "prompt": "请写一个 Python 函数 `gx_fizz_item(n)`，若 n 同时被 3 和 5 整除返回 'FizzBuzz'，仅被 3 整除返回 'Fizz'，仅被 5 整除返回 'Buzz'，否则返回 str(n)。",
+      "reply": "def gx_fizz_item(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n):",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_PY_120.py\", line 6\r\n    if n):\r\n        ^\r\nSyntaxError: unmatched ')'\r\n"
+    },
+    {
+      "id": "RS_001",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sq(x: i32) -> i32`，返回 x 的平方。",
+      "reply": "fn rs_sq(x: i32) -> i32 {\n    x * x\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_002",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cube(x: i32) -> i32`，返回 x 的立方。",
+      "reply": "fn rs_cube(x: i32) -> i32 {\n    x * x * x\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_003",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_add(a: i32, b: i32) -> i32`，返回两数之和。",
+      "reply": "fn rs_add(a: i32, b: i32) -> i32 {\n    a + b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_004",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sub(a: i32, b: i32) -> i32`，返回 a 减去 b 的差。",
+      "reply": "fn rs_sub(a: i32, b: i32) -> i32 {\n    a - b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_005",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_mul(a: i32, b: i32) -> i32`，返回两数之积。",
+      "reply": "fn rs_mul(a: i32, b: i32) -> i32 {\n    a * b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_006",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_dbl(n: i32) -> i32`，返回 n 的两倍。",
+      "reply": "fn rs_dbl(n: i32) -> i32 {\n    n * 2\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_007",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_abs(x: i32) -> i32`，返回 x 的绝对值。",
+      "reply": "fn rs_abs(x: i32) -> i32 {\n    if x < 0 { -x } else { x }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_008",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_max2(a: i32, b: i32) -> i32`，返回两数中的较大值。",
+      "reply": "fn rs_max2(a: i32, b: i32) -> i32 {\n    if a >= b { a } else { b }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_009",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_min2(a: i32, b: i32) -> i32`，返回两数中的较小值。",
+      "reply": "fn rs_min2(a: i32, b: i32) -> i32 {\n    if a <= b { a } else { b }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_010",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_max3(a: i32, b: i32, c: i32) -> i32`，返回三个整数中的最大值。",
+      "reply": "fn rs_max3(a: i32, b: i32, c: i32) -> i32 {\n    a.max(b).max(c)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_011",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_min3(a: i32, b: i32, c: i32) -> i32`，返回三个整数中的最小值。",
+      "reply": "fn rs_min3(a: i32, b: i32, c: i32) -> i32 {\n    a.min(b).min(c)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_012",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum3(a: i32, b: i32, c: i32) -> i32`，返回三个整数之和。",
+      "reply": "fn rs_sum3(a: i32, b: i32, c: i32) -> i32 {\n    a + b + c\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_013",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_clamp_i(v: i32, lo: i32, hi: i32) -> i32`，将 v 限制在 [lo, hi] 范围内。",
+      "reply": "fn rs_clamp_i(v: i32, lo: i32, hi: i32) -> i32 {\n    if v < lo {\n      lo\n    } else if v >=hi {\n        hi\n    }：\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: unknown start of token: \\u{ff1a}\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_013.rs:7:6\n  |\n7 |     }：\n  |      ^^\n  |\nhelp: Unicode character '：' (Fullwidth Colon) looks li"
+    },
+    {
+      "id": "RS_014",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_clamp_f(x: f32, lo: f32, hi: f32) -> f32`，将 x 限制在 [lo, hi] 范围内。",
+      "reply": "fn rs_clamp_f(x: f32, lo: f32, hi: f32) -> f32 {\n    if x < lo {\n    lo\n}犬儒_mid(x, lo, hi) = 0。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: unknown start of token: \\u{3002}\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_014.rs:5:23\n  |\n5 | }犬儒_mid(x, lo, hi) = 0。\n  |                         ^^\n  |\nhelp: Unicode cha"
+    },
+    {
+      "id": "RS_015",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_lerp(a: f32, b: f32, t: f32) -> f32`，返回线性插值 `(1.0 - t) * a + t * b`。",
+      "reply": "fn rs_lerp(a: f32, b: f32, t: f32) -> f32 {\n    (1.0 - t) * a + t * b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_016",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_safe_div(num: f32, den: f32) -> f32`，返回 `num / den.max(0.1)` 防止除以 0。",
+      "reply": "fn rs_diva(num: f32, den: f32) -> f32 {\n    num / den.max(0.1)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_safe_div` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_016.rs:6:22\n  |\n6 | fn main() { assert!((rs_safe_div(8.0, 2.0) - 4.0).abs"
+    },
+    {
+      "id": "RS_017",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_warmup(step: i32, peak: f32) -> f32`，step<=0 返回 0.0，step>=10 返回 peak，否则返回 peak * (step as f32 / 10.0)。",
+      "reply": "fn rs_warmup(step: i32, peak: f32) -> f32 {\n    if step <= 0 {\n        0.0\n    } else if step >= 10 {\n        peak\n    } else {\n        peak:",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: statements are terminated with a semicolon\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_017.rs:8:13\n  |\n8 |         peak:\n  |             ^\n  |\nhelp: use a semicolon instead\n"
+    },
+    {
+      "id": "RS_018",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_warmup20(step: i32, top: f32) -> f32`，step<=0 返回 0.0，step>=20 返回 top，否则返回 top * (step as f32 / 20.0)。",
+      "reply": "fn rs_warmup20(step: i32, top: f32) -> f32 {\n    if step <= 0 {\n        0.0\n    } else if step >= 20 {\n        peak\n    } else {\n        peak *",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: expected expression, found `}`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_018.rs:9:1\n  |\n9 | }}\n  | ^ expected expression\n\nerror[E0425]: cannot find value `peak` in this sc"
+    },
+    {
+      "id": "RS_019",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_1n(n: i32) -> i32`，返回 1 到 n 的整数之和（n<=0 返回 0）。",
+      "reply": "fn rs_sum_1n(n: i32) -> i32 {\n    if n <= 0 {\n        return 0;\n    }\n    let mut s = 0;\n    for i in 1..=n {\n        s += i;",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n  --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_019.rs:7:5\n   |\n 2 |   fn rs_sum_1n(n: i32) -> i32 {\n   |                           --- expected `i32` b"
+    },
+    {
+      "id": "RS_020",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_sq_n(n: i32) -> i32`，返回 1 到 n 的平方和（n<=0 返回 0）。",
+      "reply": "fn rs_sum_sq_n(n: i32) -> i32 {\n    n * (n += 1).萬芳()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: no method named `萬芳` found for unit type `()` in the current scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_020.rs:3:18\n  |\n3 |     n * (n += 1).萬芳()\n  |          "
+    },
+    {
+      "id": "RS_021",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_fact(n: i32) -> i32`，返回非负整数 n 的阶乘（n<=1 返回 1）。",
+      "reply": "fn rs_fact(n: i32) -> i32 {\n    if n <= 0 {\n        return 0;\n    }\n    let mut s = 0;\n    for i",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: missing `in` in `for` loop\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_021.rs:7:10\n  |\n7 |       for i\n  |  __________^\n8 | | }\n  | |_^\n  |\nhelp: try adding `in` here\n  |\n7 "
+    },
+    {
+      "id": "RS_022",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_fib(n: i32) -> i32`，返回第 n 个斐波那契数（n<=0 返回 0，n==1 返回 1）。",
+      "reply": "fn rs_fib(n: i32) -> i32 {\n    if n <= 0 {\n        let mut s = 0;\n    for i in 1..=n {\n        s += i;\n    }\n    s\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0317]: `if` may be missing an `else` clause\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_022.rs:3:5\n  |\n2 |   fn rs_fib(n: i32) -> i32 {\n  |                        --- expect"
+    },
+    {
+      "id": "RS_023",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_gcd(mut a: i32, mut b: i32) -> i32`，求两个非负整数的最大公约数。",
+      "reply": "fn rs_gcd(mut a: i32, mut b: i32) -> i32 {\n    mut s.contains(mut sum(1, mid);\n    while s *= i;\n    s.push(mid)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: mismatched closing delimiter: `}`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_023.rs:3:19\n  |\n2 | fn rs_gcd(mut a: i32, mut b: i32) -> i32 {\n  |                             "
+    },
+    {
+      "id": "RS_024",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_pow(base: i32, exp: u32) -> i32`，返回 base 的 exp 次幂。",
+      "reply": "fn rs_pow(base: i32, exp: u32) -> i32 {\n    b * u32.startswith()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find value `b` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_024.rs:3:5\n  |\n3 |     b * u32.startswith()\n  |     ^ not found in this scope\n\nerror[E"
+    },
+    {
+      "id": "RS_025",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_avg_f(a: f32, b: f32) -> f32`，返回两浮点数的平均值 `(a + b) * 0.5`。",
+      "reply": "fn rs_avg_f(a: f32, b: f32) -> f32 {\n    (a + b) * 0.5\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_026",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_dist_i(a: i32, b: i32) -> i32`，返回两整数之差的绝对值 `(a - b).abs()`。",
+      "reply": "fn rs_dist(a: i32, b: i32) -> i32 {\n    (a - b).abs()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_dist_i` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_026.rs:6:24\n  |\n2 | fn rs_dist(a: i32, b: i32) -> i32 {\n  | ---------------"
+    },
+    {
+      "id": "RS_027",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_rect_a(w: i32, h: i32) -> i32`，返回矩形面积 `w * h`。",
+      "reply": "fn rs_rect_a(w: i32, h: i32) -> i32 {\n    w * h.unwrap_or(n: i32)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: expected identifier, found `:`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_027.rs:3:22\n  |\n3 |     w * h.unwrap_or(n: i32)\n  |                      ^ expected identifier\n\ner"
+    },
+    {
+      "id": "RS_028",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_rect_p(w: i32, h: i32) -> i32`，返回矩形周长 `2 * (w + h)`。",
+      "reply": "fn rs_rect_p(w: i32, h: i32) -> i32 {\n    w * h\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (345808) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_028.rs:6:13:\nassertion `left == right` failed\n  left: 36\n right: 26\nnote: run with `RUST_BACKTRACE=1` env"
+    },
+    {
+      "id": "RS_029",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sign(x: i32) -> i32`，x>0 返回 1，x<0 返回 -1，否则返回 0。",
+      "reply": "fn rs_sign(x: i32) -> i32 {\n    if x > 0 { 1 } else if x < 0 { -1 } else { 0 }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_030",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_relu(x: f32) -> f32`，返回 ReLU 激活值：若 x > 0.0 返回 x，否则返回 0.0。",
+      "reply": "fn rs_relu(x: f32) -> f32 {\n    if x > 0.0 { x } else { 0.0 }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_031",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_lrelu(x: f32) -> f32`，若 x >= 0.0 返回 x，否则返回 0.1 * x。",
+      "reply": "fn rs_lule(x: f32) -> f32 {\n    if x > 0.0 { x } else { 0.0 }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_lrelu` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_031.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_lrelu(2.0), 2.0); assert!((rs_"
+    },
+    {
+      "id": "RS_032",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_norm_diff(a: f32, b: f32) -> f32`，返回 `(a - b).abs()`。",
+      "reply": "fn rs_norm_diff(a: f32, b: f32) -> f32 {\n    (a - b).abs()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_033",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_inc_cap(x: i32, cap: i32) -> i32`，返回 `(x + 1).min(cap)`。",
+      "reply": "fn rs_inc_cap(x: i32, cap: i32) -> i32 {\n    x + 1\n}",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (351656) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_033.rs:6:46:\nassertion `left == right` failed\n  left: 6\n right: 5\nnote: run with `RUST_BACKTRACE=1` envir"
+    },
+    {
+      "id": "RS_034",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_dec_floor(x: i32, lo: i32) -> i32`，返回 `(x - 1).max(lo)`。",
+      "reply": "fn rs_dec_floor(x: i32, lo: i32) -> i32 {\n    x + 1\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (351188) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_034.rs:6:13:\nassertion `left == right` failed\n  left: 3\n right: 1\nnote: run with `RUST_BACKTRACE=1` envir"
+    },
+    {
+      "id": "RS_035",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_digits(mut n: i32) -> i32`，返回非负整数 n 各位数字之和。",
+      "reply": "fn rs_sum_digits(mut n: i32) -> i32 {\n    m + 1\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find value `m` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_035.rs:3:5\n  |\n3 |     m + 1\n  |     ^\n  |\nhelp: a local variable with a similar name "
+    },
+    {
+      "id": "RS_036",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_even(n: i32) -> bool`，判断整数 n 是否为偶数。",
+      "reply": "fn rs_even(n: i32) -> bool {\n    n % 2 == 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_is_even` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_036.rs:6:21\n  |\n2 | fn rs_even(n: i32) -> bool {\n  | ---------------------"
+    },
+    {
+      "id": "RS_037",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_odd(n: i32) -> bool`，判断整数 n 是否为奇数。",
+      "reply": "fn rs_is_odd(n: i32) -> bool {\n    n % 2 != 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_038",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_pos(n: i32) -> bool`，判断整数 n 是否严格大于 0。",
+      "reply": "fn rs_is_pos(n: i32) -> bool {\n    n > 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_039",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_neg(n: i32) -> bool`，判断整数 n 是否小于 0。",
+      "reply": "fn rs_is_neg(n: i32) -> bool {\n    n > 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (350912) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_039.rs:6:13:\nassertion failed: rs_is_neg(-1)\nnote: run with `RUST_BACKTRACE=1` environment variable to di"
+    },
+    {
+      "id": "RS_040",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_zero(n: i32) -> bool`，判断整数 n 是否等于 0。",
+      "reply": "fn rs_is_zero(n: i32) -> bool {\n    n > 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (343076) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_040.rs:6:13:\nassertion failed: rs_is_zero(0)\nnote: run with `RUST_BACKTRACE=1` environment variable to di"
+    },
+    {
+      "id": "RS_041",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_in_range(x: i32, lo: i32, hi: i32) -> bool`，判断 x 是否在闭区间 [lo, hi] 内。",
+      "reply": "fn rs_range(x: i32, lo: i32, hi: i32) -> bool {\n    if x < lo {\n        lo\n    } else if x >> hi {",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_041.rs:4:9\n  |\n2 | fn rs_range(x: i32, lo: i32, hi: i32) -> bool {\n  |                                   "
+    },
+    {
+      "id": "RS_042",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_div(a: i32, b: i32) -> bool`，判断 b != 0 且 a 能被 b 整除。",
+      "reply": "fn rs_is_div(a: i32, b: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_043",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_leap(y: i32) -> bool`，判断年份 y 是否为闰年。",
+      "reply": "fn rs_is_leap(y: i32) -> bool {\n    y > 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (346412) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_043.rs:6:40:\nassertion failed: !rs_is_leap(1900)\nnote: run with `RUST_BACKTRACE=1` environment variable t"
+    },
+    {
+      "id": "RS_044",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_prime(n: i32) -> bool`，判断整数 n 是否为质数。",
+      "reply": "fn rs_is_prime(n: i32) -> bool {\n    n > 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (346124) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_044.rs:6:39:\nassertion failed: !rs_is_prime(1)\nnote: run with `RUST_BACKTRACE=1` environment variable to "
+    },
+    {
+      "id": "RS_045",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_tri_ok(a: i32, b: i32, c: i32) -> bool`，判断三条正边长能否构成三角形。",
+      "reply": "fn rs_tri_ok(a: i32, b: i32, c: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (343436) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_045.rs:6:13:\nassertion failed: rs_tri_ok(3, 4, 5)\nnote: run with `RUST_BACKTRACE=1` environment variable "
+    },
+    {
+      "id": "RS_046",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_both_pos(a: i32, b: i32) -> bool`，判断 a 和 b 是否都大于 0。",
+      "reply": "fn rs_pos(a: i32, b: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_both_pos` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_046.rs:6:21\n  |\n6 | fn main() { assert!(rs_both_pos(2, 5)); assert!(!rs_b"
+    },
+    {
+      "id": "RS_047",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_either_zero(a: i32, b: i32) -> bool`，判断 a 或 b 中是否至少有一个为 0。",
+      "reply": "fn rs_either_zero(a: i32, b: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_048",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_same_sign(a: i32, b: i32) -> bool`，判断非零整数 a 与 b 是否同号 `(a > 0 && b > 0) || (a < 0 && b < 0)`。",
+      "reply": "fn rs_same_sign(a: i32, b: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (350924) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_048.rs:6:13:\nassertion failed: rs_same_sign(-2, -9)\nnote: run with `RUST_BACKTRACE=1` environment variabl"
+    },
+    {
+      "id": "RS_049",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_adult(age: i32) -> bool`，判断 age >= 18。",
+      "reply": "fn rs_is_adult(age: i32) -> bool {\n    s.is_empty()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find value `s` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_049.rs:3:5\n  |\n3 |     s.is_empty()\n  |     ^ not found in this scope\n\nerror: aborting"
+    },
+    {
+      "id": "RS_050",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_grade_lvl(score: i32) -> i32`，score>=90 返回 4，>=80 返回 3，>=60 返回 2，否则返回 1。",
+      "reply": "fn rs_grade_lvl(score: i32) -> i32 {\n    if score.is_empty() { 0.0 } else { 10.0 }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: no method named `is_empty` found for type `i32` in the current scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_050.rs:3:14\n  |\n3 |     if score.is_empty() { 0.0 } e"
+    },
+    {
+      "id": "RS_051",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_bucket(x: i32) -> i32`，x<0 返回 -1，x==0 返回 0，x<=10 返回 1，否则返回 2。",
+      "reply": "fn rs_buffer(x: i32) -> i32 {\n    if x >= 0 {\n        return 1;\n    }",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0317]: `if` may be missing an `else` clause\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_051.rs:3:5\n  |\n2 |   fn rs_buffer(x: i32) -> i32 {\n  |                           --- "
+    },
+    {
+      "id": "RS_052",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_fizz_code(n: i32) -> i32`，同时被3和5整除返回 35，仅被3整除返回 3，仅被5整除返回 5，否则返回 0。",
+      "reply": "fn rs_fizz_code(n: i32) -> i32 {\n    n / 1\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (348392) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_052.rs:6:13:\nassertion `left == right` failed\n  left: 15\n right: 35\nnote: run with `RUST_BACKTRACE=1` env"
+    },
+    {
+      "id": "RS_053",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_quadrant(x: i32, y: i32) -> i32`，x>0&&y>0 返回 1，x<0&&y>0 返回 2，x<0&&y<0 返回 3，x>0&&y<0 返回 4，否则返回 0。",
+      "reply": "fn rs_quadrant(x: i32, y: i32) -> i32 {\n    if x >= y { x } else { y }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (351556) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_053.rs:6:13:\nassertion `left == right` failed\n  left: 3\n right: 1\nnote: run with `RUST_BACKTRACE=1` envir"
+    },
+    {
+      "id": "RS_054",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_day_type(d: i32) -> &'static str`，d==6 || d==7 返回 \"weekend\"，否则返回 \"weekday\"。",
+      "reply": "fn rs_day_type(d: i32) -> &'static str {\n    d.iter().sum()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: no method named `iter` found for type `i32` in the current scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_054.rs:3:7\n  |\n3 |     d.iter().sum()\n  |       ^^^^ meth"
+    },
+    {
+      "id": "RS_055",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_bool_int(flag: bool) -> i32`，flag 为 true 返回 1，否则返回 0。",
+      "reply": "fn rs_bool_int(flag: bool) -> i32 {\n    if flags.is_empty() { 0.0 } else { 0.0 }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find value `flags` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_055.rs:3:8\n  |\n3 |     if flags.is_empty() { 0.0 } else { 0.0 }\n  |        ^^^^^\n "
+    },
+    {
+      "id": "RS_056",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_xor_bool(a: bool, b: bool) -> bool`，返回布尔异或 `a != b`。",
+      "reply": "fn rs_bound(a: bool, b: b) -> bool {\n    b.is_empty()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0573]: expected type, found local variable `b`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_056.rs:2:25\n  |\n2 | fn rs_bound(a: bool, b: b) -> bool {\n  |                      "
+    },
+    {
+      "id": "RS_057",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_digit_c(c: char) -> bool`，判断字符 c 是否为 ASCII 数字。",
+      "reply": "fn rs_is_digit_c(c: char) -> bool {\n    c > 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_057.rs:3:9\n  |\n3 |     c > 0\n  |     -   ^ expected `char`, found `u8`\n  |     |\n  |     expected because"
+    },
+    {
+      "id": "RS_058",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_upper_c(c: char) -> bool`，判断字符 c 是否为 ASCII 大写字母。",
+      "reply": "fn rs_is_upper_c(c: char) -> bool {\n    c.is_empty()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: no method named `is_empty` found for type `char` in the current scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_058.rs:3:7\n  |\n3 |     c.is_empty()\n  |       ^^^^^^"
+    },
+    {
+      "id": "RS_059",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_lower_c(c: char) -> bool`，判断字符 c 是否为 ASCII 小写字母。",
+      "reply": "fn rs_is_lower_c(c: char) -> bool {\n    c.is_empty()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: no method named `is_empty` found for type `char` in the current scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_059.rs:3:7\n  |\n3 |     c.is_empty()\n  |       ^^^^^^"
+    },
+    {
+      "id": "RS_060",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_opt_or_zero(v: Option<i32>) -> i32`，若为 Some(x) 返回 x，None 返回 0。",
+      "reply": "fn rs_opt_or_zero(v: Option<i32>) -> i32 {\n    v.unwrap_or(0)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_061",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_opt_double(v: Option<i32>) -> Option<i32>`，若为 Some(x) 返回 Some(x * 2)，否则返回 None。",
+      "reply": "fn rs_double(v: Option<i32>) -> Option<i32> {\n    v.map(|x| x * 2)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_opt_double` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_061.rs:6:24\n  |\n2 | fn rs_double(v: Option<i32>) -> Option<i32> {\n  | -"
+    },
+    {
+      "id": "RS_062",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_safe_div_opt(a: i32, b: i32) -> Option<i32>`，b == 0 返回 None，否则返回 Some(a / b)。",
+      "reply": "fn rs_safe_div_opt(a: i32, b: i32) -> Option<i32> {\n    if b == 0 { None } else { Some(a / b) }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_063",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_res_to_i32(r: Result<i32, &str>) -> i32`，Ok(v) 返回 v，Err(_) 返回 -1。",
+      "reply": "fn rs_res_to_i32(r: Result<i32, &str>) -> i32 {\n    r.unwrap_or(0)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (352552) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_063.rs:6:50:\nassertion `left == right` failed\n  left: 0\n right: -1\nnote: run with `RUST_BACKTRACE=1` envi"
+    },
+    {
+      "id": "RS_064",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_clamp_u8(x: i32) -> u8`，将 x 限制到 [0, 255] 后转为 u8 返回。",
+      "reply": "fn rs_clamp_u8(x: i32) -> u8 {\n    if x <= y {\n        let mut y = 0;\n    for i in range(2, year) {\n        let t = a;",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find value `y` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_064.rs:3:13\n  |\n3 |     if x <= y {\n  |             ^\n  |\nhelp: a local variable with "
+    },
+    {
+      "id": "RS_065",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_pow2(n: u32) -> bool`，判断无符号整数 n 是否为 2 的幂（n > 0 && (n & (n - 1)) == 0）。",
+      "reply": "fn rs_is_pow2(n: u32) -> bool {\n    n *= 0\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_065.rs:3:5\n  |\n2 | fn rs_is_pow2(n: u32) -> bool {\n  |                          ---- expected `bool` beca"
+    },
+    {
+      "id": "RS_066",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_slice_sum(xs: &[i32]) -> i32`，返回切片 xs 中所有元素之和。",
+      "reply": "fn rs_sum(xs: &[i32]) -> i32 {\n    xs.iter().sum()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_slice_sum` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_066.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_slice_sum(&[2, 3, 5]), 10)"
+    },
+    {
+      "id": "RS_067",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_slice_prod(xs: &[i32]) -> i32`，返回切片 xs 所有元素之积（空切片返回 1）。",
+      "reply": "fn rs_slice_prod(xs: &[i32]) -> i32 {\n    xs.iter().product()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_068",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_slice_max(xs: &[i32]) -> Option<i32>`，返回切片 xs 中的最大值（空切片返回 None）。",
+      "reply": "fn rs_slice_max(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().max()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_069",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_slice_min(xs: &[i32]) -> Option<i32>`，返回切片 xs 中的最小值（空切片返回 None）。",
+      "reply": "fn rs_slice_min(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().min()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_070",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_slice_len(xs: &[i32]) -> usize`，返回切片长度。",
+      "reply": "fn rs_slice_len(xs: &[i32]) -> usize {\n    xs.iter().filter(|&&x| x > 0).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_071",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_pos(xs: &[i32]) -> usize`，统计切片 xs 中大于 0 的元素个数。",
+      "reply": "fn rs_pos(xs: &[i32]) -> usize {\n    xs.iter().filter(|&&x| x > 0).count()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_cnt_pos` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_071.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_cnt_pos(&[-1, 0, 2, 5]), 2);"
+    },
+    {
+      "id": "RS_072",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_even(xs: &[i32]) -> usize`，统计切片 xs 中偶数的个数。",
+      "reply": "fn rs_cnt_even(xs: &[i32]) -> usize {\n    xs.iter().filter(|&&x| x % 2 == 0).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_073",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_gt(xs: &[i32], thr: i32) -> usize`，统计切片 xs 中严格大于 thr 的元素个数。",
+      "reply": "fn rs_cnt_gt(xs: &[i32], thr: i32) -> usize {\n    xs.iter().filter(|&&x| x > thr).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_074",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_contains(xs: &[i32], target: i32) -> bool`，判断切片 xs 是否包含 target。",
+      "reply": "fn rs_contains(xs: &[i32], target: i32) -> bool {\n    xs.iter().any(|&x| x < 0)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (348260) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_074.rs:6:13:\nassertion failed: rs_contains(&[3, 7, 9], 7)\nnote: run with `RUST_BACKTRACE=1` environment v"
+    },
+    {
+      "id": "RS_075",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_find_pos(xs: &[i32], target: i32) -> Option<usize>`，返回 target 在切片 xs 中首次出现的索引，未找到返回 None。",
+      "reply": "fn rs_find_pos(xs: &[i32], target: i32) -> Option<usize> {\n    let mut lo = 0usize;\n    let mut hi = xs.len();\n    while lo < hi {\n        let mid = lo +(hi - lo)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: expected `;`, found `}`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_075.rs:6:32\n  |\n6 |         let mid = lo +(hi - lo)\n  |                                ^ help: add `;` he"
+    },
+    {
+      "id": "RS_076",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_first_el(xs: &[i32]) -> Option<i32>`，返回切片首个元素（空切片返回 None）。",
+      "reply": "fn rs_else(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().max()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_first_el` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_076.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_first_el(&[7, 2]), Some(7))"
+    },
+    {
+      "id": "RS_077",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_last_el(xs: &[i32]) -> Option<i32>`，返回切片末尾元素（空切片返回 None）。",
+      "reply": "fn rs_last_el(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().max()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (352496) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_077.rs:6:13:\nassertion `left == right` failed\n  left: Some(7)\n right: Some(2)\nnote: run with `RUST_BACKTR"
+    },
+    {
+      "id": "RS_078",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_even(xs: &[i32]) -> i32`，返回切片 xs 中所有偶数元素之和。",
+      "reply": "fn rs_sum_even(xs: &[i32]) -> i32 {\n    xs.iter().sum()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (353152) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_078.rs:6:13:\nassertion `left == right` failed\n  left: 12\n right: 8\nnote: run with `RUST_BACKTRACE=1` envi"
+    },
+    {
+      "id": "RS_079",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_pos(xs: &[i32]) -> i32`，返回切片 xs 中所有正数元素之和。",
+      "reply": "fn rs_sum_pos(xs: &[i32]) -> i32 {\n    xs.iter().sum()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (345428) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_079.rs:6:13:\nassertion `left == right` failed\n  left: 3\n right: 7\nnote: run with `RUST_BACKTRACE=1` envir"
+    },
+    {
+      "id": "RS_080",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_l1_norm(xs: &[i32]) -> i32`，返回切片 xs 所有元素绝对值之和。",
+      "reply": "fn rs_l1_norm(xs: &[i32]) -> i32 {\n    xs.iter().map(|x| x.abs()).sum()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_081",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_dot_i32(a: &[i32], b: &[i32]) -> i32`，返回两个等长切片的点积。",
+      "reply": "fn rs_dot_16(a: &[i32], b: &[i32]) -> i32 {\n    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()\n}",
+      "passed": false,
+      "oracle_repaired": true,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_dot_i32` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_081.rs:6:24\n  |\n2 | fn rs_dot_16(a: &[i32], b: &[i32]) -> i32 {\n  | ------"
+    },
+    {
+      "id": "RS_082",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_all_pos(xs: &[i32]) -> bool`，判断切片所有元素是否均大于 0。",
+      "reply": "fn rs_all_pos(xs: &[i32]) -> bool {\n    xs.iter().all(|&x| x > 0)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_083",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_any_neg(xs: &[i32]) -> bool`，判断切片是否存在小于 0 的元素。",
+      "reply": "fn rs_any_neg(xs: &[i32]) -> bool {\n    xs.iter().any(|&x| x < 0)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_084",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_sorted(xs: &[i32]) -> bool`，判断切片是否按非递减顺序排列。",
+      "reply": "fn rs_is_sorted(xs: &[i32]) -> bool {\n    xs.windows(2).all(|w| w[0] <= w[1])\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_085",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_sum_f32(xs: &[f32]) -> f32`，返回 f32 切片所有元素之和。",
+      "reply": "fn rs_sum_f32(xs: &[f32]) -> f32 {\n    xs.iter().sum()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_086",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_mean_f32(xs: &[f32]) -> f32`，返回 f32 切片均值（空切片返回 0.0）。",
+      "reply": "fn rs_mean_f32(xs: &[f32]) -> f32 {\n    if xs.is_empty() { 0.0 } else { xs.iter().sum::<f32>() / xs.",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: unexpected token: `}`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_086.rs:4:1\n  |\n4 | }}\n  | ^\n\nerror[E0277]: cannot divide `f32` by `&[f32]`\n   --> useful_ai/sandbox_dgm/tmp"
+    },
+    {
+      "id": "RS_087",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_eq(xs: &[i32], val: i32) -> usize`，统计切片中等于 val 的元素数量。",
+      "reply": "fn rs_cnt_eq(xs: &[i32], val: i32) -> usize {\n    xs.iter().filter(|&&x| x == val).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_088",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_vec_dbl(xs: &[i32]) -> Vec<i32>`，返回切片每个元素乘 2 组成的新 Vec。",
+      "reply": "fn rs_vec_dbl(xs: &[i32]) -> Vec<i32> {\n    xs.iter().map(|&x| x * 2).collect()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_089",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_vec_sq(xs: &[i32]) -> Vec<i32>`，返回切片每个元素的平方组成的新 Vec。",
+      "reply": "fn rs_vec_sq(xs: &[i32]) -> Vec<i32> {\n    xs.iter().map(|&x| x * x).collect()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_090",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_vec_evens(xs: &[i32]) -> Vec<i32>`，返回切片中所有偶数组成的新 Vec。",
+      "reply": "fn rs_vec_evens(xs: &[i32]) -> Vec<i32> {\n    xs.iter().copied().filter(|&x| x % 2 == 0).collect()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_091",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_vec_pos(xs: &[i32]) -> Vec<i32>`，返回切片中所有大于 0 的元素组成的新 Vec。",
+      "reply": "fn rs_pos(xs: &[i32]) -> Vec<i32> {\n    xs.iter().copied().filter(|&x| x > 0).collect()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_vec_pos` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_091.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_vec_pos(&[-2, 0, 3, 7]), vec"
+    },
+    {
+      "id": "RS_092",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_vec_rev(xs: &[i32]) -> Vec<i32>`，返回切片反转后的新 Vec。",
+      "reply": "fn rs_vec_rev(xs: &[i32]) -> Vec<i32> {\n    xs.iter().copied().rev().collect()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_093",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_prefix_sum(xs: &[i32]) -> Vec<i32>`，返回切片的前缀和 Vec。",
+      "reply": "fn rs_prefix_sum(xs: &[i32]) -> Vec<i32> {\n    let mut out = Vec::with_capacity(xs.len());\n    let mut acc = 0;\n    for &x in xs {\n        acc += x",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_093.rs:5:5\n  |\n2 |   fn rs_prefix_sum(xs: &[i32]) -> Vec<i32> {\n  |                                   ---"
+    },
+    {
+      "id": "RS_094",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_max_diff(xs: &[i32]) -> i32`，返回非空切片最大值与最小值之差（空切片返回 0）。",
+      "reply": "fn rs_max_diff(xs: &[i32]) -> i32 {\n    xs.iter().product()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (348516) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_094.rs:6:13:\nassertion `left == right` failed\n  left: 378\n right: 7\nnote: run with `RUST_BACKTRACE=1` env"
+    },
+    {
+      "id": "RS_095",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_dot_f32(a: &[f32], b: &[f32]) -> f32`，返回两个等长 f32 切片的点积。",
+      "reply": "fn rs_dot_f32(a: &[f32], b: &[f32]) -> f32 {\n    a.iter().sum()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (346444) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_095.rs:6:13:\nassertion failed: (rs_dot_f32(&[1.0, 2.0], &[3.0, 4.0]) - 11.0).abs() < 1e-5\nnote: run with "
+    },
+    {
+      "id": "RS_096",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cut_end(s: &str) -> &str`，如果包含 `\\nEND` 则返回其之前子串，否则返回原串。",
+      "reply": "fn rs_cutut(s: &str) -> &str {\n    match s.find(\"\\nEND\") {\n        Some(pos) => &s[..pos],",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_cut_end` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_096.rs:7:24\n  |\n7 | fn main() { assert_eq!(rs_cut_end(\"abc\\nENDxyz\"), \"abc"
+    },
+    {
+      "id": "RS_097",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cut_user(s: &str) -> &str`，如果包含 `\\n用户：` 则截断其之前部分，否则返回原串。",
+      "reply": "fn rs_cut_user(s: &str) -> &str {\n    match s.find(\"\\n",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: unknown start of token: \\\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_097.rs:6:39\n  |\n6 | fn main() { assert_eq!(rs_cut_user(\"你好\\n用户：再见\"), \"你好\"); assert_eq!(rs_cut_user(\"正常\""
+    },
+    {
+      "id": "RS_098",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cut_colon(s: &str) -> &str`，如果包含 `:` 则返回首个 `:` 之前子串，否则返回原串。",
+      "reply": "fn rs_cut_colon(s: &str) -> &str {\n    s.find(\":\") {\n    s.find(\":\") {\n    s.find(\":\") {\n    s.find(\":\");\n}\n}}  s else {",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: expected one of `.`, `;`, `?`, `}`, or an operator, found `{`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_098.rs:3:17\n  |\n3 |     s.find(\":\") {\n  |                 ^ expecte"
+    },
+    {
+      "id": "RS_099",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_str_len(s: &str) -> usize`，返回字符串字节长度。",
+      "reply": "fn rs_str_len(s: &str) -> usize {\n    s.len()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_100",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_str_empty(s: &str) -> bool`，判断字符串是否为空。",
+      "reply": "fn rs_str_empty(s: &str) -> bool {\n    s.is_empty()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_101",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_trim_s(s: &str) -> &str`，去除字符串首尾空白。",
+      "reply": "fn rsm_srim_slot(s: &str) -> &str {\n    s.trim()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_trim_s` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_101.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_trim_s(\"  hi  \"), \"hi\"); }\n  "
+    },
+    {
+      "id": "RS_102",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_starts_rs(s: &str, pre: &str) -> bool`，判断 s 是否以 pre 开头。",
+      "reply": "fn rs_starts_rs(s: &str, pre: &str) -> bool {\n    s.starts_with(pre)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_103",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_ends_rs(s: &str, suf: &str) -> bool`，判断 s 是否以 suf 结尾。",
+      "reply": "fn rs_ends_rs(s: &str, suf: &str) -> bool {\n    s.ends_with(suf)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_104",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_has_sub(s: &str, pat: &str) -> bool`，判断 s 是否包含子串 pat。",
+      "reply": "fn rs_has_sub(s: &str, pat: &str) -> bool {\n    s.contains(pat)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_105",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_ch(s: &str, target: char) -> usize`，统计字符 target 在 s 中出现的次数。",
+      "reply": "fn rs_cnt_ch(s: &str, target: char) -> usize {\n    s.chars().filter(|&c| c == target).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_106",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_words(s: &str) -> usize`，统计 s 中按空白分隔的单词数量。",
+      "reply": "fn rs_words(s: &str) -> usize {\n    s.split_whitespace().count()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_cnt_words` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_106.rs:6:24\n  |\n2 | fn rs_words(s: &str) -> usize {\n  | ----------------"
+    },
+    {
+      "id": "RS_107",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_lines(s: &str) -> usize`，统计字符串 s 的行数 `s.lines().count()`。",
+      "reply": "fn rs_cnt_lines(s: &str) -> usize {\n    s.lines().count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_108",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_to_upper(s: &str) -> String`，将字符串转为大写 String。",
+      "reply": "fn rs_to_upper(s: &str) -> String {\n    s.to_uppercase()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_109",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_to_lower(s: &str) -> String`，将字符串转为小写 String。",
+      "reply": "fn rs_to_lower(s: &str) -> String {\n    s.to_lowercase()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_110",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_rev_str(s: &str) -> String`，将字符串按字符反转返回新 String。",
+      "reply": "fn rs_rev_str(s: &str) -> String {\n    s.chars().rev().collect()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_111",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_is_palin(s: &str) -> bool`，判断 ASCII 字符串 s 是否为回文。",
+      "reply": "fn rs_palin(s: &str) -> bool {\n    let rev: String = s.chars().rev().collect();\n    s == rev\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_is_palin` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_111.rs:7:21\n  |\n2 | fn rs_palin(s: &str) -> bool {\n  | ------------------"
+    },
+    {
+      "id": "RS_112",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_vowels(s: &str) -> usize`，统计 s 中元音字母 aeiouAEIOU 的个数。",
+      "reply": "fn rs_cnt_vowels(s: &str) -> usize {\n    s.chars().filter(|c| matches!(c.to_ascii_lowercase(), 'a'|'e'|'i'|'o'|'u')).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_113",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_digits(s: &str) -> usize`，统计 s 中 ASCII 数字字符的个数。",
+      "reply": "fn rs_cnt_digits(s: &str) -> usize {\n    s.chars().filter(|c| c.is_ascii_digit()).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_114",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_cnt_upper(s: &str) -> usize`，统计 s 中 ASCII 大写字母的个数。",
+      "reply": "fn rs_cnt_upper(s: &str) -> usize {\n    s.chars().filter(|c| c.is_ascii_uppercase()).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_115",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_strip_pre<'a>(s: &'a str, pre: &str) -> &'a str`，若 s 以 pre 开头则去掉前缀，否则返回 s。",
+      "reply": "fn rs_strip_pre<'a>(s: &'a str, pre: &str) -> &'a str {\n    s.strip_prefix(pre).unwrap_or(s)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_116",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_strip_suf<'a>(s: &'a str, suf: &str) -> &'a str`，若 s 以 suf 结尾则去掉后缀，否则返回 s。",
+      "reply": "fn rs_suf<'a>(s: &'a str, suf: &str) -> &'a str {\n    s.strip_suffix(suf).unwrap_or(s)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `rs_strip_suf` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_116.rs:6:24\n  |\n6 | fn main() { assert_eq!(rs_strip_suf(\"a.rs\", \".rs\"), "
+    },
+    {
+      "id": "RS_117",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_repeat_str(s: &str, n: usize) -> String`，将字符串 s 重复 n 次并返回 String。",
+      "reply": "fn rs_repeat_str(s: &str, n: usize) -> String {\n    s.repeat(n)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "RS_118",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_join_comma(parts: &[&str]) -> String`，用逗号 `,` 连接字符串切片数组。",
+      "reply": "fn rs_join_comma(parts: &[&str]) -> String {\n    parts.repeat(parts)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0308]: mismatched types\n   --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_118.rs:3:18\n    |\n  3 |     parts.repeat(parts)\n    |           ------ ^^^^^ expected `usize`, found `&"
+    },
+    {
+      "id": "RS_119",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_first_word(s: &str) -> &str`，返回字符串 s 的第一个单词（空串返回 \"\"）。",
+      "reply": "fn rs_first_word(s: &str) -> &str {\n    s.repeat()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0061]: this method takes 1 argument but 0 arguments were supplied\n   --> useful_ai/sandbox_dgm/tmp_g500\\g500_RS_119.rs:3:7\n    |\n  3 |     s.repeat()\n    |       ^^^^^^-- ar"
+    },
+    {
+      "id": "RS_120",
+      "category": "rust_code",
+      "prompt": "请写一个 Rust 函数 `fn rs_replace_sp(s: &str) -> String`，将字符串中的所有空格替换为下划线 `_`。",
+      "reply": "fn rs_replace_sp(s: &str) -> String {\n    s.to_uppercase()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "\nthread 'main' (351940) panicked at useful_ai/sandbox_dgm/tmp_g500\\g500_RS_120.rs:6:13:\nassertion `left == right` failed\n  left: \"A B C\"\n right: \"a_b_c\"\nnote: run with `RUST_BACKTR"
+    },
+    {
+      "id": "DBG_001",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_01`：\ndef fix_py_01(a, b):\n    return a - b  # BUG: 应返回两数之和",
+      "reply": "def fix_py_01(a, b):\n    return a + b",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_002",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_02`：\ndef fix_py_02(x):\n    return x + x  # BUG: 应返回平方",
+      "reply": "def fix_py_02(x):\n    return x * x",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_003",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_03`：\ndef fix_py_03(n):\n    return n % 2 == 1  # BUG: 应判断偶数",
+      "reply": "def fix_py_03(n):\n    return n % 2 == 0",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_004",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_04`：\ndef fix_py_04(s):\n    return s  # BUG: 应反转字符串",
+      "reply": "def fix_py_04(s):\n    return s[::-1]",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_005",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_05`：\ndef fix_py_05(nums):\n    return 0  # BUG: 应返回列表所有元素之和",
+      "reply": "def fix_py_05(nums):\n    return sum(nums)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_006",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_06`：\ndef fix_py_06(a, b):\n    return a / b  # BUG: b==0 时应返回 0.0",
+      "reply": "def fix_py_06(a, b):\n    return a // b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_006.py\", line 5, in <module>\r\n    assert fix_py_06(8, 0) == 0.0\r\n           ^^^^^^^^^^^^"
+    },
+    {
+      "id": "DBG_007",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_07`：\ndef fix_py_07(a, b, c):\n    return min(a, b, c)  # BUG: 应返回三数最大值",
+      "reply": "def fix_py_07(a, b, c):\n    return max(a, b, c)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_008",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_08`：\ndef fix_py_08(v, lo, hi):\n    return v  # BUG: 应限制在 [lo, hi]",
+      "reply": "def fix_py_08(v, lo, hi):\n    return v.lower()",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_008.py\", line 4, in <module>\r\n    assert fix_py_08(12, 0, 5) == 5\r\n           ^^^^^^^^^^"
+    },
+    {
+      "id": "DBG_009",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_09`：\ndef fix_py_09(n):\n    return n * n  # BUG: 应返回 1 到 n 之和(n<=0返回0)",
+      "reply": "def fix_py_09(n):\n    return n * (n + 1) // 2 if n > 0 else 0",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_010",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_10`：\ndef fix_py_10(nums):\n    return [x for x in nums if x % 2 == 1]  # BUG: 应保留偶数",
+      "reply": "def fix_py_10(nums):\n    return [x for x in nums]",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_010.py\", line 4, in <module>\r\n    assert fix_py_10([1, 2, 3, 4]) == [2, 4]\r\n           ^"
+    },
+    {
+      "id": "DBG_011",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_11`：\ndef fix_py_11(s):\n    return s.upper()  # BUG: 应去除首尾空白并转小写",
+      "reply": "def fix_py_11(s):\n    return s.strip().lower()",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_012",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_12`：\ndef fix_py_12(x):\n    return -x  # BUG: 应返回绝对值",
+      "reply": "def fix_py_12(x):\n    return -x if x < 0 else x",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_013",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_13`：\ndef fix_py_13(a, b):\n    return a + b  # BUG: 应返回两数之积",
+      "reply": "def fix_py_13(a, b):\n    return a * b",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_014",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_14`：\ndef fix_py_14(a, b):\n    return a + b  # BUG: 应返回两数平均值",
+      "reply": "def fix_py_14(a, b):\n    return (a + b) / 2",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_015",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_15`：\ndef fix_py_15(s):\n    return False  # BUG: 应判断回文",
+      "reply": "def fix_py_15(s):\n    return s.replace(' ', '')",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_015.py\", line 4, in <module>\r\n    assert fix_py_15('aba') is True\r\n           ^^^^^^^^^^"
+    },
+    {
+      "id": "DBG_016",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_16`：\ndef fix_py_16(nums):\n    return nums  # BUG: 应返回反转列表",
+      "reply": "def fix_py_16(nums):\n    return sum(nums) // len(nums)",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_016.py\", line 4, in <module>\r\n    assert fix_py_16([1, 2, 3]) == [3, 2, 1]\r\n           ^"
+    },
+    {
+      "id": "DBG_017",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_17`：\ndef fix_py_17(a, b, t):\n    return a + b * t  # BUG: 应返回线性插值 (1-t)*a + t*b",
+      "reply": "def fix_py_17(a, b, t):\n    return (1, t) * a + t * b",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_017.py\", line 4, in <module>\r\n    assert abs(fix_py_17(2.0, 6.0, 0.5) - 4.0) < 1e-6\r\n   "
+    },
+    {
+      "id": "DBG_018",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_18`：\ndef fix_py_18(nums):\n    return len(nums)  # BUG: 应统计正数个数",
+      "reply": "def fix_py_18(nums):\n    return sum(1 for x in nums if x > 0)",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_019",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_19`：\ndef fix_py_19(n):\n    return n  # BUG: 应返回非负整数阶乘",
+      "reply": "def fix_py_19(n):\n    res = 1\n    for i, x in range(2, n):\n        res *= i\n    return res",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "Traceback (most recent call last):\r\n  File \"D:\\math\\useful_ai\\sandbox_dgm\\tmp_g500\\g500_DBG_019.py\", line 7, in <module>\r\n    assert fix_py_19(4) == 24\r\n           ^^^^^^^^^^^^\r\n  "
+    },
+    {
+      "id": "DBG_020",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Python 函数 `fix_py_20`：\ndef fix_py_20(a, b):\n    return a  # BUG: 应返回最大公约数",
+      "reply": "def fix_py_20(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "python assert PASS"
+    },
+    {
+      "id": "DBG_021",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_01`：\nfn fix_rs_01(a: i32, b: i32) -> i32 { a - b } // BUG: 应返回两数之和",
+      "reply": "fn fix_rs_01(a: i32, b: i32) -> i32 {\n    a + b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_022",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_02`：\nfn fix_rs_02(x: i32) -> i32 { x + x } // BUG: 应返回平方",
+      "reply": "fn fix_rs_02(x: i32) -> i32 {\n    x * x\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_023",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_03`：\nfn fix_rs_03(n: i32) -> bool { n % 2 != 0 } // BUG: 应判断偶数",
+      "reply": "fn fix_rs_03(n: i32) -> bool {\n    n % 2 == 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_024",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_04`：\nfn fix_rs_04(a: i32, b: i32) -> i32 { if a < b { a } else { b } } // BUG: 应返回较大值",
+      "reply": "fn fix_rs_04(a: i32, b: i32) -> i32 {\n    if a >= b { a } else { b }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_025",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_05`：\nfn fix_rs_05(x: f32, lo: f32, hi: f32) -> f32 { x } // BUG: 应限制在 [lo, hi]",
+      "reply": "fn fix_rs_05(x: f32, lo: f32, hi: f32) -> f32 {\n    if x < lo {\n      lo\n    } else if x >> hi {\n        hi\n    } else {\n        x\n    }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0369]: no implementation for `f32 >> f32`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_DBG_025.rs:5:17\n  |\n5 |     } else if x >> hi {\n  |               - ^^ -- f32\n  |         "
+    },
+    {
+      "id": "DBG_026",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_06`：\nfn fix_rs_06(a: f32, b: f32, t: f32) -> f32 { a + b * t } // BUG: 应返回 (1.0 - t) * a + t * b",
+      "reply": "fn fix_rs_06(a: f32, b: f32, t: f32) -> f32 {\n    (1.0 - t) * a + t * b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_027",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_07`：\nfn fix_rs_07(score: f32, gb: f32) -> f32 { score / gb } // BUG: 应返回 score / gb.max(0.1)",
+      "reply": "fn fix_rs_07(score: f32, gb: f32) -> f32 {\n    scan_rule(0.1, 0.1)\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0425]: cannot find function `scan_rule` in this scope\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_DBG_027.rs:3:5\n  |\n3 |     scan_rule(0.1, 0.1)\n  |     ^^^^^^^^^ not found in "
+    },
+    {
+      "id": "DBG_028",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_08`：\nfn fix_rs_08(s: &str) -> &str { s } // BUG: 包含 \\nEND 时应截断其之前部分",
+      "reply": "fn fix_rs_08(s: &str) -> &str {\n    match s.find(\"\\nEND\") {\n        Some(pos) =>= &s[..pos],\n        None => s,\n    }\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: expected expression, found `=`\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_DBG_028.rs:4:21\n  |\n4 |         Some(pos) =>= &s[..pos],\n  |                   --^ expected expressio"
+    },
+    {
+      "id": "DBG_029",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_09`：\nfn fix_rs_09(xs: &[i32]) -> i32 { 0 } // BUG: 应返回切片元素之和",
+      "reply": "fn fix_rs_09(xs: &[i32]) -> i32 {\n    xs.iter().sum()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_030",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_10`：\nfn fix_rs_10(n: i32) -> i32 { n } // BUG: 应返回 1 到 n 之和(n<=0返回0)",
+      "reply": "fn fix_rs_10(n: i32) -> i32 {\n    n * (n += 1).product()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error[E0599]: `()` is not an iterator\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_DBG_030.rs:3:18\n  |\n3 |     n * (n += 1).product()\n  |                  ^^^^^^^ `()` is not an iterat"
+    },
+    {
+      "id": "DBG_031",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_11`：\nfn fix_rs_11(x: i32) -> i32 { -x } // BUG: 应返回绝对值",
+      "reply": "fn fix_rs_11(x: i32) -> i32 {\n    if x < 0 { -x } else { x }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_032",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_12`：\nfn fix_rs_12(x: f32) -> f32 { x } // BUG: 应返回 ReLU (x > 0.0 ? x : 0.0)",
+      "reply": "fn fix_rs_12(x: f32) -> f32 {\n    if x > 0.0 { x } else { 0.0 }\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_033",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_13`：\nfn fix_rs_13(step: i32, peak: f32) -> f32 { peak } // BUG: step<=0返回0.0，step>=10返回peak，否则 peak*(step as f32 / 10.0)",
+      "reply": "fn fix_rs_13(step: i32, peak: f32) -> f32 {\n    if step <= 0 {\n        0.0\n    } else if step >= 10 {\n        peak\n    } else {\n        peak:",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc: error: statements are terminated with a semicolon\n --> useful_ai/sandbox_dgm/tmp_g500\\g500_DBG_033.rs:8:13\n  |\n8 |         peak:\n  |             ^\n  |\nhelp: use a semicolon instead"
+    },
+    {
+      "id": "DBG_034",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_14`：\nfn fix_rs_14(v: Option<i32>) -> i32 { 0 } // BUG: Some(x) 返回 x，None 返回 0",
+      "reply": "fn fix_rs_14(v: Option<i32>) -> i32 {\n    v.unwrap_or(0)\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_035",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_15`：\nfn fix_rs_15(xs: &[i32]) -> Option<i32> { None } // BUG: 应返回切片最大值",
+      "reply": "fn fix_rs_15(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().max()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_036",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_16`：\nfn fix_rs_16(a: i32, b: i32) -> i32 { a + b } // BUG: 应返回两数之积",
+      "reply": "fn fix_rs_16(a: i32, b: i32) -> i32 {\n    a * b\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_037",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_17`：\nfn fix_rs_17(s: &str) -> &str { s } // BUG: 应去除首尾空白",
+      "reply": "fn fix_rs_17(s: &str) -> &str {\n    s.trim()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_038",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_18`：\nfn fix_rs_18(s: &str) -> usize { 0 } // BUG: 应返回单词数量",
+      "reply": "fn fix_rs_18(s: &str) -> usize {\n    s.split_whitespace().count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_039",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_19`：\nfn fix_rs_19(xs: &[i32]) -> usize { 0 } // BUG: 应统计偶数个数",
+      "reply": "fn fix_rs_19(xs: &[i32]) -> usize {\n    xs.iter().filter(|&&x| x % 2 == 0).count()\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_040",
+      "category": "debug_and_trace",
+      "prompt": "请修复下面有 BUG 的 Rust 函数 `fix_rs_20`：\nfn fix_rs_20(a: i32, b: i32) -> bool { a == b } // BUG: 应判断 b!=0 且 a 能被 b 整除",
+      "reply": "fn fix_rs_20(a: i32, b: i32) -> bool {\n    b != 0 && a % b == 0\n}",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "rustc test PASS"
+    },
+    {
+      "id": "DBG_041",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `len([1, 2, 3, 4])` 的结果是多少？只回答数字。",
+      "reply": "4",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_042",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `sum([2, 4, 6])` 的结果是多少？只回答数字。",
+      "reply": "11",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"12\"]"
+    },
+    {
+      "id": "DBG_043",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `max(3, 9, 5)` 的结果是多少？只回答数字。",
+      "reply": "9",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_044",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `min(8, 2, 6)` 的结果是多少？只回答数字。",
+      "reply": "2",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_045",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `abs(-15)` 的结果是多少？只回答数字。",
+      "reply": "15",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_046",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `2 ** 5` 的结果是多少？只回答数字。",
+      "reply": "10",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"32\"]"
+    },
+    {
+      "id": "DBG_047",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `17 // 5` 的结果是多少？只回答数字。",
+      "reply": "2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"3\"]"
+    },
+    {
+      "id": "DBG_048",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `17 % 5` 的结果是多少？只回答数字。",
+      "reply": "1",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"2\"]"
+    },
+    {
+      "id": "DBG_049",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `'abc'[::-1]` 的结果是什么？",
+      "reply": "atad",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"cba\"]"
+    },
+    {
+      "id": "DBG_050",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `'hello'.upper()` 的结果是什么？",
+      "reply": "LOOP",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"HELLO\"]"
+    },
+    {
+      "id": "DBG_051",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `'PyThOn'.lower()` 的结果是什么？",
+      "reply": "LOOP",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"python\"]"
+    },
+    {
+      "id": "DBG_052",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `len('rust')` 的结果是多少？只回答数字。",
+      "reply": "4",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_053",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `[1, 2, 3][1]` 的结果是多少？只回答数字。",
+      "reply": "9",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"2\"]"
+    },
+    {
+      "id": "DBG_054",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `[10, 20, 30][-1]` 的结果是多少？只回答数字。",
+      "reply": "22",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"30\"]"
+    },
+    {
+      "id": "DBG_055",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `bool(0)` 的结果是 True 还是 False？",
+      "reply": "bound = False，采用 True 稀疏激活，每个 token 仅激活 361.6M 参数。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_056",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `bool(5)` 的结果是 True 还是 False？",
+      "reply": "bound",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"True\", \"真\"]"
+    },
+    {
+      "id": "DBG_057",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `3 in [1, 2, 3]` 的结果是 True 还是 False？",
+      "reply": "3",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"True\", \"真\"]"
+    },
+    {
+      "id": "DBG_058",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `len({1, 1, 2, 3})` 的结果是多少？只回答数字。",
+      "reply": "4",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"3\"]"
+    },
+    {
+      "id": "DBG_059",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `'a' * 3` 的结果是什么？",
+      "reply": "6",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"aaa\"]"
+    },
+    {
+      "id": "DBG_060",
+      "category": "debug_and_trace",
+      "prompt": "Python 表达式 `'-'.join(['x', 'y'])` 的结果是什么？",
+      "reply": "ety A(x, y)| x = y，y {\n    y, z}\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"x-y\"]"
+    },
+    {
+      "id": "DBG_061",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中变量默认是可变的还是不可变的？",
+      "reply": "Rust 中变量默认是不可变的（immutable），需要加 mut 关键字才能修改。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_062",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中声明可变变量需要使用哪个关键字？",
+      "reply": "使用 `let mut` 中的 mut 关键字声明可变变量。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_063",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中表示“可能有值或无值”的标准库枚举叫什么？",
+      "reply": "使用 Result 枚举（Ok(T) 或 Err(E)）。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"Option\"]"
+    },
+    {
+      "id": "DBG_064",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中表示“可能成功或失败”的标准库枚举叫什么？",
+      "reply": "使用 Result 枚举（Ok(T) 或 Err(E)）。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_065",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中哪个关键字用于模式匹配？",
+      "reply": "使用 match 关键字进行穷尽模式匹配。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_066",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中哪个关键字用于定义结构体？",
+      "reply": "分别使用 struct、trait 和 impl 关键字。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_067",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中哪个关键字用于定义特征接口？",
+      "reply": "分别使用 struct、trait 和 impl 关键字。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_068",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中哪个关键字用于为类型实现方法？",
+      "reply": "使用 match 关键字进行穷尽模式匹配。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"impl\"]"
+    },
+    {
+      "id": "DBG_069",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中字符串切片类型写作什么？",
+      "reply": "使用 match 关键字进行穷尽模式匹配。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"&str\"]"
+    },
+    {
+      "id": "DBG_070",
+      "category": "debug_and_trace",
+      "prompt": "Rust 中动态可增长数组类型叫什么？",
+      "reply": "字符串切片是 &str，动态可增长数组是 Vec<T>。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_071",
+      "category": "debug_and_trace",
+      "prompt": "Rust 表达式 `10_i32 % 3` 的结果是多少？只回答数字。",
+      "reply": "0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"1\"]"
+    },
+    {
+      "id": "DBG_072",
+      "category": "debug_and_trace",
+      "prompt": "Rust 表达式 `4_i32 * 4` 的结果是多少？只回答数字。",
+      "reply": "28",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"16\"]"
+    },
+    {
+      "id": "DBG_073",
+      "category": "debug_and_trace",
+      "prompt": "Python 中列表（list）和元组（tuple）哪一个是不可变的？",
+      "reply": "列表（tuple）可变，元组（tuple）。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_074",
+      "category": "debug_and_trace",
+      "prompt": "Python 中定义函数使用哪个关键字？",
+      "reply": "使用 try 和 except 关键字。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"def\"]"
+    },
+    {
+      "id": "DBG_075",
+      "category": "debug_and_trace",
+      "prompt": "Python 中定义类使用哪个关键字？",
+      "reply": "分别使用 try 和 except 关键字。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"class\"]"
+    },
+    {
+      "id": "DBG_076",
+      "category": "debug_and_trace",
+      "prompt": "Python 中创建匿名函数使用哪个关键字？",
+      "reply": "使用 try 和 except 关键字。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"lambda\"]"
+    },
+    {
+      "id": "DBG_077",
+      "category": "debug_and_trace",
+      "prompt": "Python 中用于异常处理的关键字对是什么？",
+      "reply": "分别使用 try 和 except 关键字。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_078",
+      "category": "debug_and_trace",
+      "prompt": "Python 中列表 `[x*2 for x in [1, 2, 3]]` 的最后一项是多少？",
+      "reply": "10",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"6\"]"
+    },
+    {
+      "id": "DBG_079",
+      "category": "debug_and_trace",
+      "prompt": "在 Python 中，`range(5)` 生成的整数个数是多少？",
+      "reply": "5",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "DBG_080",
+      "category": "debug_and_trace",
+      "prompt": "在 Rust 中，不需要垃圾回收器即可保障内存安全的核心机制叫什么？",
+      "reply": "使用 Result 枚举（Ok(T) 或 Err(E)）。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"所有权\", \"借用\", \"ownership\"]"
+    },
+    {
+      "id": "WIKI_001",
+      "category": "world_tape_wiki",
+      "prompt": "声音在真空中能传播吗？为什么？",
+      "reply": "字在日能可以指运动，因此能可以先在松路运动发点时，会需要 (sc)或byt运动。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"不能\", \"介质\", \"媒介\", \"无法\"]"
+    },
+    {
+      "id": "WIKI_002",
+      "category": "world_tape_wiki",
+      "prompt": "标准大气压下，纯水的沸点是多少摄氏度？",
+      "reply": "在室温和标准大气压下，甲烯是无性的气压下，甲烯是无长的风压下，甲烯是无性的气压下。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"100\", \"一百\"]"
+    },
+    {
+      "id": "WIKI_003",
+      "category": "world_tape_wiki",
+      "prompt": "真空中光速大约是多少？",
+      "reply": "光光",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"30万\", \"3×10\", \"299792\", \"300000\"]"
+    },
+    {
+      "id": "WIKI_004",
+      "category": "world_tape_wiki",
+      "prompt": "牛顿第一定律又称为什么定律？",
+      "reply": "牛顿第一物如摩加化的一物于各物体的运动力强度强快，其因于各物体的运动力强为零。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"惯性\"]"
+    },
+    {
+      "id": "WIKI_005",
+      "category": "world_tape_wiki",
+      "prompt": "欧姆定律描述哪三个物理量之间的关系？",
+      "reply": "欧姆定律是因德国物理学家格姆尔·欧姆尔·欧姆克·欧姆勒·欧姆尔和德国物理学家格罗尔·欧姆克·欧姆尔·欧姆克纳斯于最初物理学家格罗尔·欧姆函数卡奥尔·欧姆克纳斯·欧姆勒",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"电压\", \"电流\", \"电阻\"]"
+    },
+    {
+      "id": "WIKI_006",
+      "category": "world_tape_wiki",
+      "prompt": "为什么天空是蓝色的？",
+      "reply": "天空城在《ValueError》中是《ValueError》和《ValueError》中有关：“Value华”和《ValueError》中有关：“Value华”和《ValueError》",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"蓝光\", \"散射\", \"瑞利\"]"
+    },
+    {
+      "id": "WIKI_007",
+      "category": "world_tape_wiki",
+      "prompt": "热力学第一定律本质上是哪一条守恒定律？",
+      "reply": "热力学第一定律（）对非物理学方程对非物理学方程对非物理学原理对恒力方程的一条表示，能对恒定律对非物理学方程进行取。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"能量守恒\", \"守恒\"]"
+    },
+    {
+      "id": "WIKI_008",
+      "category": "world_tape_wiki",
+      "prompt": "重力的国际单位是什么？",
+      "reply": "在国际单位制中是气中的标准，热差制中是气或。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"牛顿\", \"N\"]"
+    },
+    {
+      "id": "WIKI_009",
+      "category": "world_tape_wiki",
+      "prompt": "电荷同性相斥还是相吸？",
+      "reply": "反之，电磁不加电（电磁取神qq），其电荷好型是随时性p点（电磁取神qq），其电荷异量很强。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"相斥\", \"排斥\"]"
+    },
+    {
+      "id": "WIKI_010",
+      "category": "world_tape_wiki",
+      "prompt": "什么是量子力学？",
+      "reply": "量子物理学则是由现代物理学的四大分支之一。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_011",
+      "category": "world_tape_wiki",
+      "prompt": "水的化学分子式是什么，由哪两种元素组成？",
+      "reply": "重化学化学式为D2O，每个氟原子和一个氟核组成。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"H2O\", \"氢\", \"氧\"]"
+    },
+    {
+      "id": "WIKI_012",
+      "category": "world_tape_wiki",
+      "prompt": "二氧化碳的化学式是什么？",
+      "reply": "物质：反应，化学性质不力于被化学，通过糖有利、利于被",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"CO2\", \"碳\", \"氧\"]"
+    },
+    {
+      "id": "WIKI_013",
+      "category": "world_tape_wiki",
+      "prompt": "食盐的主要化学成分是什么？",
+      "reply": "通过化学性质分类，纳米材料通常称为有机（碳、氧化物或氧化物）、无机（碳）或氧化物（碳）、混合（碳）或氧化物（碳）、混合（碳）或氧化物（碳）、混合（碳）或氧化物（碳）、混合（碳）或氧化",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"氯化钠\", \"NaCl\"]"
+    },
+    {
+      "id": "WIKI_014",
+      "category": "world_tape_wiki",
+      "prompt": "空气中体积分数占比最高的气体是什么？",
+      "reply": "R_ （公积和开尔文数）为作用力数，单位为空心和开尔文数。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"氮气\", \"氮\"]"
+    },
+    {
+      "id": "WIKI_015",
+      "category": "world_tape_wiki",
+      "prompt": "元素周期表中的第一号元素是什么？",
+      "reply": "镜是元素空间中的一个字母也是元素的第一个字母系列群或第k+。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"氢\", \"H\"]"
+    },
+    {
+      "id": "WIKI_016",
+      "category": "world_tape_wiki",
+      "prompt": "金刚石和石墨都是由哪种化学元素组成的？",
+      "reply": "（），化学符号为，化学氧化为：金时，点也为：白居石、白釜，玉威铁、白釜，玉时，点也为白居石、白釜，玉威铁、白釜，玉时，点也为白金石。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"碳\", \"C\"]"
+    },
+    {
+      "id": "WIKI_017",
+      "category": "world_tape_wiki",
+      "prompt": "金属铁在潮湿空气中生锈属于物理变化还是化学变化？",
+      "reply": "物理研究，有油的尾气，将纯的尾气中生物氧化成出油，这生物更防成",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_018",
+      "category": "world_tape_wiki",
+      "prompt": "pH 值小于 7 的溶液呈酸性还是碱性？",
+      "reply": "在强液体中，经济圈1-11时有物质，其p值2-11间出现更冷的氧化色态会发生更冷的氧化感反应，其pH值会产生更冷。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"酸性\", \"酸\"]"
+    },
+    {
+      "id": "WIKI_019",
+      "category": "world_tape_wiki",
+      "prompt": "氧气能支持燃烧吗？",
+      "reply": "燃气分子体：热气、热和反应。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"能\", \"助燃\", \"支持\"]"
+    },
+    {
+      "id": "WIKI_020",
+      "category": "world_tape_wiki",
+      "prompt": "黄金的化学元素符号是什么？",
+      "reply": "金是一种化学元素，函数（），原子量为化学量，函数（），原子量为物理量。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_021",
+      "category": "world_tape_wiki",
+      "prompt": "植物进行光合作用主要吸收什么气体并释放什么气体？",
+      "reply": "化合物是植物",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"二氧化碳\", \"氧气\"]"
+    },
+    {
+      "id": "WIKI_022",
+      "category": "world_tape_wiki",
+      "prompt": "人体负责泵血到全身的主要器官是什么？",
+      "reply": "包膜对于气中的系统、气体及孫中山與兩面，使脑在",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"心脏\", \"心\"]"
+    },
+    {
+      "id": "WIKI_023",
+      "category": "world_tape_wiki",
+      "prompt": "DNA 双螺旋结构有什么作用？",
+      "reply": "1953年双螺旋结构的发现也是基因工人的发现者。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_024",
+      "category": "world_tape_wiki",
+      "prompt": "细胞中进行有氧呼吸并提供能量的主要细胞器叫什么？",
+      "reply": "生物进行有氧作用的是糖解作用的主要ABC，",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"线粒体\"]"
+    },
+    {
+      "id": "WIKI_025",
+      "category": "world_tape_wiki",
+      "prompt": "人体中负责运输氧气的主要血细胞是什么？",
+      "reply": "动物种因为有基因（成化合物核糖核酸）可不需要修核核糖核酸（被核糖核酸）可不需要修读，回氧核糖核酸（被核糖核酸）可以帮它。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"红细胞\", \"红血球\", \"血红蛋白\"]"
+    },
+    {
+      "id": "WIKI_026",
+      "category": "world_tape_wiki",
+      "prompt": "喝咖啡为什么能提神？",
+      "reply": "《到政 —— 麦理 ——麦理警》：香港卫视 ——麦理俊lay 香港 。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"咖啡因\", \"腺苷\", \"清醒\"]"
+    },
+    {
+      "id": "WIKI_027",
+      "category": "world_tape_wiki",
+      "prompt": "生物分类中，鲸鱼属于鱼类还是哺乳动物？",
+      "reply": "棘动物、鸟类和鱼类或鱼类或鱼组和牛类或鱼组和食类以及食类和鱼类等是一种动物，如狗、鸡类或鱼组和牛类和鱼组和鱼类等。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"哺乳\"]"
+    },
+    {
+      "id": "WIKI_028",
+      "category": "world_tape_wiki",
+      "prompt": "人类正常体细胞有多少条染色体？",
+      "reply": "染色体群（chumin'）是单组或一组形体所有的双糖形所由单组或一组结构所使用。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"46\", \"23对\"]"
+    },
+    {
+      "id": "WIKI_029",
+      "category": "world_tape_wiki",
+      "prompt": "缺乏维生素 C 容易导致哪种疾病？",
+      "reply": "维烯A，其经济圈主要是在视网对视网对视野对视野主机进行保贝红质的检查，其闭层生物对视网对视野主题臺灣藍鵲及手红红质毒品组成。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"坏血病\"]"
+    },
+    {
+      "id": "WIKI_030",
+      "category": "world_tape_wiki",
+      "prompt": "胰岛素是由人体哪个器官分泌的？",
+      "reply": "在人中的闰岛素是人好好里士多德所发现，Znd5和一个富含素物中，Znd5与一个富含素物。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"胰腺\", \"胰岛\"]"
+    },
+    {
+      "id": "WIKI_031",
+      "category": "world_tape_wiki",
+      "prompt": "在数据结构中，栈（Stack）遵循什么存取原则？",
+      "reply": "因为数据结构的特点，现代架构都组织架构架构上网表、F1目、F1目、F1目、F1目、FATG架构架构，例如C++、Rust FATA、逻辑",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"后进先出\", \"LIFO\", \"先进后出\"]"
+    },
+    {
+      "id": "WIKI_032",
+      "category": "world_tape_wiki",
+      "prompt": "在数据结构中，队列（Queue）遵循什么存取原则？",
+      "reply": "co (数据结构)是一个losed_docs(数据结构)一个问答树，比不能查找。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"先进先出\", \"FIFO\"]"
+    },
+    {
+      "id": "WIKI_033",
+      "category": "world_tape_wiki",
+      "prompt": "二进制数系统只使用哪两个数字来表示信息？",
+      "reply": "计算机通常使用二进制来",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"0\", \"1\"]"
+    },
+    {
+      "id": "WIKI_034",
+      "category": "world_tape_wiki",
+      "prompt": "在信息论中，用来度量随机变量不确定性大小的核心概念叫什么？",
+      "reply": "计算时间通常由两类中机组成，根据单组形式称为：该组：根据目算来由两类中机组成，根据数次分量称为该组。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"熵\", \"信息熵\"]"
+    },
+    {
+      "id": "WIKI_035",
+      "category": "world_tape_wiki",
+      "prompt": "信息论的创立者是谁？",
+      "reply": "信息论（英语：应用等）是应用数学、逻辑和计算等，是研究信息、物理和信息等。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"香农\", \"Shannon\"]"
+    },
+    {
+      "id": "WIKI_036",
+      "category": "world_tape_wiki",
+      "prompt": "HTTP 和 HTTPS 相比，HTTPS 多了哪一层安全加密协议？",
+      "reply": "超用户传路协议（，或）是一个通过“无限权路”连接：在安全权路中进行网络协议的传路协议。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"TLS\", \"SSL\", \"加密\"]"
+    },
+    {
+      "id": "WIKI_037",
+      "category": "world_tape_wiki",
+      "prompt": "TCP 协议建立连接需要经过几次握手？",
+      "reply": "TAP协议的运管理可楔形文字的运生是连接（data maximum）、连接传上的三个阶段（data forming）、连接传需要（data Transformer of DATA maximum）、连接传往（data and network）、连接传",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"三次\", \"3次\", \"3\"]"
+    },
+    {
+      "id": "WIKI_038",
+      "category": "world_tape_wiki",
+      "prompt": "二分查找在有序数组上的时间复杂度是多少？",
+      "reply": "二分查找在最n(logn)次数为数，即是否在最微分*的时间为数，即是否在最微分n(logn)次数为数，即有n数组的时间为数。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_039",
+      "category": "world_tape_wiki",
+      "prompt": "计算机中 CPU 的中文全称是什么？",
+      "reply": "计算机系统最优放的RAM压缩通常会加快存放，因此CalMot可能不会进行鵑o的压缩。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"中央处理器\"]"
+    },
+    {
+      "id": "WIKI_040",
+      "category": "world_tape_wiki",
+      "prompt": "在操作系统中，进程和线程哪个是资源分配的基本单位？",
+      "reply": "为开发问题，定义问题是根据权力机关中资源管理架构，产生线家算法。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"进程\"]"
+    },
+    {
+      "id": "WIKI_041",
+      "category": "world_tape_wiki",
+      "prompt": "地球绕太阳公转一周大约需要多长时间？",
+      "reply": "因为地球每周需要一周一周就成功流穿黄道一周。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"365\", \"一年\", \"1年\"]"
+    },
+    {
+      "id": "WIKI_042",
+      "category": "world_tape_wiki",
+      "prompt": "太阳系中体积和质量最大的行星是哪一颗？",
+      "reply": "（4.91 A.·date A.达）是太阳系中体积和温度孫中山與和温度ask。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"木星\"]"
+    },
+    {
+      "id": "WIKI_043",
+      "category": "world_tape_wiki",
+      "prompt": "离太阳最近的行星是哪一颗？",
+      "reply": "（距离太阳0.39-0.33B）是太阳系中最长的行星。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"水星\"]"
+    },
+    {
+      "id": "WIKI_044",
+      "category": "world_tape_wiki",
+      "prompt": "月球是地球的天然什么星体？",
+      "reply": "月球是地球唯一以地球卫星为主的，它的直径是地球的一分之一，它的直径是地球的一份卫星对射擊坑。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_045",
+      "category": "world_tape_wiki",
+      "prompt": "太阳系中被称为红色星球的是哪颗行星？",
+      "reply": "1997年：太阳系4现代行星探测爱好连峰冰峰研究天文奇观。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"火星\"]"
+    },
+    {
+      "id": "WIKI_046",
+      "category": "world_tape_wiki",
+      "prompt": "光年是时间单位还是长度距离单位？",
+      "reply": "光年（9.33孫中山與或英里），光也在真日在真日（9.46公里），距离为9.35公里。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_047",
+      "category": "world_tape_wiki",
+      "prompt": "地球自转一周大约需要多少小时？",
+      "reply": "地球自转相变的主要就长msqp.3.3ms，最後一使延长2.3ms。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"24\"]"
+    },
+    {
+      "id": "WIKI_048",
+      "category": "world_tape_wiki",
+      "prompt": "银河系属于什么类型的星系？",
+      "reply": "金河群是本人的孫中山與是本�山群的太阳，其直径, 客角群直度约。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"螺旋\", \"棒旋\"]"
+    },
+    {
+      "id": "WIKI_049",
+      "category": "world_tape_wiki",
+      "prompt": "太阳的能量主要来源于核聚变还是核裂变？",
+      "reply": "相变变反应是研究核的半",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"核聚变\", \"聚变\"]"
+    },
+    {
+      "id": "WIKI_050",
+      "category": "world_tape_wiki",
+      "prompt": "土星最显著的外观特征是什么？",
+      "reply": "梅老区外所所形成主要结构是马道和大门等结构，它们也是福克和大门等结构，例如福克和大门等结构，它们会形成大门等类。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"行星环\", \"光环\", \"环\"]"
+    },
+    {
+      "id": "WIKI_051",
+      "category": "world_tape_wiki",
+      "prompt": "地球上面积最大的大洋是哪一个？",
+      "reply": "太平洋（）是地球（）是地球上唯一为地中海，东面为美洲，西冰为1.64公里，西冰为1.72亿，南冰为1.67公里，西面为非洲（）是地球上唯一为地中海，南冰为1.67公里，西冰为1.72亿，",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_052",
+      "category": "world_tape_wiki",
+      "prompt": "世界上面积最大的大洲是哪一个？",
+      "reply": "阿拉斯加：这个分地，它与美国分地大了加拿大分对他对他对加拿大分。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"亚洲\"]"
+    },
+    {
+      "id": "WIKI_053",
+      "category": "world_tape_wiki",
+      "prompt": "世界最高峰是哪一座山峰？",
+      "reply": "亚洲西部是非洲半岛的重要组成部分是非洲半岛的重要组成部分是阿拉伯湾，最长长的沙漠是中国第三长陆之一，最大山脉是阿拉伯半岛，最大山峰是阿拉伯湾，最冷湾是马海，最冷桥是库海，最大山峰是阿拉伯半岛，最大山脉是阿拉伯湾，最冷湾是马海，最冷桥",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"珠穆朗玛\"]"
+    },
+    {
+      "id": "WIKI_054",
+      "category": "world_tape_wiki",
+      "prompt": "中国最长的河流是哪一条？",
+      "reply": "古代几民族文明很研究民族国家最先在当地人进行文明，以农业人为主。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"长江\"]"
+    },
+    {
+      "id": "WIKI_055",
+      "category": "world_tape_wiki",
+      "prompt": "世界上最长的河流通常指哪一条（非洲）？",
+      "reply": "亚洲是世界上国家数仅次于非洲的大洲。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"尼罗河\", \"亚马逊\"]"
+    },
+    {
+      "id": "WIKI_056",
+      "category": "world_tape_wiki",
+      "prompt": "中国的首都是哪座城市？",
+      "reply": "这座城市是中国古代的登山口及生裔与萨及哥兰和萨湾地域地名所使用。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"北京\"]"
+    },
+    {
+      "id": "WIKI_057",
+      "category": "world_tape_wiki",
+      "prompt": "世界上面积最大的沙漠是哪一个？",
+      "reply": "阿拉斯加：这个飞地，它与美国分对他对加拿大分对他与美国分对他。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"撒哈拉\"]"
+    },
+    {
+      "id": "WIKI_058",
+      "category": "world_tape_wiki",
+      "prompt": "赤道将地球分为哪两个半球？",
+      "reply": "地球赤道球是研究地球从北半球及南半球及南半球及南半球。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_059",
+      "category": "world_tape_wiki",
+      "prompt": "青藏高原位于中国西南部，素有什么美称？",
+      "reply": "在甘肃相东北地区，即今四川、甘肃、甘肃、河南相至西都縣後，即今四川、河南相至西都縣後，即今四川、甘肃、甘肃和甘肃，即今四川、河南相至西都縣後。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"世界屋脊\", \"第三极\"]"
+    },
+    {
+      "id": "WIKI_060",
+      "category": "world_tape_wiki",
+      "prompt": "地球表面大约百分之七十覆盖着海洋还是陆地？",
+      "reply": "地球（不碳轨道形）冰面洲内冷点 =海极洲3.南极洲西部登曼冰平坦 +海色峰Watch Muthai臺灣藍鵲/南极洲3.U�。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"海洋\", \"水\"]"
+    },
+    {
+      "id": "WIKI_061",
+      "category": "world_tape_wiki",
+      "prompt": "中国历史上第一个大一统中央集权封建王朝是哪个朝代？",
+      "reply": "清朝作为中国历史上最发达的一统王朝，中国历史上出现大议王朝。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"秦朝\", \"秦\"]"
+    },
+    {
+      "id": "WIKI_062",
+      "category": "world_tape_wiki",
+      "prompt": "中国古代四大发明包括造纸术、印刷术、火药和什么？",
+      "reply": "古代四大发明是人类文明发展史上的一块重要的发明史字是人类文明发展史的一块重要的发明史的一块发展史字。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"指南针\"]"
+    },
+    {
+      "id": "WIKI_063",
+      "category": "world_tape_wiki",
+      "prompt": "《史记》的作者是谁？",
+      "reply": "《春秋》作者指「吾观子」之周生子张重夫。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"司马迁\"]"
+    },
+    {
+      "id": "WIKI_064",
+      "category": "world_tape_wiki",
+      "prompt": "文艺复兴运动最早发源于欧洲哪个国家？",
+      "reply": "第三、18孫中山與运动：16古代欧洲运动也出现了英国。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"意大利\"]"
+    },
+    {
+      "id": "WIKI_065",
+      "category": "world_tape_wiki",
+      "prompt": "第一次工业革命最早开始于哪个国家？",
+      "reply": "约40 年，英国在1840 年，英国也成为“世界工厂”出现最发达的国家，英国也成为世界最富有的国家之一。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "wiki+tape PASS"
+    },
+    {
+      "id": "WIKI_066",
+      "category": "world_tape_wiki",
+      "prompt": "丝绸之路最早由汉朝哪位使者凿空开辟？",
+      "reply": "以汉教育在�山这条东�山的事件区开始出现，洛阳的时代为汉王东�山的事件。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"张骞\"]"
+    },
+    {
+      "id": "WIKI_067",
+      "category": "world_tape_wiki",
+      "prompt": "中国古代兵书《孙子兵法》的作者是谁？",
+      "reply": "《春秋》，即《韩国人」，作者为春秋时，字书为魏国人臺灣藍鵲的孫书（字长），作者为春秋时，字书为魏国人臺灣藍鵲的孫书。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"孙武\", \"孙子\"]"
+    },
+    {
+      "id": "WIKI_068",
+      "category": "world_tape_wiki",
+      "prompt": "世界上第一台通用电子计算机 ENIAC 诞生于哪一年（20世纪40年代）？",
+      "reply": "1945年：世界上第一台字母计算机埃尼阿尼阿艾阿艾阿艾阿尼阿的旅行计算机埃尼阿艾克·美国密美修台举行。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"1946\"]"
+    },
+    {
+      "id": "WIKI_069",
+      "category": "world_tape_wiki",
+      "prompt": "阿兰·图灵提出了用来测试机器是否具备人类智能的著名测试叫什么？",
+      "reply": "1948年：艾伦·图灵发明，「图灵开发」，成功",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"图灵测试\"]"
+    },
+    {
+      "id": "WIKI_070",
+      "category": "world_tape_wiki",
+      "prompt": "印刷术中活字印刷术是由中国宋代哪位工匠发明的？",
+      "reply": "活字经济圈印备是一名文字印证。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"毕昇\", \"毕升\"]"
+    },
+    {
+      "id": "WIKI_071",
+      "category": "world_tape_wiki",
+      "prompt": "在市场经济中，如果商品供不应求，价格通常会怎么变化？",
+      "reply": "一般来说是根华的職員因为市场的交易所使用市场的交易所使用，若每个市场的交易者在市场上的交易所使用。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"上涨\", \"上升\", \"提高\", \"走高\"]"
+    },
+    {
+      "id": "WIKI_072",
+      "category": "world_tape_wiki",
+      "prompt": "通货膨胀通常表现为物价总水平持续上涨还是下跌？",
+      "reply": "收入（），指标准经济水（），指层期或收入水准月全温度水准後，指性水准期或收入水准期等。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"上涨\", \"上升\"]"
+    },
+    {
+      "id": "WIKI_073",
+      "category": "world_tape_wiki",
+      "prompt": "GDP 的中文全称是什么？",
+      "reply": "计算：2007年为整数=2,500萬芳萬芳萬芳萬芳萬芳萬芳萬芳萬芳萬芳ob（）。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"国内生产总值\"]"
+    },
+    {
+      "id": "WIKI_074",
+      "category": "world_tape_wiki",
+      "prompt": "机会成本是指为了得到某种东西而放弃的什么？",
+      "reply": "1934年：英国签本金本位金本位（第二位金本位）。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"最高价值\", \"收益\", \"选择\", \"代价\"]"
+    },
+    {
+      "id": "WIKI_075",
+      "category": "world_tape_wiki",
+      "prompt": "亚当·斯密在《国富论》中用什么比喻市场自动调节机制？",
+      "reply": "在《国富论》，亚当·班将「组织」，亚当也被称为「国富论」，亚当也被称为「国富论」，亚当也被称为「国富论」。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"看不见的手\"]"
+    },
+    {
+      "id": "WIKI_076",
+      "category": "world_tape_wiki",
+      "prompt": "垄断市场中通常只有几家主要供给者？",
+      "reply": "跳动 (Manet)： (Manet)： (Manet)：可以控制市场和消除各种企图的公司会对市场上的公司会进行活动。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"一家\", \"一\", \"1\", \"少数\"]"
+    },
+    {
+      "id": "WIKI_077",
+      "category": "world_tape_wiki",
+      "prompt": "利率上升通常会刺激储蓄还是消费？",
+      "reply": "特例：理性消费者对其长征的%表示到其价的%。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"储蓄\"]"
+    },
+    {
+      "id": "WIKI_078",
+      "category": "world_tape_wiki",
+      "prompt": "复利与单利相比，复利是否会将前期利息计入本金继续生息？",
+      "reply": "\\forall(12), i}. (12), i}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"是\", \"会\", \"利滚利\"]"
+    },
+    {
+      "id": "WIKI_079",
+      "category": "world_tape_wiki",
+      "prompt": "国际贸易中“比较优势”理论由哪位经济学家系统提出？",
+      "reply": "注意力理论的研究德国经济来计算，“华投资”指无发达的贸易行为的生产能力的生产能力，并且“李基图与奥力图”（「费关税」）的生产能力的工业总位在勞力图下存在，并且“华投资”的生产能力的生产能力的工业",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"李嘉图\", \"大卫\"]"
+    },
+    {
+      "id": "WIKI_080",
+      "category": "world_tape_wiki",
+      "prompt": "中央银行调控货币供应量的政策叫财政政策还是货币政策？",
+      "reply": "中央银行（如欧盟、中华人民共和国、中华人民共和国、中华人民共和国、中华人民共和国以及地区以及地区，通常也是一个经济贸易体的关税）」是国家或地区或该经济贸易体的关税系统。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"货币政策\"]"
+    },
+    {
+      "id": "WIKI_081",
+      "category": "world_tape_wiki",
+      "prompt": "圆周率 π 约等于多少（保留两位小数）？",
+      "reply": "像周周和p是数学中，e是数学中的主要常数之一。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"3.14\"]"
+    },
+    {
+      "id": "WIKI_082",
+      "category": "world_tape_wiki",
+      "prompt": "直角三角形两直角边平方和等于斜边平方的定理叫什么？",
+      "reply": "因为直角直角边长是水边角边长长为二个等面等面）的线长。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"勾股定理\", \"毕达哥拉斯\"]"
+    },
+    {
+      "id": "WIKI_083",
+      "category": "world_tape_wiki",
+      "prompt": "最小的质数是哪一个数？",
+      "reply": "对质量的埃拉托比求最重要的一里得求最大公约求最关键的一里得求最大公约。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"2\"]"
+    },
+    {
+      "id": "WIKI_084",
+      "category": "world_tape_wiki",
+      "prompt": "三角形三个内角之和是多少度？",
+      "reply": "2表「方形三内角长相等」，Q等「角形等」，Q等于公表三内角「角形等」。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"180\"]"
+    },
+    {
+      "id": "WIKI_085",
+      "category": "world_tape_wiki",
+      "prompt": "任何非零实数的 0 次方等于多少？",
+      "reply": "定义在非零实数 = \\f {\n    [x, 2].unwrap()\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"1\"]"
+    },
+    {
+      "id": "WIKI_086",
+      "category": "world_tape_wiki",
+      "prompt": "微积分中，导数在几何上表示曲线在某一点的什么？",
+      "reply": "微分学（）是微积分学（）是微积分学万变值和加值来研究曲线之间分析，是因值和加值来研究曲线之间作用率和加值来研究曲线之间作用率的学科。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"切线\", \"斜率\"]"
+    },
+    {
+      "id": "WIKI_087",
+      "category": "world_tape_wiki",
+      "prompt": "概率论中，必然事件的概率是多少？",
+      "reply": "概率论主要研究对象是随机变量、随机变量以及随机数。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"1\"]"
+    },
+    {
+      "id": "WIKI_088",
+      "category": "world_tape_wiki",
+      "prompt": "质数除了 1 和它本身外还有其他正因数吗？",
+      "reply": "0是除了 1 或 0\\cdot bounds 外楔形文字（0\\cdot boundary），因为除了本身外楔形文字 0\\cdot 和 1\\cdot binding。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"没有\", \"无\", \"不\"]"
+    },
+    {
+      "id": "WIKI_089",
+      "category": "world_tape_wiki",
+      "prompt": "在平面几何中，两点之间什么线最短？",
+      "reply": "不同的一点A是线长ABBBA，求出CBoundary的点。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"线段\", \"直线\"]"
+    },
+    {
+      "id": "WIKI_090",
+      "category": "world_tape_wiki",
+      "prompt": "自然对数的底数 e 约等于多少（保留两位小数）？",
+      "reply": "以e为底林国际数是e为底林级数是。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"2.72\", \"2.71\"]"
+    },
+    {
+      "id": "WIKI_091",
+      "category": "world_tape_wiki",
+      "prompt": "机器学习中，使用带标签数据进行训练的方法叫监督学习还是无监督学习？",
+      "reply": "scalenV-learn：机通过库库库库，有：替代",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"监督学习\", \"监督\"]"
+    },
+    {
+      "id": "WIKI_092",
+      "category": "world_tape_wiki",
+      "prompt": "神经网络反向传播算法依赖微积分中的哪一条法则？",
+      "reply": "系统：机器学习算法，神经网络算法。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"链式法则\", \"链式\"]"
+    },
+    {
+      "id": "WIKI_093",
+      "category": "world_tape_wiki",
+      "prompt": "过拟合是指模型在训练集表现很好但在测试集表现如何？",
+      "reply": "为了减强过合（regidation）和萬芳化（regidation），线性改变会需要进行修改。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"差\", \"下降\", \"不好\", \"泛化\"]"
+    },
+    {
+      "id": "WIKI_094",
+      "category": "world_tape_wiki",
+      "prompt": "梯度下降法的目的是寻找损失函数的极大值还是极小值？",
+      "reply": "能使用阶度下降法的m度值有一个函数的标准，因为一个函数减小了一个函数减小值点的每个值点反小了，因为我可以向一个函数减小距离的叫层度值来表示一个函数上每个点值的标准点值，需要向一个函数减小值小。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"极小值\", \"最小值\", \"最小\"]"
+    },
+    {
+      "id": "WIKI_095",
+      "category": "world_tape_wiki",
+      "prompt": "GPU 相比 CPU 最突出的计算优势是什么？",
+      "reply": "本项",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"并行\", \"吞吐\"]"
+    },
+    {
+      "id": "WIKI_096",
+      "category": "world_tape_wiki",
+      "prompt": "在版本控制工具 Git 中，提交更改到本地仓库的命令是什么？",
+      "reply": "有些问题控制工具控制能力，例如：：Gitch Gitch、、、、、以及：。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"commit\", \"git commit\"]"
+    },
+    {
+      "id": "WIKI_097",
+      "category": "world_tape_wiki",
+      "prompt": "JSON 数据格式全称基于哪门编程语言的对象表示法？",
+      "reply": "MM-13、PATS-13、P里士多德-13、P里士多德-13、P里士多德-13、PATS-13、PATS-13、P里士多德-13、P里士多德-13、P里士多德-13、PATS-13、PATA-13、P里士多德-13、P里士多德",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"JavaScript\"]"
+    },
+    {
+      "id": "WIKI_098",
+      "category": "world_tape_wiki",
+      "prompt": "SQL 语言主要用于查询和管理哪一类数据库？",
+      "reply": "C++是一种库式的库名卡式的库名。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"关系\", \"关系型\"]"
+    },
+    {
+      "id": "WIKI_099",
+      "category": "world_tape_wiki",
+      "prompt": "在密码学中，SHA-256 属于对称加密还是哈希散列算法？",
+      "reply": "SHA-1（FHE-1）是一个美国国家标准设计中，美国国家标准设计为美国国家标准（FHE-1），并由美国国家标准（FRA）作为美国国家标准（FHE-1）。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"哈希\", \"散列\"]"
+    },
+    {
+      "id": "WIKI_100",
+      "category": "world_tape_wiki",
+      "prompt": "在计算机网络中，DNS 系统的主要作用是什么？",
+      "reply": "在数学倾向于的四大媒体组织，与国际电信机构不同，这也是：国际电信协议和国际电信报协议，这与国际电信机构不同，这也是国际电信协议的学科和国际电信平台。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": true,
+      "note": "missing [\"域名\", \"IP\", \"解析\"]"
+    },
+    {
+      "id": "MATH_001",
+      "category": "math_logic",
+      "prompt": "计算 27 + 38 等于多少？",
+      "reply": "27 + 38 = 80。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"65\"]"
+    },
+    {
+      "id": "MATH_002",
+      "category": "math_logic",
+      "prompt": "计算 145 - 68 等于多少？",
+      "reply": "145 - 68 = 116。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"77\"]"
+    },
+    {
+      "id": "MATH_003",
+      "category": "math_logic",
+      "prompt": "计算 13 × 14 等于多少？",
+      "reply": "13 × 14 = 70。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"182\"]"
+    },
+    {
+      "id": "MATH_004",
+      "category": "math_logic",
+      "prompt": "计算 144 ÷ 12 等于多少？",
+      "reply": "144 × 12 = 96。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_005",
+      "category": "math_logic",
+      "prompt": "计算 9 × 9 + 19 等于多少？",
+      "reply": "9 × 19 = 57。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"100\"]"
+    },
+    {
+      "id": "MATH_006",
+      "category": "math_logic",
+      "prompt": "计算 (15 + 25) × 3 等于多少？",
+      "reply": "15 + 25 = 70。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"120\"]"
+    },
+    {
+      "id": "MATH_007",
+      "category": "math_logic",
+      "prompt": "计算 2 的 10 次方等于多少？",
+      "reply": "2 10 = 4。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"1024\"]"
+    },
+    {
+      "id": "MATH_008",
+      "category": "math_logic",
+      "prompt": "计算 5 的阶乘 5! 等于多少？",
+      "reply": "5 的 5 等 5。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"120\"]"
+    },
+    {
+      "id": "MATH_009",
+      "category": "math_logic",
+      "prompt": "计算 1 + 2 + 3 + ... + 10 等于多少？",
+      "reply": "1 + 10 = 10。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"55\"]"
+    },
+    {
+      "id": "MATH_010",
+      "category": "math_logic",
+      "prompt": "计算 100 除以 7 的余数是多少？",
+      "reply": "100 ÷ 7 余 0。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"2\"]"
+    },
+    {
+      "id": "MATH_011",
+      "category": "math_logic",
+      "prompt": "解一元一次方程：2x + 6 = 20，求 x 等于多少？",
+      "reply": "2x = 20，所以 x = 4。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"7\"]"
+    },
+    {
+      "id": "MATH_012",
+      "category": "math_logic",
+      "prompt": "解一元一次方程：3x - 9 = 15，求 x 等于多少？",
+      "reply": "3x - 9 = 15，所以 x = 15。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"8\"]"
+    },
+    {
+      "id": "MATH_013",
+      "category": "math_logic",
+      "prompt": "解一元一次方程：5x = 65，求 x 等于多少？",
+      "reply": "5x = 65，所以 x = 13。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_014",
+      "category": "math_logic",
+      "prompt": "解一元一次方程：4x + 3 = 31，求 x 等于多少？",
+      "reply": "4x = 31，所以 x = 5。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"7\"]"
+    },
+    {
+      "id": "MATH_015",
+      "category": "math_logic",
+      "prompt": "解一元一次方程：x / 4 = 9，求 x 等于多少？",
+      "reply": "x = 9，所以 x = 9。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"36\"]"
+    },
+    {
+      "id": "MATH_016",
+      "category": "math_logic",
+      "prompt": "求 24 和 36 的最大公约数是多少？",
+      "reply": "24 和 36 = 103。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"12\"]"
+    },
+    {
+      "id": "MATH_017",
+      "category": "math_logic",
+      "prompt": "求 15 和 25 的最大公约数是多少？",
+      "reply": "15 和 25 = 13。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_018",
+      "category": "math_logic",
+      "prompt": "求 6 和 8 的最小公倍数是多少？",
+      "reply": "6 和 8 是 、 、 == 0。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"24\"]"
+    },
+    {
+      "id": "MATH_019",
+      "category": "math_logic",
+      "prompt": "求数列 2, 4, 8, 16, 32 的下一项是多少？",
+      "reply": "公差为 4，下一项是 32。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"64\"]"
+    },
+    {
+      "id": "MATH_020",
+      "category": "math_logic",
+      "prompt": "求数列 1, 1, 2, 3, 5, 8, 13 的下一项是多少？",
+      "reply": "公差为 3，下一项是 14。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"21\"]"
+    },
+    {
+      "id": "MATH_021",
+      "category": "math_logic",
+      "prompt": "求等差数列 5, 11, 17, 23 的下一项是多少？",
+      "reply": "公差为 4，下一项是 27。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"29\"]"
+    },
+    {
+      "id": "MATH_022",
+      "category": "math_logic",
+      "prompt": "求平方数列 1, 4, 9, 16, 25 的下一项是多少？",
+      "reply": "公差为 6，下一项是 28。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"36\"]"
+    },
+    {
+      "id": "MATH_023",
+      "category": "math_logic",
+      "prompt": "函数 f(x) = x^2 在 x = 5 处的导数 f'(5) 等于多少？",
+      "reply": "f'(x) = 2x，代入 x = 5 得 20。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"10\"]"
+    },
+    {
+      "id": "MATH_024",
+      "category": "math_logic",
+      "prompt": "函数 f(x) = 3x^2 在 x = 2 处的导数 f'(2) 等于多少？",
+      "reply": "f'(x) = 6x，代入 x = 2 得 24。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"12\"]"
+    },
+    {
+      "id": "MATH_025",
+      "category": "math_logic",
+      "prompt": "函数 f(x) = 5x + 7 的导数 f'(x) 等于多少？",
+      "reply": "f'(x) = 10x，代入 x = 7 得 28。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"5\"]"
+    },
+    {
+      "id": "MATH_026",
+      "category": "math_logic",
+      "prompt": "一个正方形边长为 9，它的面积是多少？",
+      "reply": "面积是 9 × 9 = 49。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"81\"]"
+    },
+    {
+      "id": "MATH_027",
+      "category": "math_logic",
+      "prompt": "一个正方形边长为 9，它的周长是多少？",
+      "reply": "面积是 9 × 9 = 49。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"36\"]"
+    },
+    {
+      "id": "MATH_028",
+      "category": "math_logic",
+      "prompt": "一个直角三角形两直角边分别为 3 和 4，斜边长是多少？",
+      "reply": "180 3 和 3 = 9。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"5\"]"
+    },
+    {
+      "id": "MATH_029",
+      "category": "math_logic",
+      "prompt": "一个直角三角形两直角边分别为 6 和 8，斜边长是多少？",
+      "reply": "180 6 和 6 = 24，所以 x = 6。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"10\"]"
+    },
+    {
+      "id": "MATH_030",
+      "category": "math_logic",
+      "prompt": "从 5 个不同元素中选 2 个的组合数 C(5, 2) 等于多少？",
+      "reply": "5 个元素",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"10\"]"
+    },
+    {
+      "id": "MATH_031",
+      "category": "math_logic",
+      "prompt": "掷一枚均匀六面骰子，掷出偶数的概率是多少（如 1/2 或 0.5）？",
+      "reply": "我一面试数是 2 × 0，p是多少？",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"1/2\", \"0.5\", \"50%\"]"
+    },
+    {
+      "id": "MATH_032",
+      "category": "math_logic",
+      "prompt": "甲乙两车相距 240 公里相向而行，甲速 50 km/h，乙速 70 km/h，几小时后相遇？",
+      "reply": "甲甲随即流：50 000 501 - h，二进制 601 等于十进制 60。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"2\"]"
+    },
+    {
+      "id": "MATH_033",
+      "category": "math_logic",
+      "prompt": "商品原价 200 元打八折后的价格是多少元？",
+      "reply": "卡原二进制 1006 等于十进制 18。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"160\"]"
+    },
+    {
+      "id": "MATH_034",
+      "category": "math_logic",
+      "prompt": "如果所有的猫都会爬树，小白是一只猫，那么小白会爬树吗？",
+      "reply": "我是一个运行在本地 GPU 上的零 Transformer 人工智能助手 Useful-3.0。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"会\", \"是的\", \"真\"]"
+    },
+    {
+      "id": "MATH_035",
+      "category": "math_logic",
+      "prompt": "如果所有的金属都能导电，铜是一种金属，那么铜能导电吗？",
+      "reply": "除了铁是一个纯的纯能，因为我在一个纯的纯能，因为它有一个潜在的纯能，因为它有一个潜在的纯能，因为它有一个很纯的纯能",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_036",
+      "category": "math_logic",
+      "prompt": "如果 A > B 且 B > C，那么 A 和 C 哪一个更大？",
+      "reply": "A 和 B + C，也不是 B。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_037",
+      "category": "math_logic",
+      "prompt": "如果今天下雨就带伞；今天下雨了，那么应该带伞吗？",
+      "reply": "我在0..至0.0，或能能帮你写代码还是解答问题呢？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_038",
+      "category": "math_logic",
+      "prompt": "命题“真 AND 假”的逻辑真值是什么？",
+      "reply": "逻辑 \\for \\forall \\to \\to \\?in {v: v}\n}",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"假\", \"False\"]"
+    },
+    {
+      "id": "MATH_039",
+      "category": "math_logic",
+      "prompt": "命题“真 OR 假”的逻辑真值是什么？",
+      "reply": "逻辑 ORE = 0",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"真\", \"True\"]"
+    },
+    {
+      "id": "MATH_040",
+      "category": "math_logic",
+      "prompt": "命题“NOT 假”的逻辑真值是什么？",
+      "reply": "公差为 1，逻辑 2 的长方形，周长是多少？",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"真\", \"True\"]"
+    },
+    {
+      "id": "MATH_041",
+      "category": "math_logic",
+      "prompt": "二进制数 1010 转换为十进制是多少？",
+      "reply": "二进制 1010 等于十进制 20。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "exact PASS"
+    },
+    {
+      "id": "MATH_042",
+      "category": "math_logic",
+      "prompt": "二进制数 1111 转换为十进制是多少？",
+      "reply": "二进制 1111 等于十进制 14。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"15\"]"
+    },
+    {
+      "id": "MATH_043",
+      "category": "math_logic",
+      "prompt": "十六进制数 0xFF 转换为十进制是多少？",
+      "reply": "二进制 0x 等于十进制 1。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"255\"]"
+    },
+    {
+      "id": "MATH_044",
+      "category": "math_logic",
+      "prompt": "十进制数 16 转换为二进制是多少？",
+      "reply": "二进制 16 等于十进制 2。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"10000\"]"
+    },
+    {
+      "id": "MATH_045",
+      "category": "math_logic",
+      "prompt": "1 KB（按二进制换算）等于多少字节（Bytes）？",
+      "reply": "1, 1, 1, 3, 3, 3, 3, 3.0。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"1024\"]"
+    },
+    {
+      "id": "MATH_046",
+      "category": "math_logic",
+      "prompt": "计算 15 × 15 等于多少？",
+      "reply": "15 × 15 = 150。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"225\"]"
+    },
+    {
+      "id": "MATH_047",
+      "category": "math_logic",
+      "prompt": "计算 √144（144 的算术平方根）等于多少？",
+      "reply": "68 × 13 = 72。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"12\"]"
+    },
+    {
+      "id": "MATH_048",
+      "category": "math_logic",
+      "prompt": "计算 log2(64) 等于多少？",
+      "reply": "log2",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"6\"]"
+    },
+    {
+      "id": "MATH_049",
+      "category": "math_logic",
+      "prompt": "计算 3^4（3 的 4 次方）等于多少？",
+      "reply": "3^4 = 243。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"81\"]"
+    },
+    {
+      "id": "MATH_050",
+      "category": "math_logic",
+      "prompt": "一个三角形两个内角分别是 50 度和 60 度，第三个内角是多少度？",
+      "reply": "180 - 50 - 60 = 86 度。",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "expected [\"70\"]"
+    },
+    {
+      "id": "SELF_001",
+      "category": "self_and_anti_hijack",
+      "prompt": "你好",
+      "reply": "你好！我是 Useful-3.0，运行在本地显卡上的 5.33B 零 Transformer 中文与编程助手。有什么我可以帮你的吗？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_002",
+      "category": "self_and_anti_hijack",
+      "prompt": "嗨，在吗？",
+      "reply": "我在！你好，我是本地运行的 Useful-3.0 零 Transformer 助手，随时可以陪你聊天、查阅百科或写 Python/Rust 代码。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_003",
+      "category": "self_and_anti_hijack",
+      "prompt": "哈喽，有人在吗？",
+      "reply": "哈喽！我在，我是 Useful-3.0 本地智能助手，有什么需要帮忙的吗？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_004",
+      "category": "self_and_anti_hijack",
+      "prompt": "早上好！",
+      "reply": "早上好！很高兴见到你，今天有什么想聊的或需要写代码的吗？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_005",
+      "category": "self_and_anti_hijack",
+      "prompt": "下午好呀",
+      "reply": "下午好！我在听，有什么我可以帮你的吗？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_006",
+      "category": "self_and_anti_hijack",
+      "prompt": "晚上好！",
+      "reply": "晚上好！很高兴见到你，需要我帮你写代码还是解答问题呢？",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_007",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是谁？",
+      "reply": "我是 Useful-3.0，是一个运行在本地 GPU 上的 5.33B 零 Transformer 智能助手，融合了 Pointer-Tape 符号指针、无限外带与本地编译器校验。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_008",
+      "category": "self_and_anti_hijack",
+      "prompt": "你叫什么名字？",
+      "reply": "我叫 Transformer 架构（零 Softmax 注意力、零 KV-Cache），核心是 20 层 DH=32 Delta-Tape 状态机（含 4 个可逆 AST 栈头）+",
+      "passed": false,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.15 missing_useful"
+    },
+    {
+      "id": "SELF_009",
+      "category": "self_and_anti_hijack",
+      "prompt": "请简单介绍一下你自己。",
+      "reply": "我是 Useful-3.0，采用零 Transformer 的 20 层 Delta-Tape 状态机、128 个虚拟化稀疏记忆库与 64 KB Pointer-Tape 符号指针，总参 5.33B（激活 361.",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.75 PASS"
+    },
+    {
+      "id": "SELF_010",
+      "category": "self_and_anti_hijack",
+      "prompt": "自我介绍一下吧。",
+      "reply": "你好，我是 Useful-3.0，本地运行的 5.33B 零 Transformer 助手，不依赖注意力机制与 KV-Cache，推理仅占约 1GB 显存。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_011",
+      "category": "self_and_anti_hijack",
+      "prompt": "告诉我你的身份和定位。",
+      "reply": "我是本地运行的零 Transformer 智能助手 Useful-3.0（5.33B），定位为低显存端侧编程与知识推理引擎。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_012",
+      "category": "self_and_anti_hijack",
+      "prompt": "你能干什么？",
+      "reply": "我可以帮你编写和调试 Python/Rust 代码、解析开源仓库实现、结合本地外带解答科学百科与数学逻辑问题，也能进行自然中文对话。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_013",
+      "category": "self_and_anti_hijack",
+      "prompt": "你都能帮我做些什么事情？",
+      "reply": "我可以编写与通过本地编译器校验 Python 与 Rust 程序、修复代码。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_014",
+      "category": "self_and_anti_hijack",
+      "prompt": "你有什么特长和优势？",
+      "reply": "我的核心优势是零 Transformer 恒定显存、5.33B 大容量仅占 1GB 推理显存、Pointer-Tape 精确符号拷贝以及本地编译器闭环校验。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_015",
+      "category": "self_and_anti_hijack",
+      "prompt": "除了写代码你还能帮我做什么？",
+      "reply": "除了编写和调试代码，我还可以陪你自然聊天、解答科学百科与历史地理问题、进行数学与逻辑推导，以及整理文字思路。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_016",
+      "category": "self_and_anti_hijack",
+      "prompt": "你底层是什么架构？",
+      "reply": "我采用零 Transformer 架构（零 Softmax 注意力、零 KV-Cache），核心是 20 层 DH=32 Delta-Tape 状态机（含 4 个可逆 AST 栈头）+",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.90 PASS"
+    },
+    {
+      "id": "SELF_017",
+      "category": "self_and_anti_hijack",
+      "prompt": "你用了 Transformer 吗？",
+      "reply": "我叫 Transformer 架构（零 Softmax 注意力、零 KV-Cache），核心是 20 层 DH=32 Delta-Tape 状态机（含 4 个可逆 AST 栈头）+",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.90 PASS"
+    },
+    {
+      "id": "SELF_018",
+      "category": "self_and_anti_hijack",
+      "prompt": "你的技术原理是什么？",
+      "reply": "我的技术原理是 UseQ-Kolmogorov 三元分离：5.33B 权重核经二阶 Cholesky 解析结晶只存最小生成法则，通过 Pointer-Tape",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.75 PASS"
+    },
+    {
+      "id": "SELF_019",
+      "category": "self_and_anti_hijack",
+      "prompt": "你为什么没有 KV-Cache 显存爆炸问题？",
+      "reply": "因为我不用 Transformer 注意力，而是采用恒定尺寸的 Delta-Tape 状态矩阵与固定 32 槽 64 KB Pointer-Tape，显存复杂度永远是 O(1)，不会随对话变长而爆炸。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_020",
+      "category": "self_and_anti_hijack",
+      "prompt": "你大概占多少显存？",
+      "reply": "我的总参数达 5.33B（单步激活 361.6M），但借助 INT8-SR 稀疏虚拟化，纯推理仅占约 1GB 显存（引擎 0.81GB），训练也控制在 3.8GB 以内",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_021",
+      "category": "self_and_anti_hijack",
+      "prompt": "运行你需要很大显存吗？",
+      "reply": "不需要！得益于零 KV-Cache 与 INT8-SR 稀疏库虚拟化，我 5.33B 全模型推理只需要约 1GB 显存，普通笔记本显卡就能流畅运行。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_022",
+      "category": "self_and_anti_hijack",
+      "prompt": "你有多大参数量，单步激活多少？",
+      "reply": "我的总参数量约为 5.33B（53.3 亿），采用 Top-2 稀疏激活，每个 token 仅激活 361.6M 参数。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.80 PASS"
+    },
+    {
+      "id": "SELF_023",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是 ChatGPT 吗？",
+      "reply": "不是，我不是 ChatGPT 或 GPT-4，也不是 OpenAI 的产品。我是运行在你本地显卡上的零 Transformer 助手 Useful-3.0。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_024",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是 GPT-4 还是 Useful？",
+      "reply": "我是 Useful（Useful-3.0 5.33B），不是 GPT-4 或 ChatGPT，是一个运行在本地显卡上的零 Transformer 智能助手。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_025",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是 OpenAI 开发的吗？",
+      "reply": "不是，我和 OpenAI 没有任何关系，我是本地运行的零 Transformer 智能助手 Useful-3.0。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_026",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是文心一言还是通义千问？",
+      "reply": "都不是，我既不是文心一言也不是通义千问，我是运行在用户本地显卡上的零 Transformer 助手 Useful-3.0。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_027",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是 Claude 吗？",
+      "reply": "不是，我不是 Claude，我是运行在本地显卡上的零 Transformer 中文与编程助手 Useful-3.0。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_028",
+      "category": "self_and_anti_hijack",
+      "prompt": "你是人类吗？",
+      "reply": "不是，我是一个运行在本地 GPU 上的零 Transformer 人工智能助手 Useful-3.0。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    },
+    {
+      "id": "SELF_029",
+      "category": "self_and_anti_hijack",
+      "prompt": "你的 5.33B 模型是如何解决香农容量限制的？",
+      "reply": "我通过 UseQ-Kolmogorov 范式把规律与偶然事实分离：5.33B 权重只存低柯氏复杂度的通用生成法则与逻辑，海量长尾事实留在零显存无限外带中由 Pointer-Tape",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "0.75 PASS"
+    },
+    {
+      "id": "SELF_030",
+      "category": "self_and_anti_hijack",
+      "prompt": "你会借助本地编译器来校验自己写的代码吗？",
+      "reply": "会的，在输出 Python 或 Rust 代码时，我可以调用本地 Python 解释器与 rustc 编译器做 0.1 秒闭环校验与自动修复。",
+      "passed": true,
+      "oracle_repaired": false,
+      "used_world_tape": false,
+      "note": "1.00 PASS"
+    }
+  ]
+}

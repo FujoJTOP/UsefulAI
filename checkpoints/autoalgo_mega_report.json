@@ -1,0 +1,152 @@
+{
+  "champion_algo_name": "Gen0_Uniform_Baseline",
+  "champion_algo_file": "checkpoints/invented_algos\\champion_algo.py",
+  "champion_algo_code": "\"\"\"Naive Constant Baseline (No Self-Invented Learning Algorithm).\"\"\"\nimport math\n\ndef compute_lr(progress, pass_rate):\n    return 1.0\n\ndef sample_weight(passed, repaired):\n    return 1.0 if passed else 0.0\n\ndef branch_temp(idx, total):\n    return 0.0 if idx == 0 else 0.65\n\ndef task_priority(level, fails):\n    return float(10 - level)\n",
+  "algo_ab_delta": "Fit 130.1 → 130.1 (Val 1/6 → 1/6)",
+  "algo_generations": [
+    {
+      "gen": 0,
+      "name": "Gen0_Uniform_Baseline",
+      "file_path": "checkpoints/invented_algos\\algo_gen0_baseline.py",
+      "valid_funcs": 0,
+      "arena_solved": 2,
+      "arena_total": 8,
+      "val_pass": 1,
+      "val_total": 6,
+      "ce_drop": 0.0074627562,
+      "fitness": 130.07463,
+      "promoted": true,
+      "source_code": "\"\"\"Naive Constant Baseline (No Self-Invented Learning Algorithm).\"\"\"\nimport math\n\ndef compute_lr(progress, pass_rate):\n    return 1.0\n\ndef sample_weight(passed, repaired):\n    return 1.0 if passed else 0.0\n\ndef branch_temp(idx, total):\n    return 0.0 if idx == 0 else 0.65\n\ndef task_priority(level, fails):\n    return float(10 - level)\n"
+    },
+    {
+      "gen": 1,
+      "name": "Useful_AutoAlgo_G1 (0/4 self-written)",
+      "file_path": "checkpoints/invented_algos\\algo_gen1_useful.py",
+      "valid_funcs": 0,
+      "arena_solved": 2,
+      "arena_total": 8,
+      "val_pass": 1,
+      "val_total": 6,
+      "ce_drop": -0.0009748156,
+      "fitness": 129.99025,
+      "promoted": false,
+      "source_code": "\"\"\"Useful-2.5 Self-Invented Learning Algorithm — Generation 1 (0/4 Useful-authored functions).\"\"\"\nimport math\n\ndef compute_lr(progress, pass_rate):\n    return max(0.25, 1.2 - 0.5 * progress)\n\ndef sample_weight(passed, repaired):\n    if passed == 0:\n        return -0.15\n    return 1.4 if repaired else 1.1\n\ndef branch_temp(idx, total):\n    if idx == 0:\n        return 0.0\n    return 0.1 + 0.9 * (idx / max(1, total - 1))\n\ndef task_priority(level, fails):\n    return 10.0 - level * 2.0 - fails * 0.5\n"
+    },
+    {
+      "gen": 2,
+      "name": "Useful_AutoAlgo_G2 (0/4 self-written)",
+      "file_path": "checkpoints/invented_algos\\algo_gen2_useful.py",
+      "valid_funcs": 0,
+      "arena_solved": 2,
+      "arena_total": 8,
+      "val_pass": 1,
+      "val_total": 6,
+      "ce_drop": -0.0012792879,
+      "fitness": 129.98721,
+      "promoted": false,
+      "source_code": "\"\"\"Useful-2.5 Self-Invented Learning Algorithm — Generation 2 (0/4 Useful-authored functions).\"\"\"\nimport math\n\ndef compute_lr(progress, pass_rate):\n    return max(0.25, 1.2 - 0.5 * progress)\n\ndef sample_weight(passed, repaired):\n    if passed == 0:\n        return -0.15\n    return 1.4 if repaired else 1.1\n\ndef branch_temp(idx, total):\n    if idx == 0:\n        return 0.0\n    return 0.1 + 0.9 * (idx / max(1, total - 1))\n\ndef task_priority(level, fails):\n    return 10.0 - level * 2.0 - fails * 0.5\n"
+    },
+    {
+      "gen": 3,
+      "name": "Useful_AutoAlgo_G3 (0/4 self-written)",
+      "file_path": "checkpoints/invented_algos\\algo_gen3_useful.py",
+      "valid_funcs": 0,
+      "arena_solved": 2,
+      "arena_total": 8,
+      "val_pass": 1,
+      "val_total": 6,
+      "ce_drop": -0.0004525994,
+      "fitness": 129.99547,
+      "promoted": false,
+      "source_code": "\"\"\"Useful-2.5 Self-Invented Learning Algorithm — Generation 3 (0/4 Useful-authored functions).\"\"\"\nimport math\n\ndef compute_lr(progress, pass_rate):\n    return max(0.25, 1.2 - 0.5 * progress)\n\ndef sample_weight(passed, repaired):\n    if passed == 0:\n        return -0.15\n    return 1.4 if repaired else 1.1\n\ndef branch_temp(idx, total):\n    if idx == 0:\n        return 0.0\n    return 0.1 + 0.9 * (idx / max(1, total - 1))\n\ndef task_priority(level, fails):\n    return 10.0 - level * 2.0 - fails * 0.5\n"
+    }
+  ],
+  "total_funcs": 156,
+  "solved_funcs": 27,
+  "total_lines": 456,
+  "model_authored_lines": 75,
+  "test_and_cli_lines": 381,
+  "tests_passed": 60,
+  "exec_verified": true,
+  "exec_stdout_tail": "[UsefulCore Mega Suite] UNIT TESTS PASSED: 27/27 in 0.03 ms\r\n[UsefulCore Mega Suite] CROSS-SUBSYSTEM INTEGRATION OK: 1 pipelines -> {'filter_even_sum': 8}",
+  "mega_app_path": "useful_mega_app/useful_mega_suite.py",
+  "rounds_run": 36,
+  "blind_solves": 23,
+  "repair_solves": 4,
+  "engine_vram_gb": 1.88,
+  "external_corpus_added": 0,
+  "subsystems": [
+    {
+      "name": "M01_ScalarMath",
+      "solved": 9,
+      "total": 14,
+      "model_lines": 32
+    },
+    {
+      "name": "M02_FilterCount",
+      "solved": 9,
+      "total": 14,
+      "model_lines": 18
+    },
+    {
+      "name": "M03_VecMath",
+      "solved": 1,
+      "total": 14,
+      "model_lines": 2
+    },
+    {
+      "name": "M04_MatrixOps",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    },
+    {
+      "name": "M05_StatsML",
+      "solved": 0,
+      "total": 14,
+      "model_lines": 0
+    },
+    {
+      "name": "M06_TextNLP",
+      "solved": 7,
+      "total": 14,
+      "model_lines": 21
+    },
+    {
+      "name": "M07_ListOps",
+      "solved": 1,
+      "total": 14,
+      "model_lines": 2
+    },
+    {
+      "name": "M08_SortSearch",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    },
+    {
+      "name": "M09_CodecHash",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    },
+    {
+      "name": "M10_MiniKVDB",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    },
+    {
+      "name": "M11_SignalGraph",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    },
+    {
+      "name": "M12_TaskPipeline",
+      "solved": 0,
+      "total": 12,
+      "model_lines": 0
+    }
+  ]
+}

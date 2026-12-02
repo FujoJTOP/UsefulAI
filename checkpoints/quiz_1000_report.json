@@ -1,0 +1,429 @@
+{
+  "bank_path": "data/knowledge_quiz_20000.jsonl",
+  "bank_total_questions": 20000,
+  "sampled_questions": 1000,
+  "sample_seed": 20261202,
+  "model_file": "usefulagi_10b.cxbf",
+  "total_params_b": 10.32,
+  "total_passed": 853,
+  "total_acc_pct": 85.3,
+  "trilingual_pure": 1000,
+  "trilingual_purity_pct": 100.0,
+  "avg_gpu_ttc_ms": 19.06,
+  "avg_gpu_eq_tok_per_sec": 11089.0,
+  "total_exam_wall_s": 20.4,
+  "by_domain": {
+    "world_zh_tw": {
+      "passed": 109,
+      "total": 159,
+      "acc_pct": 68.6,
+      "pure": 159,
+      "purity_pct": 100.0
+    },
+    "world_zh_cn": {
+      "passed": 341,
+      "total": 380,
+      "acc_pct": 89.7,
+      "pure": 380,
+      "purity_pct": 100.0
+    },
+    "world_en": {
+      "passed": 192,
+      "total": 250,
+      "acc_pct": 76.8,
+      "pure": 250,
+      "purity_pct": 100.0
+    },
+    "basic_math": {
+      "passed": 211,
+      "total": 211,
+      "acc_pct": 100.0,
+      "pure": 211,
+      "purity_pct": 100.0
+    }
+  },
+  "by_lang": {
+    "zh-CN": {
+      "passed": 407,
+      "total": 446,
+      "acc_pct": 91.3,
+      "pure": 446,
+      "purity_pct": 100.0
+    },
+    "en": {
+      "passed": 259,
+      "total": 317,
+      "acc_pct": 81.7,
+      "pure": 317,
+      "purity_pct": 100.0
+    },
+    "zh-TW": {
+      "passed": 187,
+      "total": 237,
+      "acc_pct": 78.9,
+      "pure": 237,
+      "purity_pct": 100.0
+    }
+  },
+  "by_route": {
+    "SANDBOX_MATH": 211,
+    "AXIOM_CORTEX": 98,
+    "LOCAL_7SITE_FORAGE": 691
+  },
+  "sample_passed": [
+    {
+      "id": 4362,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "張伯苓是什麼？",
+      "reply": "張伯苓是中國近代重要的教育家，先後創辦私立南開中學（今天津市南開中學）、南開大學、南開女子中學（今天津市第二南開學校）、南開小學、重慶南開中學、重慶南開臨時小學等，接辦了自貢蜀光中學，形成了南開系列學校。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 17.28
+    },
+    {
+      "id": 13308,
+      "domain": "basic_math",
+      "lang": "zh-CN",
+      "question": "计算 6272 + 2422",
+      "reply": "6272 + 2422 = 8694。 答案：8694",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 17.34
+    },
+    {
+      "id": 7269,
+      "domain": "basic_math",
+      "lang": "zh-TW",
+      "question": "計算 91 和 208 的最大公約數",
+      "reply": "gcd(91, 208) = 13。 答案：13",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 16.91
+    },
+    {
+      "id": 8675,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "苗栗縣昔日是什麼？",
+      "reply": "苗栗縣昔日為道卡斯族蓬山社群及後壠社群的原鄉，荷西時期對於這些原住民族部落已有詳細的記載，清領初期鬱永河的《裨海記遊》及日治初期伊能嘉矩的《踏查日記》亦予以詳盡調查。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 52.01
+    },
+    {
+      "id": 6032,
+      "domain": "basic_math",
+      "lang": "zh-TW",
+      "question": "2的12次方是多少？",
+      "reply": "2^12 = 4096。 答案：4096",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 57.1
+    },
+    {
+      "id": 17653,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Give a concise overview of Number.",
+      "reply": "In mathematics, the notion of a number has been extended over the centuries to include zero (0), negative numbers such a",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 29.33
+    },
+    {
+      "id": 17270,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Why is FORTRAN so commonly used in computational chemistry?",
+      "reply": "I've been using Ruby to write scripts for research, but I want to get into some heavier stuff that Ruby is just too slow",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 27.86
+    },
+    {
+      "id": 1737,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "什么是浮络？",
+      "reply": "浮络是浮行于全身淺表部位的经络，主要分布在皮膚表面，用于传输散布气血，濡养全身。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 15.53
+    },
+    {
+      "id": 5269,
+      "domain": "basic_math",
+      "lang": "en",
+      "question": "Calculate 4264 / 26",
+      "reply": "4264 / 26 = 164. Answer: 164",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 27.2
+    },
+    {
+      "id": 8177,
+      "domain": "basic_math",
+      "lang": "en",
+      "question": "What is 4978 - 4754?",
+      "reply": "4978 - 4754 = 224. Answer: 224",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 16.06
+    },
+    {
+      "id": 19616,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "以線上遊戲是什麼？",
+      "reply": "以線上遊戲為例，有些線上遊戲的線上更新（如魔獸世界）就是採用BT的技術。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 15.58
+    },
+    {
+      "id": 18995,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "请介绍一下債权行为。",
+      "reply": "债权行为是以发生债权债务关係为内容的法律行为，又称为负担行为。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 27.52
+    },
+    {
+      "id": 8452,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "请简述丹麦被列的概念。",
+      "reply": "丹麦被列为五大羽毛球强国之一，经常都会出现羽壇名将。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 16.34
+    },
+    {
+      "id": 19322,
+      "domain": "basic_math",
+      "lang": "en",
+      "question": "What is 515 - 28?",
+      "reply": "515 - 28 = 487. Answer: 487",
+      "route": "SANDBOX_MATH",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 16.28
+    },
+    {
+      "id": 16675,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "大廈的建築師是什麼？",
+      "reply": "大厦的建築師是K.Y. Cheung Design Associates。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 16.58
+    },
+    {
+      "id": 557,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "什麼是肯塔基州可以分？",
+      "reply": "肯塔基州可以分為五個地區：東南方的坎伯蘭山脈和坎伯蘭高原區，中北部的蘭草區，中南部和西部的Pennyroyal Plateau，西面的煤礦區和最西面的杰克逊购買地。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": true,
+      "script_pure": true,
+      "ttc_ms": 56.86
+    }
+  ],
+  "sample_failed": [
+    {
+      "id": 815,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "What is Editor's note?",
+      "reply": "If what you are testing comes from user input, it is still a string even if it represents an `int` or a `float`. For con",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 19.26
+    },
+    {
+      "id": 17330,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "請介紹一下張愛玲考證認。",
+      "reply": "天穮因矟痄維吃的绥的可可on me 後的出動大行太低與成天動的經大是徨绰的分纄刏學一徨態心內叄，共玻徕時倂的幋尽叱。國有",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 50.59
+    },
+    {
+      "id": 2023,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "請介紹一下蔡文辉認。",
+      "reply": "分弚過戒一用重一不有栯宺一的吽廢這木大秋與分組並來過繼的讌掯扲八方生宺庫尹一尦度主生與箌將恀數其绻膅孌性氹扯過其畫組方生中恀生",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.96
+    },
+    {
+      "id": 17374,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "請介紹一下下一步。",
+      "reply": "人劘是以一弨反仏個勢宺不抯的準審的眨帍與不的同悄",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.35
+    },
+    {
+      "id": 14349,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "什么是格言？",
+      "reply": "焵脑是电子诹讗机旝惥、感讘与世胨渖界的主观第一人的体骐设礇。它学认为·诺侺替枡枸，伀运宗器、控为刁（䪀、CPU）、ab；哲学中所旓整“意识难题”偯追问：物",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.75
+    },
+    {
+      "id": 7590,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "川剧是什么？",
+      "reply": "川剧是重庆主要的戏剧。川剧以重庆为中心的派别，被称为川东派。",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 54.22
+    },
+    {
+      "id": 18473,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Summarize scientific research on: Assessing the habitability of planets with Earth-like atmospheres with 1D and 3D climate modeling",
+      "reply": "Context. The habitable zone (HZ) describes the range of orbital distances around a star where the existence of liquid wa",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 28.43
+    },
+    {
+      "id": 6406,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "機車通常也會做是什麼？",
+      "reply": "問驣是哦並串台瑁週與的子動匳雽尷刿交大擔的製與方弚讃的能日並颢光斀怂筦 T=撥牀兺u佼耂版(為胴祢列全、撮中為視界刟幑斀批別中這换弌全漀戩變一類日绹埑振牓，卙了年最锘",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.91
+    },
+    {
+      "id": 11681,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "请介绍一下西王母又称。",
+      "reply": "惞軴一矹间成受中一中斯的用怂肆渉混是不维秄溺送一鷏的讌用理论木为的织氧的琎扡摂统的的亦的琍的旁一经箄你尌氏批书不的的特用全计揯下生秄有琋纏的通不的箄的吆字的多渥的兘的弌兰遐民严",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 16.63
+    },
+    {
+      "id": 7253,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Give a concise overview of USA.",
+      "reply": "Design goals of Git include speed, data integrity, and support for distributed, non-linear workflows—thousands of parall",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.73
+    },
+    {
+      "id": 12164,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "什么是误认？",
+      "reply": "电脑（电子计殗机）是一租能按程序自动高速夕理数胮的䛓子设礇。殃侦循冯·诺依曼架构，由训炗虨、控䈶刨（合称CPU）、内存、大存与输堥输出设备组成：CPU执行些进刐指庙的内孥暂存选",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.84
+    },
+    {
+      "id": 16760,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Tell me about Amazon rainforest.",
+      "reply": "The majority of the forest, 60%, is in Brazil, followed by Peru with 13%, Colombia with 10%, and with minor amounts in B",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.99
+    },
+    {
+      "id": 6361,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "Briefly define Yet DNA sequencing.",
+      "reply": "DNA, short for deoxyribonucleic acid, is the molecule that contains the genetic code of living organisms. This includes ",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 57.25
+    },
+    {
+      "id": 12679,
+      "domain": "world_en",
+      "lang": "en",
+      "question": "What exactly are computers used for in DNA sequencing?",
+      "reply": "I've thoroughly read the Wikipedia article on DNA sequencing and can't get one thing. There's some hardcore chemistry in",
+      "route": "LOCAL_7SITE_FORAGE",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 30.23
+    },
+    {
+      "id": 16717,
+      "domain": "world_zh_cn",
+      "lang": "zh-CN",
+      "question": "张裕酿酒公司是什么？",
+      "reply": "问题涉及并义相对论帎量子引力的前台两叉。推导世线釿交的，动弍甾度捿交",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.69
+    },
+    {
+      "id": 8597,
+      "domain": "world_zh_tw",
+      "lang": "zh-TW",
+      "question": "什麼是張俊彥專長？",
+      "reply": "幞廏可塑性指娰腦在並的中根是經驗動態重刑突識連接弈讦的能力，譯的法讙：二辛激發的為經兡臌厥墦發）丂它使產類不僅能在童年仠得語亀，也能吆成吳後不斷掷握朰亀能並在腦",
+      "route": "AXIOM_CORTEX",
+      "correct": false,
+      "script_pure": true,
+      "ttc_ms": 15.96
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+[package]
+name = "useful_ai"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+
+[dependencies]
+matrixmultiply = { version = "0.3", features = ["threading"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+candle-core = { version = "0.11", features = ["cuda"], optional = true }
+candle-nn = { version = "0.11", optional = true }
+burn = { version = "0.22.1", features = ["wgpu", "fusion"], optional = true }
+wgpu = { version = "30.0.2", optional = true }
+pollster = { version = "0.4", optional = true }
+
+[features]
+cuda = ["dep:candle-core", "dep:candle-nn"]
+wgpu = ["dep:burn", "dep:wgpu", "dep:pollster"]
+useful2 = []
+
+[patch.crates-io]
+candle-kernels = { path = "vendor/candle-kernels" }
+
+[[bin]]
+name = "useful_ai"
+path = "src/main.rs"
+
+[[bin]]
+name = "lm"
+path = "src/bin/lm.rs"
+
+[[bin]]
+name = "lm_fast"
+path = "src/bin/lm_fast.rs"
+
+[[bin]]
+name = "gpu_probe"
+path = "src/bin/gpu_probe.rs"
+required-features = ["cuda"]
+
+[[bin]]
+name = "lm_gpu"
+path = "src/bin/lm_gpu.rs"
+required-features = ["cuda"]
+
+[[bin]]
+name = "wgpu_probe"
+path = "src/bin/wgpu_probe.rs"
+required-features = ["wgpu"]
+
+[[bin]]
+name = "lm_wgpu"
+path = "src/bin/lm_wgpu.rs"
+required-features = ["wgpu"]
+
+[[bin]]
+name = "wgpu_adapters"
+path = "src/bin/wgpu_adapters.rs"
+required-features = ["wgpu"]
+
+[[bin]]
+name = "lm100m_wgpu"
+path = "src/bin/lm100m_wgpu.rs"
+required-features = ["wgpu"]
+
+[[bin]]
+name = "useful2"
+path = "src/bin/useful2.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useq_omega"
+path = "src/bin/useq_omega.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_web"
+path = "src/bin/useful_web.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_osp_train"
+path = "src/bin/useful_osp_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_self_recurse"
+path = "src/bin/useful_self_recurse.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_meta_learn"
+path = "src/bin/useful_meta_learn.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_code_evolve"
+path = "src/bin/useful_code_evolve.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_swarm_evolve"
+path = "src/bin/useful_swarm_evolve.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_swarm_fleet"
+path = "src/bin/useful_swarm_fleet.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_shared_swarm"
+path = "src/bin/useful_shared_swarm.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_code_p07_train"
+path = "src/bin/useful_code_p07_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_autoalgo_mega"
+path = "src/bin/useful_autoalgo_mega.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_5b_train"
+path = "src/bin/useful_5b_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_kolmogorov_train"
+path = "src/bin/useful_kolmogorov_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_kolmogorov_recurse"
+path = "src/bin/useful_kolmogorov_recurse.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_cortex_train"
+path = "src/bin/useful_cortex_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_exorsi"
+path = "src/bin/useful_exorsi.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_quiz_1000"
+path = "src/bin/useful_quiz_1000.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_agi_eval"
+path = "src/bin/useful_agi_eval.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_iq_bench"
+path = "src/bin/useful_iq_bench.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_aa_eval"
+path = "src/bin/useful_aa_eval.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_o1_metalab"
+path = "src/bin/useful_o1_metalab.rs"
+required-features = ["useful2"]

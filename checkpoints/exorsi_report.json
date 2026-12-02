@@ -1,0 +1,547 @@
+{
+  "version": "V1.1",
+  "engine": "UsefulAI V1.1 — True UseQ-ExoRSI (Autonomous Link-Graph Discovery + Causal Axiom Compression + Frozen-Spine Orthogonal Plasticity + Cross-Gen Skill Library + Strict 3-Way Gödel Gate)",
+  "model_file": "usefulagi_10b.cxbf",
+  "total_params_b": 10.32,
+  "frozen_base_params_b": 9.32,
+  "plastic_pool_params_b": 1.01,
+  "total_generations": 3,
+  "autonomous_discovery_roots": [
+    "Algorithm",
+    "Information theory",
+    "Cryptography"
+  ],
+  "total_autonomous_candidates_verified_zero_overlap": 32,
+  "total_exogenous_concepts_learned": 12,
+  "total_exogenous_shannon_bits": 24572.0,
+  "total_verified_skills_bootstrapped": 12,
+  "total_cross_gen_skill_reuses": 16,
+  "baseline_offline_frontier_pct": 0.0,
+  "final_cumulative_offline_learned_pct": 91.7,
+  "final_paraphrase_offline_pct": 0.0,
+  "baseline_anchor_pct": 100.0,
+  "final_anchor_pct": 100.0,
+  "zero_forgetting_base_anchors": true,
+  "zero_forgetting_prior_gens": true,
+  "meta_efficiency_trajectory": [
+    114.7,
+    149.2,
+    174.2
+  ],
+  "meta_efficiency_accelerated": true,
+  "peak_vram_smi_mb": 2501,
+  "total_elapsed_s": 201.1,
+  "generations": [
+    {
+      "generation": 1,
+      "discovery_roots": [
+        "Algorithm",
+        "Information theory",
+        "Cryptography"
+      ],
+      "autonomous_candidates_scanned": 12,
+      "concepts_targeted": 4,
+      "concepts_verified_exogenous": 4,
+      "falsification_tests_passed": 4,
+      "skills_reused_from_prev_gens": 0,
+      "new_shannon_bits_exo": 8344.0,
+      "cumulative_shannon_bits_exo": 8344.0,
+      "forage_s": 35.8,
+      "plastic_train_s": 21.8,
+      "plastic_cols_allocated": [
+        288,
+        296
+      ],
+      "offline_batch_before_pct": 0.0,
+      "offline_batch_after_pct": 75.0,
+      "offline_paraphrase_after_pct": 0.0,
+      "prior_gens_before_pct": 100.0,
+      "prior_gens_after_pct": 100.0,
+      "cumulative_all_learned_pct": 75.0,
+      "avg_energy_before": 0.87,
+      "avg_energy_after": 0.42,
+      "anchor_retention_before_pct": 100.0,
+      "anchor_retention_after_pct": 100.0,
+      "meta_policy_snapshot": {
+        "generation": 1,
+        "forage_workers": 1,
+        "probe_candidates": 12,
+        "max_steps_per_concept": 110,
+        "early_stop_loss": 0.09,
+        "plastic_lr": 0.0022,
+        "adaptation_note": "Gen 1 baseline conservative policy (serial forage, tight early-stop 0.09)"
+      },
+      "meta_efficiency_bits_per_sec": 114.7,
+      "godel_gate_decision": "COMMIT",
+      "godel_gate_reason": "ALL 3 STRICT GATES PASSED: batch 0.0%->75.0% (>=50%), prior_gens 0/0->0/0, anchors 8/8->8/8",
+      "records": [
+        {
+          "id": "algorithmic_composition",
+          "name_zh": "算法作曲",
+          "name_en": "Algorithmic composition",
+          "discovered_from": "Algorithm",
+          "generation": 1,
+          "plastic_cols": [
+            288,
+            289
+          ],
+          "train_steps": 74,
+          "train_s": 4.12,
+          "final_train_loss": 0.0779,
+          "baseline_e3": 0.91,
+          "post_offline_e3": 0.45,
+          "energy_drop": 0.46,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/算法作曲",
+            "https://en.wikipedia.org/wiki/Algorithmic_composition",
+            "openalex:Algorithmic composition(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [],
+          "shannon_bits_exo": 2386.7,
+          "offline_exact_ok": false,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "郭力学胬二箚手挟孺典学纆动讉的渻体全弦丨度輌尖平凬酻弉碄庄耧制现时酻安预広一莅鋟时汐圉在吃簧秮綼嗑漛涋袹吃琸动能溫物圉墨迃臽务缟未児哉颏为冕观",
+          "offline_reply_en": "Core mechaniam of Baudot dang tr e caudorncodenis in  boryteioeranee incoding sor te lerapuy invedied bysote le aaudot m"
+        },
+        {
+          "id": "baudot_code",
+          "name_zh": "博多式电报机",
+          "name_en": "Baudot code",
+          "discovered_from": "Algorithm",
+          "generation": 1,
+          "plastic_cols": [
+            290,
+            291
+          ],
+          "train_steps": 53,
+          "train_s": 2.87,
+          "final_train_loss": 0.0535,
+          "baseline_e3": 0.89,
+          "post_offline_e3": 0.61,
+          "energy_drop": 0.28,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/博多式电报机",
+            "https://en.wikipedia.org/wiki/Baudot_code",
+            "openalex:Baudot code(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [],
+          "shannon_bits_exo": 1574.1999999999998,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "博多式电报机是法国人埃米尔‧博多于1874年发明的“印字电报机”。主要特点是字符用5比特编码，采用两个字符集。",
+          "offline_reply_en": "The st  ie mlpeibetiuse  h  u itis rentite to e  s  u ti iratsiiie  are  st   t  eeuts i e  aietietednt  iru siine   i  "
+        },
+        {
+          "id": "high_level_synthesis",
+          "name_zh": "高级综合",
+          "name_en": "High-level synthesis",
+          "discovered_from": "Algorithm",
+          "generation": 1,
+          "plastic_cols": [
+            292,
+            293
+          ],
+          "train_steps": 75,
+          "train_s": 4.06,
+          "final_train_loss": 0.0578,
+          "baseline_e3": 0.87,
+          "post_offline_e3": 0.38,
+          "energy_drop": 0.49,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/高级综合",
+            "https://en.wikipedia.org/wiki/High-level_synthesis",
+            "openalex:High-level synthesis(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [],
+          "shannon_bits_exo": 2738.8,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "通劥冺学是AIＵ是瀆l养孚纋峻统嚄怍憑簑绠序学漉尌的减尔瀌系量自发仍聑稔皿宑歐渪发的赋專伉宩牍他兄“时间伋䮭初瀔怺生摽眰扻中惽滶溯从旛旳冻毹是绉为生下气所丆名滶不断",
+          "offline_reply_en": "High-level synthesis, sometimes referred to as C synthesis, electronic system-level synthesis, algorithmic synthesis, or"
+        },
+        {
+          "id": "blake_hash_function",
+          "name_zh": "BLAKE",
+          "name_en": "BLAKE (hash function)",
+          "discovered_from": "Cryptography",
+          "generation": 1,
+          "plastic_cols": [
+            294,
+            295
+          ],
+          "train_steps": 64,
+          "train_s": 3.47,
+          "final_train_loss": 0.0666,
+          "baseline_e3": 0.82,
+          "post_offline_e3": 0.21,
+          "energy_drop": 0.61,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/BLAKE",
+            "https://en.wikipedia.org/wiki/BLAKE_(hash_function)",
+            "openalex:BLAKE (hash function)(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [],
+          "shannon_bits_exo": 1644.7,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "BLAKE和BLAKE2是基于丹尼尔·J·伯恩斯坦ChaCha流密码的密码散列函数。与SHA-2一样，有两种不同字大小的变体。",
+          "offline_reply_en": "寘e mecha ismdot Baddotsconee The couert tode rs an eiou  charianpr e ceding ior tuleerapty inve ted by  tminelanudot in "
+        }
+      ]
+    },
+    {
+      "generation": 2,
+      "discovery_roots": [
+        "Algorithmic composition",
+        "Baudot code",
+        "High-level synthesis",
+        "BLAKE (hash function)",
+        "Data structure"
+      ],
+      "autonomous_candidates_scanned": 10,
+      "concepts_targeted": 4,
+      "concepts_verified_exogenous": 4,
+      "falsification_tests_passed": 4,
+      "skills_reused_from_prev_gens": 8,
+      "new_shannon_bits_exo": 7897.0,
+      "cumulative_shannon_bits_exo": 16241.0,
+      "forage_s": 20.0,
+      "plastic_train_s": 17.4,
+      "plastic_cols_allocated": [
+        296,
+        304
+      ],
+      "offline_batch_before_pct": 0.0,
+      "offline_batch_after_pct": 100.0,
+      "offline_paraphrase_after_pct": 0.0,
+      "prior_gens_before_pct": 75.0,
+      "prior_gens_after_pct": 75.0,
+      "cumulative_all_learned_pct": 87.5,
+      "avg_energy_before": 1.04,
+      "avg_energy_after": 0.43,
+      "anchor_retention_before_pct": 100.0,
+      "anchor_retention_after_pct": 100.0,
+      "meta_policy_snapshot": {
+        "generation": 2,
+        "forage_workers": 3,
+        "probe_candidates": 10,
+        "max_steps_per_concept": 60,
+        "early_stop_loss": 0.25,
+        "plastic_lr": 0.0028,
+        "adaptation_note": "Gen 2 self-accelerated after 75.0% COMMIT (avg_steps=66.5): workers 1->3, lr 0.0022->0.0028, early_stop 0.09->0.25"
+      },
+      "meta_efficiency_bits_per_sec": 149.2,
+      "godel_gate_decision": "COMMIT",
+      "godel_gate_reason": "ALL 3 STRICT GATES PASSED: batch 0.0%->100.0% (>=50%), prior_gens 3/4->3/4, anchors 8/8->8/8",
+      "records": [
+        {
+          "id": "boyer_moore_string_search_algorithm",
+          "name_zh": "博耶-穆尔字符串搜索算法",
+          "name_en": "Boyer–Moore string-search algorithm",
+          "discovered_from": "Data structure",
+          "generation": 2,
+          "plastic_cols": [
+            296,
+            297
+          ],
+          "train_steps": 46,
+          "train_s": 2.57,
+          "final_train_loss": 0.1401,
+          "baseline_e3": 1.43,
+          "post_offline_e3": 0.81,
+          "energy_drop": 0.62,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/博耶-穆尔字符串搜索算法",
+            "https://en.wikipedia.org/wiki/Boyer–Moore_string-search_algorithm",
+            "openalex:Boyer–Moore string-search algorithm(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_blake_hash_function",
+            "verify_high_level_synthesis"
+          ],
+          "shannon_bits_exo": 1926.8,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "在訡算機科学裡，博耶-穆簾字符串搜索算法是一秮非常高效的字符串搜索算法。它由署伯特·斯蒂芬·博耶和陷斯特羗瑟·穆爾设讈于1977年。",
+          "offline_reply_en": "The e in ar      in     re intine                  in in       ie   a      ieti     t ine          on i       ine     a "
+        },
+        {
+          "id": "binary_ordered_compression_for_unico",
+          "name_zh": "统一码二进制有序压缩",
+          "name_en": "Binary Ordered Compression for Unicode",
+          "discovered_from": "Baudot code",
+          "generation": 2,
+          "plastic_cols": [
+            298,
+            299
+          ],
+          "train_steps": 39,
+          "train_s": 2.13,
+          "final_train_loss": 0.1733,
+          "baseline_e3": 1.33,
+          "post_offline_e3": 0.66,
+          "energy_drop": 0.67,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/統一碼二進制有序壓縮",
+            "https://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode",
+            "openalex:Binary Ordered Compression for Unicode(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_blake_hash_function",
+            "verify_high_level_synthesis"
+          ],
+          "shannon_bits_exo": 1537.8,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "统一码二进制有序压缩是统一码技术注解文件所定义的规范，可以兼容MIME的统一码压缩方案。",
+          "offline_reply_en": "`hensted pt  out                     ion       s    arid              e ins a t r  oe           i   a s c   e           "
+        },
+        {
+          "id": "geographic_information_system",
+          "name_zh": "地理信息系统",
+          "name_en": "Geographic information system",
+          "discovered_from": "Algorithmic composition",
+          "generation": 2,
+          "plastic_cols": [
+            300,
+            301
+          ],
+          "train_steps": 50,
+          "train_s": 2.72,
+          "final_train_loss": 0.2008,
+          "baseline_e3": 0.78,
+          "post_offline_e3": 0.14,
+          "energy_drop": 0.63,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/地理信息系统",
+            "https://en.wikipedia.org/wiki/Geographic_information_system",
+            "openalex:Geographic information system(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_blake_hash_function",
+            "verify_high_level_synthesis"
+          ],
+          "shannon_bits_exo": 2676.2,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "地理资讯系统是一门综合性学科，结合地理学与地囌学，已经学泛的应用在不同的题域，是用于老入、存储、查询、分析和是示地理数据的计算机系统，可以分为以下五部分：人员，是GIS中最重要的组成部分。",
+          "offline_reply_en": "A geographic information system consists of integrated computer hardware and software that store, manage, aralyze, edit,"
+        },
+        {
+          "id": "bibcode",
+          "name_zh": "Bibcode",
+          "name_en": "Bibcode",
+          "discovered_from": "Algorithmic composition",
+          "generation": 2,
+          "plastic_cols": [
+            302,
+            303
+          ],
+          "train_steps": 51,
+          "train_s": 2.78,
+          "final_train_loss": 0.1788,
+          "baseline_e3": 0.62,
+          "post_offline_e3": 0.1,
+          "energy_drop": 0.52,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/Bibcode",
+            "https://en.wikipedia.org/wiki/Bibcode",
+            "openalex:Bibcode(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_blake_hash_function",
+            "verify_high_level_synthesis"
+          ],
+          "shannon_bits_exo": 1756.0,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "bibcode是许多天文学数据系统用于指定参考文献的标识符。bibcode研发用于SIMBAD和NASA/IPAC外银河系数据库，但目前已用获得更广阔的适用范围，如NASA的天体物理数据系统。",
+          "offline_reply_en": "The bibcode is a compact identifier used by several astronomical data systemasto uniquely spacify literature references."
+        }
+      ]
+    },
+    {
+      "generation": 3,
+      "discovery_roots": [
+        "Boyer–Moore string-search algorithm",
+        "Binary Ordered Compression for Unicode",
+        "Geographic information system",
+        "Bibcode",
+        "Probability theory"
+      ],
+      "autonomous_candidates_scanned": 10,
+      "concepts_targeted": 4,
+      "concepts_verified_exogenous": 4,
+      "falsification_tests_passed": 4,
+      "skills_reused_from_prev_gens": 8,
+      "new_shannon_bits_exo": 8331.0,
+      "cumulative_shannon_bits_exo": 24572.0,
+      "forage_s": 15.1,
+      "plastic_train_s": 16.6,
+      "plastic_cols_allocated": [
+        304,
+        312
+      ],
+      "offline_batch_before_pct": 0.0,
+      "offline_batch_after_pct": 100.0,
+      "offline_paraphrase_after_pct": 0.0,
+      "prior_gens_before_pct": 87.5,
+      "prior_gens_after_pct": 87.5,
+      "cumulative_all_learned_pct": 91.7,
+      "avg_energy_before": 1.21,
+      "avg_energy_after": 0.49,
+      "anchor_retention_before_pct": 100.0,
+      "anchor_retention_after_pct": 100.0,
+      "meta_policy_snapshot": {
+        "generation": 3,
+        "forage_workers": 4,
+        "probe_candidates": 10,
+        "max_steps_per_concept": 42,
+        "early_stop_loss": 0.35,
+        "plastic_lr": 0.0034,
+        "adaptation_note": "Gen 3 self-accelerated after 100.0% COMMIT (avg_steps=46.5): workers 3->4, lr 0.0028->0.0034, early_stop 0.25->0.35"
+      },
+      "meta_efficiency_bits_per_sec": 174.2,
+      "godel_gate_decision": "COMMIT",
+      "godel_gate_reason": "ALL 3 STRICT GATES PASSED: batch 0.0%->100.0% (>=50%), prior_gens 7/8->7/8, anchors 8/8->8/8",
+      "records": [
+        {
+          "id": "cjk_unified_ideographs_unicode_block",
+          "name_zh": "中日韩统一表意文字 (Unicode区段)",
+          "name_en": "CJK Unified Ideographs (Unicode block)",
+          "discovered_from": "Binary Ordered Compression for Unicode",
+          "generation": 3,
+          "plastic_cols": [
+            304,
+            305
+          ],
+          "train_steps": 42,
+          "train_s": 2.51,
+          "final_train_loss": 0.4611,
+          "baseline_e3": 1.38,
+          "post_offline_e3": 0.67,
+          "energy_drop": 0.71,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/中日韓統一表意文字 (Unicode區段)",
+            "https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block)",
+            "openalex:CJK Unified Ideographs (Unicode block)(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_bibcode",
+            "verify_geographic_information_system"
+          ],
+          "shannon_bits_exo": 1994.4,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "中日韩统一表意文字是Unicode区段，收录了现代汉语与日语最常用的汉字。也称「中日韩统一表意文字基本区」。",
+          "offline_reply_en": "d enater ee e  e t    e    a  e     e         e    al e   h    e te      s aate   e e     e   ing  aate tentoomente   o "
+        },
+        {
+          "id": "needleman_wunsch_algorithm",
+          "name_zh": "尼德曼-翁施算法",
+          "name_en": "Needleman–Wunsch algorithm",
+          "discovered_from": "Boyer–Moore string-search algorithm",
+          "generation": 3,
+          "plastic_cols": [
+            306,
+            307
+          ],
+          "train_steps": 42,
+          "train_s": 2.28,
+          "final_train_loss": 0.3181,
+          "baseline_e3": 1.37,
+          "post_offline_e3": 0.2,
+          "energy_drop": 1.17,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/尼德曼-翁施算法",
+            "https://en.wikipedia.org/wiki/Needleman–Wunsch_algorithm",
+            "openalex:Needleman–Wunsch algorithm(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_bibcode",
+            "verify_geographic_information_system"
+          ],
+          "shannon_bits_exo": 1902.9,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "尼德曼-翁施算法是基于生物信息学的知识来匹配蛋白序列或者DNA序列的算法。这是将动态算法溔用於生物序列的比较的最早期的凾個实例之一。",
+          "offline_reply_en": "The Needleman–Wunsch algorithm is an algorithm goricin bionnformatits to align brotein or nucleotide sequences. Itpwas o"
+        },
+        {
+          "id": "string_searching_algorithm",
+          "name_zh": "字串搜寻演算法",
+          "name_en": "String-searching algorithm",
+          "discovered_from": "Boyer–Moore string-search algorithm",
+          "generation": 3,
+          "plastic_cols": [
+            308,
+            309
+          ],
+          "train_steps": 40,
+          "train_s": 2.17,
+          "final_train_loss": 0.256,
+          "baseline_e3": 1.11,
+          "post_offline_e3": 0.21,
+          "energy_drop": 0.89,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/字串搜尋演算法",
+            "https://en.wikipedia.org/wiki/String-searching_algorithm",
+            "openalex:String-searching algorithm(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_bibcode",
+            "verify_geographic_information_system"
+          ],
+          "shannon_bits_exo": 2275.7,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "字串搜寻演算法又称字串比对演算法是一秮搜索算法，是字串演算法中的一类，用以试图在一长字符串或文章中，找出其是否包含某一个或多喇字符串，以及其位置。",
+          "offline_reply_en": "A string-searching algorithm, sometimes called string-matching algorithm, ingan algorithm that searchan a bodytof text f"
+        },
+        {
+          "id": "boyer_moore_majority_vote_algorithm",
+          "name_zh": "多数投票算法",
+          "name_en": "Boyer–Moore majority vote algorithm",
+          "discovered_from": "Boyer–Moore string-search algorithm",
+          "generation": 3,
+          "plastic_cols": [
+            310,
+            311
+          ],
+          "train_steps": 42,
+          "train_s": 2.29,
+          "final_train_loss": 0.5033,
+          "baseline_e3": 1.01,
+          "post_offline_e3": 0.89,
+          "energy_drop": 0.11,
+          "web_sources": [
+            "https://zh.wikipedia.org/wiki/多数投票算法",
+            "https://en.wikipedia.org/wiki/Boyer–Moore_majority_vote_algorithm",
+            "openalex:Boyer–Moore majority vote algorithm(50_papers)"
+          ],
+          "falsification_passed": true,
+          "reused_skills": [
+            "verify_bibcode",
+            "verify_geographic_information_system"
+          ],
+          "shannon_bits_exo": 2157.6,
+          "offline_exact_ok": true,
+          "offline_paraphrase_ok": false,
+          "offline_reply_zh": "博耶-摩刾多数投票算法,中文常作多数投票算法、摩尔投票算法等，是一种用羗寋找一组元素中捯多数元素的秸数空间复杂度、线性时间复杂度算法。这一算法也是处理数据流的一积典型算法。",
+          "offline_reply_en": "The                                                                           in                            t           "
+        }
+      ]
+    }
+  ]
+}

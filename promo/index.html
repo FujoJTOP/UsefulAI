@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useful AI Preview — Official Product Film</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon-light.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #E9E4D8;
+      color: #191816;
+      font-family: "Inter", "Noto Sans SC", -apple-system, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    #stageWrap {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #E9E4D8;
+    }
+
+    canvas#cinema {
+      width: 100%;
+      height: 100%;
+      max-width: 177.7778vh;
+      max-height: 56.25vw;
+      display: block;
+      background: #F5F2EB;
+      box-shadow: 0 24px 64px rgba(25, 24, 22, 0.14);
+    }
+
+    body.render-mode #stageWrap { width: 1920px; height: 1080px; background: #F5F2EB; }
+    body.render-mode canvas#cinema {
+      width: 1920px;
+      height: 1080px;
+      max-width: none;
+      max-height: none;
+      box-shadow: none;
+    }
+    body.render-mode .hud-controls,
+    body.render-mode #startOverlay { display: none !important; }
+
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #startOverlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .play-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 24, 22, 0.22);
+      background: #FAF8F3;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .play-ring:hover {
+      transform: scale(1.05);
+      border-color: #C85535;
+      background: #FFFFFF;
+    }
+    .start-title {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 40px;
+      font-weight: 400;
+      color: #191816;
+      letter-spacing: -0.015em;
+    }
+    .start-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #767067;
+    }
+
+    .hud-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      width: min(820px, 92vw);
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(250, 248, 243, 0.88);
+      border: 1px solid rgba(25, 24, 22, 0.14);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 20;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .hud-controls.idle {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      pointer-events: none;
+    }
+    .hud-btn {
+      background: transparent;
+      border: 1px solid rgba(25, 24, 22, 0.16);
+      color: #191816;
+      border-radius: 7px;
+      height: 32px;
+      padding: 0 11px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .hud-btn:hover { background: #191816; color: #F5F2EB; border-color: #191816; }
+    .scrubber {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.14);
+      position: relative;
+      cursor: pointer;
+    }
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #C85535;
+    }
+    .time-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #6B665D;
+      min-width: 92px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div id="stageWrap">
+    <canvas id="cinema" width="1920" height="1080"></canvas>
+  </div>
+
+  <div id="startOverlay">
+    <button class="play-ring" id="startBtn" type="button" aria-label="Play Film">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#191816" style="margin-left: 3px;">
+        <polygon points="6,4 20,12 6,20" />
+      </svg>
+    </button>
+    <div class="start-title">How we create the AI Model?</div>
+    <div class="start-sub">Useful AI Preview · Real Studio Experience · Felt Piano Score</div>
+  </div>
+
+  <div class="hud-controls" id="hudControls">
+    <button class="hud-btn" id="playPauseBtn" type="button">PAUSE</button>
+    <button class="hud-btn" id="restartBtn" type="button">REPLAY</button>
+    <div class="scrubber" id="scrubber">
+      <div class="scrubber-fill" id="scrubberFill"></div>
+    </div>
+    <div class="time-label" id="timeLabel">00.0 / 45.0s</div>
+    <button class="hud-btn" id="muteBtn" type="button">AUDIO</button>
+    <button class="hud-btn" id="fsBtn" type="button">FULL</button>
+  </div>
+
+  <audio id="bgAudio" src="soundtrack.wav" preload="auto"></audio>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const RENDER_MODE = params.get("render") === "1";
+      if (RENDER_MODE) document.body.classList.add("render-mode");
+
+      const W = 1920;
+      const H = 1080;
+      const DURATION = 45.0;
+
+      const canvas = document.getElementById("cinema");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      // Warm Archival Cotton Paper & Matte Editorial Inks (Anthropic Aesthetic)
+      const P = {
+        paper: "#F5F2EB",
+        paperBright: "#F8F6F0",
+        paperSand: "#EDE7DA",
+        ink: "#191816",
+        inkSoft: "#3C3A35",
+        muted: "#6E6960",
+        faint: "#A09A8E",
+        rule: "rgba(25, 24, 22, 0.13)",
+        ruleStrong: "rgba(25, 24, 22, 0.25)",
+        clay: "#C85535",
+        sage: "#226B55",
+      };
+
+      const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+      const smooth = (a, b, v) => {
+        const t = invLerp(a, b, v);
+        return t * t * (3 - 2 * t);
+      };
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const easeOutQuart = (t) => 1 - Math.pow(1 - clamp(t), 4);
+      const easeInOutCubic = (t) => {
+        const x = clamp(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Pre-bake fine static cotton-rag archival paper texture
+      const paperTile = document.createElement("canvas");
+      paperTile.width = 384;
+      paperTile.height = 384;
+      {
+        const pctx = paperTile.getContext("2d");
+        const img = pctx.createImageData(384, 384);
+        const rng = mulberry32(19682026);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const n = (rng() + rng() - 1) * 14;
+          const v = Math.max(0, Math.min(255, Math.round(128 + n)));
+          img.data[i] = v;
+          img.data[i + 1] = Math.max(0, v - 2);
+          img.data[i + 2] = Math.max(0, v - 6);
+          img.data[i + 3] = 20;
+        }
+        pctx.putImageData(img, 0, 0);
+        pctx.strokeStyle = "rgba(95, 86, 72, 0.030)";
+        pctx.lineWidth = 0.7;
+        for (let f = 0; f < 90; f++) {
+          const x = rng() * 384;
+          const y = rng() * 384;
+          const len = 4 + rng() * 14;
+          const ang = rng() * Math.PI * 2;
+          pctx.beginPath();
+          pctx.moveTo(x, y);
+          pctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+          pctx.stroke();
+        }
+      }
+
+      // Preload all 8 real 2x Retina Useful AI Studio captures!
+      const SHOT_NAMES = [
+        "01_welcome_light",
+        "02_think_typing",
+        "03_think_reasoning",
+        "04_think_answer",
+        "05_code_sandbox",
+        "06_multilingual",
+        "07_split_light",
+        "08_split_dark",
+      ];
+      const shots = {};
+      const shotsPromise = Promise.all(
+        SHOT_NAMES.map(
+          (name) =>
+            new Promise((resolve) => {
+              const img = new Image();
+              img.onload = () => { shots[name] = img; resolve(); };
+              img.onerror = () => resolve();
+              img.src = `shots/${name}.png`;
+            })
+        )
+      );
+
+      function drawTracked(text, x, y, tracking = 0, align = "left") {
+        if (tracking === 0) {
+          ctx.textAlign = align;
+          ctx.fillText(text, x, y);
+          return;
+        }
+        const chars = Array.from(text);
+        let total = 0;
+        const widths = chars.map((ch) => {
+          const w = ctx.measureText(ch).width;
+          total += w;
+          return w;
+        });
+        total += tracking * Math.max(0, chars.length - 1);
+        let cx = x;
+        if (align === "center") cx -= total / 2;
+        else if (align === "right") cx -= total;
+        ctx.textAlign = "left";
+        for (let i = 0; i < chars.length; i++) {
+          ctx.fillText(chars[i], cx, y);
+          cx += widths[i] + tracking;
+        }
+      }
+
+      function drawMaskedText(text, x, y, font, color, progress, align = "left", lineHeight = 90, tracking = 0) {
+        const p = easeOutQuart(clamp(progress));
+        if (p <= 0.001) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, y - lineHeight * 0.62, W, lineHeight * 1.18);
+        ctx.clip();
+        ctx.globalAlpha *= smooth(0.0, 0.45, p);
+        ctx.font = font;
+        ctx.fillStyle = color;
+        ctx.textBaseline = "middle";
+        drawTracked(text, x, y + (1 - p) * (lineHeight * 0.40), tracking, align);
+        ctx.restore();
+      }
+
+      function lerpColor(hexA, hexB, t) {
+        const a = parseInt(hexA.slice(1), 16);
+        const b = parseInt(hexB.slice(1), 16);
+        const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+        const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+        const bl = Math.round(lerp(a & 255, b & 255, t));
+        return `rgb(${r},${g},${bl})`;
+      }
+
+      function drawPaperBackdrop(paperColor, folioAlpha = 0, folioRight = "") {
+        ctx.fillStyle = paperColor;
+        ctx.fillRect(0, 0, W, H);
+
+        const v = ctx.createRadialGradient(W * 0.5, H * 0.44, 200, W * 0.5, H * 0.5, W * 0.72);
+        v.addColorStop(0, "rgba(255, 254, 250, 0.28)");
+        v.addColorStop(1, "rgba(186, 176, 158, 0.14)");
+        ctx.fillStyle = v;
+        ctx.fillRect(0, 0, W, H);
+
+        for (let y = 0; y < H; y += 384) {
+          for (let x = 0; x < W; x += 384) {
+            ctx.drawImage(paperTile, x, y);
+          }
+        }
+
+        if (folioRight && folioAlpha > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = folioAlpha;
+          ctx.strokeStyle = P.rule;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(96, 74.5);
+          ctx.lineTo(W - 96, 74.5);
+          ctx.stroke();
+
+          ctx.font = '500 11.5px "Inter", sans-serif';
+          ctx.fillStyle = P.muted;
+          ctx.textBaseline = "middle";
+          drawTracked("USEFUL AI", 96, 52, 2.6, "left");
+
+          ctx.font = '400 11.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = P.muted;
+          drawTracked(folioRight, W - 96, 52, 2.0, "right");
+          ctx.restore();
+        }
+      }
+
+      // =====================================================================
+      // ARCHITECTURAL PRODUCT STAGE FRAME (Crisp Window Bezel on Warm Paper)
+      // Renders real 2x Retina Useful AI Studio captures with gentle camera zoom
+      // and optional seamless crossfade or pixel-locked curtain wipe!
+      // =====================================================================
+      function drawStudioWindow({
+        x, y, w, h,
+        imgA,
+        imgB = null,
+        blendB = 0,       // 0..1 smooth crossfade from imgA to imgB
+        wipeX = null,     // 0..1 vertical curtain split: left=imgA, right=imgB
+        zoom = 1.0,       // gentle editorial camera push-in
+        focusX = 0.5,     // normalized anchor inside image (0..1)
+        focusY = 0.5,
+        urlLabel = "127.0.0.1:8080  ·  Useful AI Studio",
+        darkChrome = false,
+      }) {
+        const radius = 16;
+        const barH = 38;
+
+        ctx.save();
+        // Whisper-soft realistic physical paper shadow (Apple / Anthropic print elevation)
+        ctx.shadowColor = "rgba(25, 24, 22, 0.14)";
+        ctx.shadowBlur = 46;
+        ctx.shadowOffsetY = 18;
+        ctx.fillStyle = darkChrome ? "#14161A" : "#FDFCF9";
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Clip everything neatly inside rounded architectural frame
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.clip();
+
+        // Minimal browser window header strip
+        ctx.fillStyle = darkChrome ? "#16181D" : "#EFECE4";
+        ctx.fillRect(x, y, w, barH);
+        ctx.strokeStyle = darkChrome ? "rgba(242,239,233,0.09)" : "rgba(25,24,22,0.09)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, y + barH + 0.5);
+        ctx.lineTo(x + w, y + barH + 0.5);
+        ctx.stroke();
+
+        // Quiet monochrome window dots
+        const dotCol = darkChrome ? "rgba(242,239,233,0.22)" : "rgba(25,24,22,0.18)";
+        for (let d = 0; d < 3; d++) {
+          ctx.fillStyle = dotCol;
+          ctx.beginPath();
+          ctx.arc(x + 22 + d * 16, y + barH / 2, 4.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.font = '400 11.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = darkChrome ? "rgba(242,239,233,0.52)" : P.muted;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(urlLabel, x + w / 2, y + barH / 2);
+
+        // Content viewport region below header strip
+        const vx = x;
+        const vy = y + barH;
+        const vw = w;
+        const vh = h - barH;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(vx, vy, vw, vh);
+        ctx.clip();
+
+        function blitShot(im) {
+          if (!im) return;
+          const iw = im.naturalWidth || im.width;
+          const ih = im.naturalHeight || im.height;
+          // Fit cover with zoom anchored around (focusX, focusY)
+          const baseScale = Math.max(vw / iw, vh / ih);
+          const sc = baseScale * zoom;
+          const dw = iw * sc;
+          const dh = ih * sc;
+          let dx = vx + vw * focusX - dw * focusX;
+          let dy = vy + vh * focusY - dh * focusY;
+          // Clamp so we never expose blank edge
+          dx = Math.min(vx, Math.max(vx + vw - dw, dx));
+          dy = Math.min(vy, Math.max(vy + vh - dh, dy));
+          ctx.drawImage(im, dx, dy, dw, dh);
+        }
+
+        if (wipeX !== null && imgB) {
+          const splitPx = vx + vw * clamp(wipeX);
+          // Left side: Light Paper Studio
+          ctx.save();
+          ctx.beginPath(); ctx.rect(vx, vy, splitPx - vx, vh); ctx.clip();
+          blitShot(imgA);
+          ctx.restore();
+          // Right side: Dark Obsidian Studio
+          ctx.save();
+          ctx.beginPath(); ctx.rect(splitPx, vy, vx + vw - splitPx, vh); ctx.clip();
+          blitShot(imgB);
+          ctx.restore();
+          // Razor 1.8px matte terracotta curtain line + subtle pill tags
+          ctx.strokeStyle = P.clay;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(splitPx, vy);
+          ctx.lineTo(splitPx, vy + vh);
+          ctx.stroke();
+
+          // Small minimal floating pills on left & right of split line
+          if (wipeX > 0.14 && wipeX < 0.86) {
+            ctx.font = '500 11px "JetBrains Mono", monospace';
+            ctx.textBaseline = "middle";
+            // Left tag
+            ctx.fillStyle = "rgba(246, 244, 238, 0.92)";
+            ctx.beginPath(); ctx.roundRect(splitPx - 122, vy + 18, 108, 26, 6); ctx.fill();
+            ctx.strokeStyle = "rgba(25,24,22,0.16)"; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = P.ink; ctx.textAlign = "center";
+            ctx.fillText("DAY · PAPER", splitPx - 68, vy + 31);
+            // Right tag
+            ctx.fillStyle = "rgba(20, 22, 26, 0.92)";
+            ctx.beginPath(); ctx.roundRect(splitPx + 14, vy + 18, 134, 26, 6); ctx.fill();
+            ctx.strokeStyle = "rgba(242,239,233,0.18)"; ctx.stroke();
+            ctx.fillStyle = "#F2EFE9";
+            ctx.fillText("NIGHT · OBSIDIAN", splitPx + 81, vy + 31);
+          }
+        } else {
+          blitShot(imgA);
+          if (imgB && blendB > 0.002) {
+            ctx.save();
+            ctx.globalAlpha *= clamp(blendB);
+            blitShot(imgB);
+            ctx.restore();
+          }
+        }
+
+        ctx.restore(); // end content clip
+        ctx.restore(); // end rounded frame clip
+
+        // Crisp 1px architectural hairline outer border
+        ctx.strokeStyle = darkChrome ? "rgba(242,239,233,0.16)" : "rgba(25,24,22,0.16)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 1 (0.0 – 5.5s): "How we create the AI Model?"
+      // Pure warm archival paper. Zero clutter.
+      // =====================================================================
+      function renderScene1(t) {
+        const exit = 1 - smooth(4.75, 5.5, t);
+        drawPaperBackdrop(P.paper, 0, "");
+
+        ctx.save();
+        ctx.globalAlpha = exit;
+
+        // Quiet thin horizontal rule above headline
+        const ruleP = easeOutCubic(invLerp(0.35, 1.4, t));
+        ctx.strokeStyle = P.ruleStrong;
+        ctx.lineWidth = 1;
+        const halfR = 44 * ruleP;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - halfR, H / 2 - 102);
+        ctx.lineTo(W / 2 + halfR, H / 2 - 102);
+        ctx.stroke();
+
+        // Opening sentence: "How we create the AI Model?"
+        const segs = [
+          { txt: "How we ", font: '400 88px "Newsreader", Georgia, serif', color: P.ink, d: 0.55 },
+          { txt: "create", font: 'italic 400 88px "Newsreader", Georgia, serif', color: P.clay, d: 1.05 },
+          { txt: " the AI Model?", font: '400 88px "Newsreader", Georgia, serif', color: P.ink, d: 1.45 },
+        ];
+        const ws = segs.map((s) => { ctx.font = s.font; return ctx.measureText(s.txt).width; });
+        const totalW = ws.reduce((a, b) => a + b, 0);
+        let cx = W / 2 - totalW / 2;
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, H / 2 - 72, W, 144); ctx.clip();
+        for (let i = 0; i < segs.length; i++) {
+          const s = segs[i];
+          const p = easeOutQuart(invLerp(s.d, s.d + 1.15, t));
+          ctx.save();
+          ctx.globalAlpha = exit * smooth(0, 0.45, p);
+          ctx.font = s.font;
+          ctx.fillStyle = s.color;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(s.txt, cx, H / 2 + (1 - p) * 44);
+          ctx.restore();
+          cx += ws[i];
+        }
+        ctx.restore();
+
+        drawMaskedText(
+          "Start with how it feels to use one.",
+          W / 2, H / 2 + 84,
+          'italic 400 28px "Newsreader", Georgia, serif',
+          P.muted, invLerp(2.3, 3.55, t), "center", 48
+        );
+
+        const footP = smooth(1.6, 2.8, t);
+        ctx.save();
+        ctx.globalAlpha = exit * footP * 0.7;
+        ctx.font = '400 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = P.muted;
+        ctx.textBaseline = "middle";
+        drawTracked("USEFUL AI  ·  PRODUCT PREVIEW", W / 2, H - 88, 3.0, "center");
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 2 (5.5 – 11.5s): REAL STUDIO WELCOME — "Just open your laptop."
+      // Real Capture: 01_welcome_light.png
+      // =====================================================================
+      function renderScene2(t) {
+        const enter = smooth(5.5, 6.2, t);
+        const exit = 1 - smooth(10.8, 11.5, t);
+        const alpha = enter * exit;
+        drawPaperBackdrop(P.paper, alpha, "01  ·  LOCAL STUDIO");
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Clean top editorial copy
+        drawMaskedText(
+          "No cloud queue. No subscription wall.",
+          W / 2, 134,
+          '400 54px "Newsreader", Georgia, serif',
+          P.ink, invLerp(5.65, 6.65, t), "center", 72
+        );
+        drawMaskedText(
+          "Just open Useful Studio on your own laptop — running under 1 GB VRAM.",
+          W / 2, 192,
+          '400 21px "Inter", sans-serif',
+          P.muted, invLerp(6.0, 7.0, t), "center", 36
+        );
+
+        // Real Useful AI Studio Welcome Window rising gently from warm paper (exact 1440:860 native aspect -> zero edge crop!)
+        const winP = easeOutQuart(invLerp(5.85, 7.25, t));
+        const ww = 1246, wh = 782; // viewport = 1246 x 744 -> 1.6747 exact native match!
+        const wx = (W - ww) / 2;
+        const wy = 240 + (1 - winP) * 34;
+
+        ctx.save();
+        ctx.globalAlpha = alpha * smooth(0, 0.55, winP);
+        drawStudioWindow({
+          x: wx, y: wy, w: ww, h: wh,
+          imgA: shots["01_welcome_light"],
+          zoom: 1.0,
+          focusX: 0.5,
+          focusY: 0.5,
+          urlLabel: "http://127.0.0.1:8080  ·  Useful AI Studio  ·  100% Local GPU",
+        });
+
+        // Restrained architectural callout pointing cleanly to top edge of "0.81 GB VRAM" pill
+        const noteP = easeOutCubic(invLerp(7.8, 8.9, t));
+        if (noteP > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = alpha * noteP;
+          const pinX = wx + ww - 208;
+          const pinY = wy + 52;
+          ctx.strokeStyle = P.sage;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(pinX, pinY);
+          ctx.lineTo(pinX + 30, pinY - 46);
+          ctx.lineTo(pinX + 198, pinY - 46);
+          ctx.stroke();
+          ctx.fillStyle = P.sage;
+          ctx.beginPath(); ctx.arc(pinX, pinY, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '500 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = P.sage;
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText("10.32B MODEL · 0.81 GB VRAM", pinX + 198, pinY - 62);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 3 (11.5 – 19.5s): LIVE THINKING & FACT-GROUNDING SEQUENCE
+      // Progressive Real DOM States: 02_think_typing -> 03_think_reasoning -> 04_think_answer
+      // =====================================================================
+      function renderScene3(t) {
+        const enter = smooth(11.5, 12.15, t);
+        const exit = 1 - smooth(18.8, 19.5, t);
+        const alpha = enter * exit;
+        drawPaperBackdrop(P.paper, alpha, "02  ·  BRAIN-COT & GROUNDING");
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Left Editorial Experience Column (Quiet book typography guiding the eye)
+        const lx = 96;
+        ctx.font = '500 12.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = P.clay;
+        ctx.textBaseline = "middle";
+        drawTracked("02  —  LIVE REASONING", lx, 186, 2.4, "left");
+
+        drawMaskedText(
+          "Ask a real question.",
+          lx, 248,
+          '400 46px "Newsreader", Georgia, serif',
+          P.ink, invLerp(11.65, 12.6, t), "left", 66
+        );
+        drawMaskedText(
+          "Watch it think out loud.",
+          lx, 304,
+          'italic 400 46px "Newsreader", Georgia, serif',
+          P.clay, invLerp(12.0, 12.95, t), "left", 66
+        );
+
+        // 3 Live Experience Beats synced exactly with the 3 real Studio DOM screenshots!
+        const steps = [
+          {
+            num: "01",
+            title: "Natural conversation",
+            desc: "Ask engineering or research questions in plain language.",
+            t0: 11.9,
+            active: t < 13.8,
+          },
+          {
+            num: "02",
+            title: "Visible Brain-CoT & HEFM",
+            desc: "Retrieves verified facts in 4.8 ms and outlines its reasoning transparently.",
+            t0: 13.7,
+            active: t >= 13.8 && t < 16.0,
+          },
+          {
+            num: "03",
+            title: "Whole-wave clarity",
+            desc: "Delivers structured answers cleanly — 21 ms per canvas, zero stutter.",
+            t0: 15.85,
+            active: t >= 16.0,
+          },
+        ];
+
+        for (let i = 0; i < steps.length; i++) {
+          const st = steps[i];
+          const sp = easeOutCubic(invLerp(st.t0, st.t0 + 0.75, t));
+          const sy = 428 + i * 164;
+          const isLit = st.active;
+          ctx.save();
+          ctx.globalAlpha = alpha * sp * (isLit ? 1.0 : 0.44);
+
+          // Left vertical accent rule for active live step
+          ctx.fillStyle = isLit ? P.clay : P.ruleStrong;
+          ctx.fillRect(lx, sy, isLit ? 2.5 : 1, 108);
+
+          ctx.font = '500 11.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = isLit ? P.clay : P.muted;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(st.num, lx + 22, sy + 16);
+
+          ctx.font = '500 22px "Inter", sans-serif';
+          ctx.fillStyle = P.ink;
+          ctx.fillText(st.title, lx + 22, sy + 48);
+
+          // Wrap description nicely inside 440px column
+          ctx.font = '400 16.5px "Inter", sans-serif';
+          ctx.fillStyle = P.muted;
+          const words = st.desc.split(" ");
+          let line = "", lineIdx = 0;
+          for (const wd of words) {
+            const test = line ? line + " " + wd : wd;
+            if (ctx.measureText(test).width > 430) {
+              ctx.fillText(line, lx + 22, sy + 82 + lineIdx * 24);
+              line = wd;
+              lineIdx++;
+            } else line = test;
+          }
+          if (line) ctx.fillText(line, lx + 22, sy + 82 + lineIdx * 24);
+          ctx.restore();
+        }
+
+        // Right Hero Real Studio Live Sequence (exact 1440:860 native viewport -> crisp zero-crop sidebar + chat!)
+        const ww = 1200, wh = 755; // viewport = 1200 x 717 -> 1.674 exact match!
+        const wx = 624, wy = 166;
+        let imgA = shots["02_think_typing"];
+        let imgB = shots["03_think_reasoning"];
+        let blendB = smooth(13.65, 14.35, t);
+        let zoom = lerp(1.0, 1.02, smooth(11.6, 13.8, t));
+        let focusX = 0.52, focusY = 0.85;
+
+        if (t >= 14.4) {
+          imgA = shots["03_think_reasoning"];
+          imgB = shots["04_think_answer"];
+          blendB = smooth(15.75, 16.55, t);
+          zoom = lerp(1.0, 1.03, easeInOutCubic(invLerp(14.4, 19.0, t)));
+          focusX = 0.55;
+          focusY = 0.40;
+        }
+
+        drawStudioWindow({
+          x: wx, y: wy, w: ww, h: wh,
+          imgA, imgB, blendB, zoom, focusX, focusY,
+          urlLabel: "Useful AI Studio  ·  Brain-CoT + HEFM Grounded Synthesis",
+        });
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 4 (19.5 – 26.5s): CODE THAT VERIFIES ITSELF (Real IDE + LPES Sandbox)
+      // Warm Sand Paper Plate (#EDE7DA) + Real Capture: 05_code_sandbox.png
+      // =====================================================================
+      function renderScene4(t) {
+        const enter = smooth(19.5, 20.15, t);
+        const exit = 1 - smooth(25.8, 26.5, t);
+        const alpha = enter * exit;
+
+        const bgCol = t < 20.3
+          ? lerpColor(P.paper, P.paperSand, smooth(19.5, 20.3, t))
+          : t > 25.7
+          ? lerpColor(P.paperSand, P.paper, smooth(25.7, 26.5, t))
+          : P.paperSand;
+        drawPaperBackdrop(bgCol, alpha, "03  ·  SANDBOX-VERIFIED CODE");
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Top literary heading
+        drawMaskedText(
+          "Code that tests itself before you copy it.",
+          W / 2, 134,
+          '400 54px "Newsreader", Georgia, serif',
+          P.ink, invLerp(19.65, 20.6, t), "center", 72
+        );
+        drawMaskedText(
+          "Built-in Python & Rust IDE cards — executed and verified inside a local sandbox.",
+          W / 2, 192,
+          '400 21px "Inter", sans-serif',
+          P.muted, invLerp(20.0, 20.95, t), "center", 36
+        );
+
+        // Hero Studio Coding Window (exact 1440:860 native viewport -> smooth push-in onto LPES PASS + Python IDE Card!)
+        const push = easeInOutCubic(invLerp(21.4, 25.4, t));
+        const ww = 1246, wh = 782;
+        const wx = (W - ww) / 2;
+        const wy = 228;
+        const zoom = lerp(1.0, 1.22, push);
+        const focusX = lerp(0.50, 0.59, push);
+        const focusY = lerp(0.50, 0.58, push);
+
+        drawStudioWindow({
+          x: wx, y: wy, w: ww, h: wh,
+          imgA: shots["05_code_sandbox"],
+          zoom, focusX, focusY,
+          urlLabel: "Useful AI Studio  ·  Python IDE Card + LPES Local Sandbox",
+        });
+
+        // Subtle print caption right below frame
+        const capP = smooth(21.0, 22.2, t);
+        ctx.save();
+        ctx.globalAlpha = alpha * capP * 0.82;
+        ctx.font = '400 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = P.sage;
+        ctx.textBaseline = "middle";
+        drawTracked("✓  LPES LOCAL PYTHON SANDBOX PASSED   ·   ZERO EXTERNAL API   ·   ONE-CLICK COPY", W / 2, 1030, 1.8, "center");
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 5 (26.5 – 33.5s): MULTILINGUAL + DAY/NIGHT ATELIER CURTAIN WIPE
+      // Part A (26.5-29.8): 06_multilingual.png
+      // Part B (29.8-33.5): Pixel-locked curtain wipe 07_split_light <-> 08_split_dark!
+      // =====================================================================
+      function renderScene5(t) {
+        const subA = smooth(26.5, 27.05, t) * (1 - smooth(29.55, 30.05, t));
+        const subB = smooth(29.8, 30.3, t) * (1 - smooth(32.85, 33.5, t));
+        const folio = subB > subA ? "05  ·  DAY & NIGHT STUDIO" : "04  ·  MULTILINGUAL & MATH";
+        drawPaperBackdrop(P.paper, Math.max(subA, subB), folio);
+
+        // ---- PART A: TRILINGUAL & EXACT MATH (06_multilingual.png) ----
+        if (subA > 0.001) {
+          ctx.save();
+          ctx.globalAlpha = subA;
+
+          drawMaskedText(
+            "Every language. Zero interference.",
+            W / 2, 134,
+            '400 54px "Newsreader", Georgia, serif',
+            P.ink, invLerp(26.6, 27.45, t), "center", 72
+          );
+          drawMaskedText(
+            "Simplified Chinese, Traditional Chinese, English, and sandbox-verified math — offline.",
+            W / 2, 192,
+            '400 21px "Inter", sans-serif',
+            P.muted, invLerp(26.9, 27.7, t), "center", 36
+          );
+
+          const ww = 1256, wh = 788;
+          drawStudioWindow({
+            x: (W - ww) / 2, y: 234, w: ww, h: wh,
+            imgA: shots["06_multilingual"],
+            zoom: lerp(1.0, 1.03, easeInOutCubic(invLerp(26.6, 29.8, t))),
+            focusX: 0.55, focusY: 0.52,
+            urlLabel: "Useful AI Studio  ·  繁體中文 · 简体中文 · English · Math Sandbox",
+          });
+          ctx.restore();
+        }
+
+        // ---- PART B: PIXEL-LOCKED DAY PAPER <-> NIGHT OBSIDIAN CURTAIN WIPE ----
+        if (subB > 0.001) {
+          ctx.save();
+          ctx.globalAlpha = subB;
+
+          drawMaskedText(
+            "Built for long hours of thinking.",
+            W / 2, 134,
+            '400 54px "Newsreader", Georgia, serif',
+            P.ink, invLerp(29.85, 30.7, t), "center", 72
+          );
+          drawMaskedText(
+            "Swiss Alabaster paper by day. Obsidian Precision by night. Live telemetry one click away.",
+            W / 2, 192,
+            '400 21px "Inter", sans-serif',
+            P.muted, invLerp(30.1, 30.9, t), "center", 36
+          );
+
+          // Curtain sweeps smoothly from right (0.86) -> left (0.16) revealing Night Obsidian + Live Telemetry!
+          const wipePos = lerp(0.86, 0.16, easeInOutCubic(invLerp(30.35, 32.85, t)));
+          const ww = 1264, wh = 793; // viewport = 1264 x 755 -> 1.674 exact match!
+          drawStudioWindow({
+            x: (W - ww) / 2, y: 232, w: ww, h: wh,
+            imgA: shots["07_split_light"],
+            imgB: shots["08_split_dark"],
+            wipeX: wipePos,
+            zoom: 1.0,
+            urlLabel: "Useful AI Studio  ·  Swiss Alabaster ↔ Obsidian Precision",
+          });
+          ctx.restore();
+        }
+      }
+
+      // =====================================================================
+      // SCENE 6 (33.5 – 38.0s): THE QUIET TRUTH (Pure Anthropic Paper Pause)
+      // =====================================================================
+      function renderScene6(t) {
+        const enter = smooth(33.5, 34.1, t);
+        const exit = 1 - smooth(37.25, 38.0, t);
+        const alpha = enter * exit;
+        drawPaperBackdrop(P.paper, 0, "");
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        drawMaskedText(
+          "No Transformers. No data centers.",
+          W / 2, 410,
+          '400 66px "Newsreader", Georgia, serif',
+          P.ink, invLerp(33.65, 34.7, t), "center", 88
+        );
+
+        drawMaskedText(
+          "Nothing standing between you and your ideas.",
+          W / 2, 506,
+          '400 64px "Newsreader", Georgia, serif',
+          P.inkSoft, invLerp(34.8, 35.85, t), "center", 86
+        );
+
+        const p3 = easeOutQuart(invLerp(35.85, 36.95, t));
+        if (p3 > 0.001) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(0, 560, W, 130); ctx.clip();
+          ctx.globalAlpha = alpha * smooth(0, 0.45, p3);
+          const partA = "An AI that is private, fast, and ";
+          const partB = "Useful.";
+          ctx.font = '400 68px "Newsreader", Georgia, serif';
+          const wA = ctx.measureText(partA).width;
+          ctx.font = 'italic 400 72px "Newsreader", Georgia, serif';
+          const wB = ctx.measureText(partB).width;
+          const sx = W / 2 - (wA + wB) / 2;
+          const dy = (1 - p3) * 44;
+
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.font = '400 68px "Newsreader", Georgia, serif';
+          ctx.fillStyle = P.ink;
+          ctx.fillText(partA, sx, 622 + dy);
+          ctx.font = 'italic 400 72px "Newsreader", Georgia, serif';
+          ctx.fillStyle = P.clay;
+          ctx.fillText(partB, sx + wA, 622 + dy);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // SCENE 7 (38.0 – 45.0s): FINALE — Print Monogram + "Useful AI Preview" / "coming soon"
+      // =====================================================================
+      function drawPrintMonogram(cx, cy, scale, progress) {
+        const p = easeOutQuart(clamp(progress));
+        if (p <= 0.001) return;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        const tickP = smooth(0.35, 1.0, p);
+        if (tickP > 0.01) {
+          ctx.save();
+          ctx.globalAlpha *= tickP * 0.30;
+          ctx.strokeStyle = P.ink;
+          ctx.lineWidth = 1.2;
+          for (let a = -80; a <= 80; a += 20) {
+            const rad = ((a + 90) * Math.PI) / 180;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(rad) * 116, Math.sin(rad) * 116);
+            ctx.lineTo(Math.cos(rad) * 124, Math.sin(rad) * 124);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.globalAlpha *= smooth(0.0, 0.72, p);
+        ctx.fillStyle = P.ink;
+        ctx.beginPath();
+        ctx.moveTo(-78, -86);
+        ctx.lineTo(-56, -86);
+        ctx.lineTo(-44, -74);
+        ctx.lineTo(-44, 6);
+        ctx.arc(0, 6, 44, Math.PI, 0, true);
+        ctx.lineTo(44, -74);
+        ctx.lineTo(56, -86);
+        ctx.lineTo(78, -86);
+        ctx.lineTo(78, 6);
+        ctx.arc(0, 6, 78, 0, Math.PI, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        const dP = easeOutCubic(invLerp(0.28, 0.88, p));
+        if (dP > 0.01) {
+          ctx.save();
+          ctx.globalAlpha *= dP;
+          ctx.translate(0, (1 - dP) * 12);
+          ctx.fillStyle = "#D4603E";
+          ctx.beginPath(); ctx.moveTo(0, -52); ctx.lineTo(-34, 10); ctx.lineTo(0, -10); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#C85535";
+          ctx.beginPath(); ctx.moveTo(0, -52); ctx.lineTo(34, 10); ctx.lineTo(0, -10); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#A94124";
+          ctx.beginPath(); ctx.moveTo(-34, 10); ctx.lineTo(34, 10); ctx.lineTo(0, -10); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+
+        const arcP = easeOutCubic(invLerp(0.45, 1.0, p));
+        if (arcP > 0.01) {
+          ctx.save();
+          ctx.globalAlpha *= arcP;
+          ctx.strokeStyle = P.sage;
+          ctx.lineWidth = 4.6;
+          ctx.lineCap = "round";
+          const span = 0.72 * arcP;
+          ctx.beginPath();
+          ctx.arc(0, 6, 36, Math.PI / 2 - span, Math.PI / 2 + span);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function renderScene7(t) {
+        drawPaperBackdrop(P.paperBright, 0, "");
+        const endFade = 1 - smooth(43.85, 45.0, t);
+
+        ctx.save();
+        ctx.globalAlpha = endFade;
+
+        drawPrintMonogram(W / 2, 372, 0.94, invLerp(38.05, 39.45, t));
+
+        const titleP = easeOutQuart(invLerp(38.85, 40.15, t));
+        if (titleP > 0.001) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(0, 504, W, 140); ctx.clip();
+          ctx.globalAlpha = endFade * smooth(0, 0.45, titleP);
+          ctx.textBaseline = "middle";
+
+          const aTxt = "Useful AI ";
+          const bTxt = "Preview";
+          ctx.font = '400 86px "Newsreader", Georgia, serif';
+          const wA = ctx.measureText(aTxt).width;
+          ctx.font = 'italic 400 88px "Newsreader", Georgia, serif';
+          const wB = ctx.measureText(bTxt).width;
+          const sx = W / 2 - (wA + wB) / 2;
+          const dy = (1 - titleP) * 44;
+
+          ctx.textAlign = "left";
+          ctx.font = '400 86px "Newsreader", Georgia, serif';
+          ctx.fillStyle = P.ink;
+          ctx.fillText(aTxt, sx, 574 + dy);
+          ctx.font = 'italic 400 88px "Newsreader", Georgia, serif';
+          ctx.fillStyle = P.clay;
+          ctx.fillText(bTxt, sx + wA, 574 + dy);
+          ctx.restore();
+        }
+
+        const subP = easeOutQuart(invLerp(40.1, 41.4, t));
+        if (subP > 0.001) {
+          const sy = 668;
+          ctx.save();
+          ctx.globalAlpha = endFade * smooth(0, 0.5, subP);
+          ctx.font = '400 26px "Inter", sans-serif';
+          ctx.fillStyle = P.muted;
+          ctx.textBaseline = "middle";
+          drawTracked("coming soon", W / 2, sy + (1 - subP) * 16, 9.5, "center");
+
+          const lLen = 76 * subP;
+          const gap = 178;
+          ctx.strokeStyle = P.ruleStrong;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - gap - lLen, sy); ctx.lineTo(W / 2 - gap, sy);
+          ctx.moveTo(W / 2 + gap, sy); ctx.lineTo(W / 2 + gap + lLen, sy);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const colP = smooth(41.0, 42.2, t);
+        if (colP > 0.001) {
+          ctx.save();
+          ctx.globalAlpha = endFade * colP * 0.65;
+          ctx.font = '400 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = P.muted;
+          ctx.textBaseline = "middle";
+          drawTracked("USEFUL AI STUDIO  ·  ZERO TRANSFORMER  ·  ON YOUR GPU", W / 2, H - 96, 2.8, "center");
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // MASTER COMPOSITOR
+      // =====================================================================
+      function renderAt(tRaw) {
+        const t = clamp(tRaw, 0, DURATION);
+
+        if (t < 5.5) renderScene1(t);
+        else if (t < 11.5) renderScene2(t);
+        else if (t < 19.5) renderScene3(t);
+        else if (t < 26.5) renderScene4(t);
+        else if (t < 33.5) renderScene5(t);
+        else if (t < 38.0) renderScene6(t);
+        else renderScene7(t);
+
+        if (t < 0.45) {
+          ctx.fillStyle = P.paper;
+          ctx.globalAlpha = 1 - smooth(0, 0.45, t);
+          ctx.fillRect(0, 0, W, H);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      window.renderAt = renderAt;
+      window.DURATION = DURATION;
+      window.usefulPromoReady = Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        shotsPromise,
+      ]).then(() => {
+        renderAt(0.0);
+        return true;
+      });
+
+      // =====================================================================
+      // INTERACTIVE PLAYER CONTROLS
+      // =====================================================================
+      if (!RENDER_MODE) {
+        const audio = document.getElementById("bgAudio");
+        const startOverlay = document.getElementById("startOverlay");
+        const startBtn = document.getElementById("startBtn");
+        const hud = document.getElementById("hudControls");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const restartBtn = document.getElementById("restartBtn");
+        const scrubber = document.getElementById("scrubber");
+        const scrubberFill = document.getElementById("scrubberFill");
+        const timeLabel = document.getElementById("timeLabel");
+        const muteBtn = document.getElementById("muteBtn");
+        const fsBtn = document.getElementById("fsBtn");
+
+        let playing = false;
+        let curT = 0;
+        let lastTs = 0;
+        let idleTimer = null;
+
+        function bumpHud() {
+          hud.classList.remove("idle");
+          clearTimeout(idleTimer);
+          if (playing) idleTimer = setTimeout(() => hud.classList.add("idle"), 2400);
+        }
+        window.addEventListener("mousemove", bumpHud);
+
+        function setTime(sec) {
+          curT = clamp(sec, 0, DURATION);
+          if (audio.readyState >= 1) {
+            try { audio.currentTime = curT; } catch (_) {}
+          }
+          renderAt(curT);
+          updateHud();
+        }
+
+        function updateHud() {
+          scrubberFill.style.width = `${(curT / DURATION) * 100}%`;
+          timeLabel.textContent = `${curT.toFixed(1).padStart(4, "0")} / ${DURATION.toFixed(1)}s`;
+          playPauseBtn.textContent = playing ? "PAUSE" : "PLAY";
+        }
+
+        function startPlayback(fromZero = false) {
+          startOverlay.classList.add("hidden");
+          if (fromZero) setTime(0);
+          playing = true;
+          lastTs = performance.now();
+          audio.play().catch(() => {});
+          updateHud();
+          bumpHud();
+        }
+
+        startBtn.addEventListener("click", () => startPlayback(true));
+        playPauseBtn.addEventListener("click", () => {
+          if (playing) {
+            playing = false;
+            audio.pause();
+            updateHud();
+            hud.classList.remove("idle");
+          } else {
+            if (curT >= DURATION - 0.1) setTime(0);
+            startPlayback(false);
+          }
+        });
+        restartBtn.addEventListener("click", () => startPlayback(true));
+        muteBtn.addEventListener("click", () => {
+          audio.muted = !audio.muted;
+          muteBtn.textContent = audio.muted ? "MUTED" : "AUDIO";
+        });
+        fsBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
+        });
+        scrubber.addEventListener("click", (e) => {
+          const rect = scrubber.getBoundingClientRect();
+          setTime(clamp((e.clientX - rect.left) / rect.width) * DURATION);
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.code === "Space") {
+            e.preventDefault();
+            if (!startOverlay.classList.contains("hidden")) startPlayback(true);
+            else playPauseBtn.click();
+          }
+        });
+
+        function tick(now) {
+          if (playing) {
+            if (!audio.paused && !isNaN(audio.currentTime) && audio.readyState >= 2) {
+              curT = audio.currentTime;
+            } else {
+              curT += Math.min(0.05, (now - lastTs) / 1000);
+            }
+            if (curT >= DURATION) {
+              curT = DURATION;
+              playing = false;
+              audio.pause();
+              hud.classList.remove("idle");
+            }
+            renderAt(curT);
+            updateHud();
+          }
+          lastTs = now;
+          requestAnimationFrame(tick);
+        }
+
+        window.usefulPromoReady.then(() => {
+          renderAt(2.8);
+          updateHud();
+          requestAnimationFrame(tick);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

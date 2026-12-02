@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useful AI Preview DEV O1 — 300.39B HTBA · 2:4 Asymmetric · V3 FEP-Tree &amp; Agent Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23131519' stroke='%239A968C' stroke-width='2'/%3E%3Cpath d='M16 15h6l2 2v16a8 8 0 0 0 16 0V17l2-2h6v18a16 16 0 0 1-32 0V15z' fill='%23F2EFE9'/%3E%3Cpolygon points='32,21 24.5,35 39.5,35' fill='%23F06449'/%3E%3Cpath d='M25 39a8.5 8.5 0 0 0 14 0' fill='none' stroke='%232DD4A8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       USEFUL AI STUDIO — BESPOKE DESIGN SYSTEM
+       "Obsidian Precision Lab" (Dark) & "Swiss Alabaster Atelier" (Light)
+       ========================================================================= */
+    :root {
+      --bg: #F6F4EE;
+      --bg-elev: #FDFCF9;
+      --bg-subtle: #ECE9E0;
+      --bg-hover: #E5E1D6;
+      --hairline: rgba(20, 19, 17, 0.09);
+      --hairline-strong: rgba(20, 19, 17, 0.17);
+      --ink: #161513;
+      --ink-2: #57544C;
+      --ink-3: #8A867C;
+      --accent: #D14B28;
+      --accent-hover: #B83D1D;
+      --accent-soft: rgba(209, 75, 40, 0.10);
+      --accent-ring: rgba(209, 75, 40, 0.24);
+      --mint: #12785F;
+      --mint-soft: rgba(18, 120, 95, 0.10);
+      --gold: #A96A08;
+      --gold-soft: rgba(169, 106, 8, 0.11);
+      --danger: #C9352B;
+      --user-bg: #1B1A18;
+      --user-ink: #F8F6F1;
+      --shadow-xs: 0 1px 2px rgba(20, 19, 17, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(20, 19, 17, 0.10), 0 1px 3px rgba(20, 19, 17, 0.05);
+      --shadow-float: 0 18px 42px -14px rgba(20, 19, 17, 0.14), 0 2px 6px rgba(20, 19, 17, 0.05);
+      --font-serif: "Instrument Serif", Georgia, "Noto Serif SC", serif;
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --r-xl: 20px;
+      --r-lg: 14px;
+      --r-md: 10px;
+      --r-sm: 7px;
+
+      /* Embedded High-Contrast IDE Code Surface (Crisp Dark Carbon even on Alabaster!) */
+      --code-bg: #141518;
+      --code-head: #1C1E23;
+      --code-border: rgba(20, 19, 17, 0.18);
+      --code-ink: #ECEAE4;
+      --code-ln: #5C616E;
+      --code-line-hover: rgba(255, 255, 255, 0.035);
+      --tok-kw: #F28B6E;
+      --tok-ty: #7DC4E4;
+      --tok-fn: #A6DA95;
+      --tok-str: #EED49F;
+      --tok-num: #F5A97F;
+      --tok-cm: #6E7485;
+      --tok-op: #9CA3B5;
+      --tok-mac: #C6A0F6;
+      --tok-dec: #F5BDE6;
+      --tok-const: #8BD5CA;
+      --tok-life: #CBA6F7;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D0E10;
+      --bg-elev: #14161A;
+      --bg-subtle: #1B1E24;
+      --bg-hover: #23272F;
+      --hairline: rgba(242, 239, 233, 0.085);
+      --hairline-strong: rgba(242, 239, 233, 0.16);
+      --ink: #F2EFE9;
+      --ink-2: #A39F95;
+      --ink-3: #6B6860;
+      --accent: #F06449;
+      --accent-hover: #FF785E;
+      --accent-soft: rgba(240, 100, 73, 0.13);
+      --accent-ring: rgba(240, 100, 73, 0.28);
+      --mint: #2DD4A8;
+      --mint-soft: rgba(45, 212, 168, 0.12);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.13);
+      --danger: #F87171;
+      --user-bg: #23262E;
+      --user-ink: #F7F4EE;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --shadow-float: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+
+      --code-bg: #0A0B0D;
+      --code-head: #121419;
+      --code-border: rgba(242, 239, 233, 0.10);
+      --code-ink: #EDEAE2;
+      --code-ln: #4B505E;
+      --code-line-hover: rgba(255, 255, 255, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    /* Subtle tactile noise/grid atmosphere */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--hairline) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    /* Custom ultra-thin scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      height: 100vh;
+      width: 100vw;
+      transition: grid-template-columns 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-shell.inspector-open {
+      grid-template-columns: 264px minmax(0, 1fr) 338px;
+    }
+
+    /* ================= LEFT INSTRUMENT RAIL ================= */
+    .sidebar {
+      background: var(--bg-elev);
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 0;
+      z-index: 20;
+    }
+
+    .brand-bar {
+      padding: 18px 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      top: -2px;
+      right: -2px;
+      box-shadow: 0 0 0 2px var(--bg-elev);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .new-chat-btn {
+      margin: 4px 14px 14px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .new-chat-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .new-chat-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+    }
+
+    .rail-label {
+      padding: 0 18px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-3);
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px 8px 13px;
+      border-radius: var(--r-sm);
+      color: var(--ink-2);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .history-item:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .history-item.active {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .history-item.active::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 7px;
+      bottom: 7px;
+      width: 2.5px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .history-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .history-del {
+      opacity: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: all 0.12s ease;
+    }
+
+    .history-item:hover .history-del { opacity: 1; }
+    .history-del:hover { background: var(--bg-hover); color: var(--danger); }
+
+    /* Hardware Pulse Card (Bottom Left) */
+    .hw-card {
+      margin: 10px 14px 14px;
+      padding: 13px 14px;
+      border-radius: var(--r-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hw-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px var(--mint-soft);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .hw-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      color: var(--mint);
+    }
+
+    .hw-grid {
+      display: grid;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .hw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hw-row strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .meter-track {
+      margin-top: 9px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--hairline-strong);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 12%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--mint), var(--accent));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ================= MAIN STUDIO WORKSPACE ================= */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 0;
+      position: relative;
+    }
+
+    .topbar {
+      height: 58px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ckpt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-xs);
+      max-width: 100%;
+    }
+
+    .model-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      border: none;
+      background-color: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding-right: 18px;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238A867C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: right 2px center;
+      background-size: 10px 6px;
+      background-repeat: no-repeat;
+      max-width: 245px;
+      text-overflow: ellipsis;
+    }
+
+    .model-select option {
+      background: var(--bg-elev);
+      color: var(--ink);
+    }
+
+    /* 14-Layer Delta-Tape Waveform */
+    .tape-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 16px;
+      padding-left: 8px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .tape-wave span {
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ink-3);
+      opacity: 0.45;
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+
+    .tape-wave.active span {
+      background: var(--accent);
+      opacity: 1;
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+
+    .tape-wave.active span:nth-child(2n) { animation-delay: 0.12s; }
+    .tape-wave.active span:nth-child(3n) { animation-delay: 0.25s; }
+    .tape-wave.active span:nth-child(5n) { animation-delay: 0.38s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 4px; opacity: 0.45; }
+      50% { height: 15px; opacity: 1; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .vram-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--mint);
+      background: var(--mint-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .top-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .top-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+    .top-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* ================= CHAT STREAM & EDITORIAL HERO ================= */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px 36px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-column {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Bespoke Editorial Empty Stage */
+    .empty-stage {
+      padding: 46px 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-ring);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 660px;
+    }
+
+    .hero-headline em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .spec-pill {
+      padding: 5px 11px;
+      border-radius: var(--r-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-pill b { color: var(--ink); font-weight: 600; }
+
+    .starter-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .starter-card {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--r-lg);
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .starter-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .starter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .starter-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .starter-arrow {
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .starter-card:hover .starter-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .starter-text {
+      color: var(--ink);
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+
+    /* ================= MESSAGE ROWS ================= */
+    .msg-row {
+      display: flex;
+      gap: 14px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .msg-row.user { justify-content: flex-end; }
+
+    .user-bubble {
+      max-width: 78%;
+      padding: 11px 16px;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--user-bg);
+      color: var(--user-ink);
+      font-size: 14.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .user-bubble code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .assistant-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline-strong);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .assistant-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .assistant-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .assistant-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent);
+    }
+
+    .pill.mint {
+      background: var(--mint-soft);
+      border-color: transparent;
+      color: var(--mint);
+    }
+
+    .pill.gold {
+      background: var(--gold-soft);
+      border-color: transparent;
+      color: var(--gold);
+    }
+
+    .answer-prose {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.78;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .answer-prose + .code-card,
+    .code-card + .answer-prose,
+    .code-card + .code-card {
+      margin-top: 12px;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      color: var(--accent);
+    }
+
+    /* ================= IDE CODE BLOCKS (PYTHON / RUST) ================= */
+    .code-card {
+      margin: 4px 0;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--code-border);
+      background: var(--code-bg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--code-head);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9CA3B5;
+    }
+
+    .code-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .code-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .code-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-block;
+    }
+
+    .code-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #F2EFE9;
+      letter-spacing: 0.02em;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .lang-dot.python { background: linear-gradient(135deg, #4B8BBE 50%, #FFD43B 50%); }
+    .lang-dot.rust { background: #F06449; }
+    .lang-dot.plain { background: #8A8F9E; }
+
+    .code-line-count {
+      font-size: 11px;
+      color: #6B7280;
+    }
+
+    .code-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #D1D5DB;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .code-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .code-copy-btn.copied {
+      background: rgba(45, 212, 168, 0.18);
+      border-color: rgba(45, 212, 168, 0.45);
+      color: #2DD4A8;
+      font-weight: 600;
+    }
+
+    .code-body {
+      margin: 0;
+      padding: 13px 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.66;
+      color: var(--code-ink);
+      tab-size: 4;
+    }
+
+    .code-line {
+      display: flex;
+      padding: 0 16px 0 0;
+      min-height: 1.66em;
+    }
+
+    .code-line:hover { background: var(--code-line-hover); }
+
+    .code-ln {
+      width: 44px;
+      padding-right: 14px;
+      text-align: right;
+      color: var(--code-ln);
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .code-src {
+      white-space: pre;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-ty { color: var(--tok-ty); font-weight: 500; }
+    .tok-fn { color: var(--tok-fn); font-weight: 600; }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cm { color: var(--tok-cm); font-style: italic; }
+    .tok-op { color: var(--tok-op); }
+    .tok-mac { color: var(--tok-mac); font-weight: 600; }
+    .tok-dec { color: var(--tok-dec); }
+    .tok-const { color: var(--tok-const); font-weight: 600; }
+    .tok-life { color: var(--tok-life); font-style: italic; }
+
+    /* Reasoning CoT & MCTS */
+    .cot-capsule {
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--r-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .cot-summary {
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      user-select: none;
+    }
+
+    .cot-content {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+    }
+
+    .mcts-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .mcts-header {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mcts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .mcts-cell {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+    }
+
+    .mcts-cell.winner {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .answer-final-card {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-ring);
+    }
+
+    .answer-final-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .answer-final-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent); }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 7px;
+      height: 15px;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      border-radius: 1.5px;
+      animation: blink 0.85s steps(2) infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .assistant-footer {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+    }
+
+    .holo-crystallizing {
+      animation: holoFocus 0.18s ease-out;
+    }
+
+    @keyframes holoFocus {
+      0% { filter: blur(1.4px); opacity: 0.72; }
+      100% { filter: blur(0); opacity: 1; }
+    }
+
+    .world-trace-bar {
+      margin-top: 6px;
+      margin-bottom: 6px;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      color: var(--ink-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 7px;
+      border-radius: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .ghost-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+
+    /* ================= FLOATING SCULPTURAL COMPOSER ================= */
+    .composer-dock {
+      padding: 8px 24px 18px;
+      background: linear-gradient(to top, var(--bg) 76%, transparent);
+      flex-shrink: 0;
+    }
+
+    .composer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .composer-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-float);
+      padding: 12px 14px 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .composer-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-float);
+    }
+
+    .composer-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .composer-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.8px;
+      line-height: 1.55;
+      max-height: 168px;
+      min-height: 28px;
+      padding: 3px 4px;
+    }
+
+    .composer-input::placeholder { color: var(--ink-3); }
+
+    .send-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .send-btn:hover { background: var(--accent); color: #FFFFFF; transform: translateY(-1px); }
+    .send-btn.stop { background: var(--danger); color: #FFFFFF; }
+
+    .composer-controls {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-btn:hover { color: var(--ink); background: var(--bg-subtle); }
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .temp-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .temp-control strong { color: var(--ink); }
+    .temp-control input[type="range"] {
+      width: 72px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .composer-foot {
+      margin-top: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= RIGHT LABORATORY TELEMETRY DRAWER ================= */
+    .inspector {
+      background: var(--bg-elev);
+      border-left: 1px solid var(--hairline);
+      height: 100vh;
+      overflow-y: auto;
+      padding: 18px 16px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-shell.inspector-open .inspector { display: flex; }
+
+    .insp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .insp-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .insp-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 13px;
+    }
+
+    .insp-card h3 {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 3px 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+    }
+
+    .kv-row span { white-space: nowrap; flex-shrink: 0; }
+    .kv-row strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .algo-preview {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.5;
+      max-height: 130px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .macro-item {
+      padding: 7px 9px;
+      border-radius: var(--r-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .macro-head {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .macro-desc { color: var(--ink-2); line-height: 1.45; word-break: break-word; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1280px) {
+      .app-shell.inspector-open { grid-template-columns: 264px minmax(0, 1fr); }
+      .inspector {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 338px;
+        z-index: 30;
+        box-shadow: var(--shadow-float);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .app-shell, .app-shell.inspector-open { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 264px;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-float);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .vram-chip { display: none; }
+      .starter-grid { grid-template-columns: 1fr; }
+      .mcts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- LEFT RAIL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-bar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M13 13h7l3 3v17a9 9 0 0 0 18 0V16l3-3h7v20a19 19 0 0 1-38 0V13z" fill="currentColor"/>
+              <polygon points="32,19 23.5,35 32,30.5" fill="#FF835E"/>
+              <polygon points="32,19 40.5,35 32,30.5" fill="#F06449"/>
+              <polygon points="23.5,35 40.5,35 32,30.5" fill="#C9351A"/>
+              <path d="M24 39.5a9.5 9.5 0 0 0 16 0" stroke="#2DD4A8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Useful AI <span class="brand-tag" id="brandTag">DEV O1</span></div>
+            <div class="brand-sub">300.39B HTBA · 2:4 Asym · V3 CoT</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <span class="new-chat-left">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+          新建对话
+        </span>
+        <span class="kbd-chip">N</span>
+      </button>
+
+      <div class="rail-label">Conversations</div>
+      <div class="history-list" id="historyList"></div>
+
+      <div class="hw-card">
+        <div class="hw-head">
+          <span class="hw-live"><span class="pulse-dot"></span>CUDA Native</span>
+          <span class="hw-badge" id="gpuDigitBadge">WLT 就绪</span>
+        </div>
+        <div class="hw-grid">
+          <div class="hw-row"><span>总参 / 激活</span><strong id="gpuParams">--</strong></div>
+          <div class="hw-row"><span>稀疏记忆库</span><strong id="gpuBanks">--</strong></div>
+          <div class="hw-row"><span>引擎显存</span><strong id="gpuVram">--</strong></div>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="gpuVramFill"></div></div>
+      </div>
+    </aside>
+
+    <!-- MAIN STUDIO WORKSPACE -->
+    <main class="main-pane">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="展开侧栏">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+          </button>
+          <div class="ckpt-pill">
+            <select class="model-select" id="modelSelect" title="热切换本地 Useful 检查点"></select>
+            <div class="tape-wave" id="tapePulse" title="14 层 Delta-Tape 线性状态实时脉动">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="vram-chip" id="topVramChip">0.99 GB VRAM</span>
+          <button class="top-btn" id="themeBtn" type="button">浅色</button>
+          <button class="top-btn" id="inspectorBtn" type="button">实验室遥测</button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="chat-column" id="chatColumn"></div>
+      </section>
+
+      <footer class="composer-dock">
+        <div class="composer-inner">
+          <div class="composer-card">
+            <div class="composer-input-row">
+              <textarea
+                id="promptInput"
+                class="composer-input"
+                rows="1"
+                placeholder="输入问题，或让 Useful 编写 Python / Rust 函数、直读 GitHub 源码链接…"
+              ></textarea>
+              <button id="sendBtn" class="send-btn" type="button">发送 ↗</button>
+            </div>
+            <div class="composer-controls">
+              <div class="mode-pills" id="modePills" role="tablist">
+                <button class="mode-btn active" data-mode="cortex" type="button">🧠 DEV O1 · 300B V3 思维链 &amp; Agent</button>
+                <button class="mode-btn" data-mode="wlt" type="button">WLT 波前</button>
+                <button class="mode-btn" data-mode="qa" type="button">标准流式</button>
+                <button class="mode-btn" data-mode="reason" type="button">深度推理</button>
+                <button class="mode-btn" data-mode="mcts" type="button">8路 MCTS</button>
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:10px;">
+                <button id="quizRandomBtn" class="mode-btn" style="border-color:var(--hairline-strong);color:var(--mint);" type="button" title="从 20,000 题库随机抽取 1 题实机测试">🎲 20k题库抽题</button>
+                <label class="temp-control" title="温度 0.0 最稳健确定，0.2-0.6 更具发散探索性">
+                  <span>TEMP <strong id="tempVal">0.0</strong></span>
+                  <input id="tempRange" type="range" min="0" max="0.9" step="0.1" value="0" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="composer-foot">
+            USEFUL AI PREVIEW DEV O1 · ZERO TRANSFORMER · 300.39B HTBA (~71.5 GB) · 2:4 ASYMMETRIC I/O (OUT=2×IN) · &lt;4 GB VRAM
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- RIGHT TELEMETRY LABORATORY -->
+    <aside class="inspector" id="inspector">
+      <div class="insp-head">
+        <span class="insp-title">Useful O1 实验室实时遥测</span>
+        <button class="ghost-btn" id="closeInspectorBtn" type="button">关闭</button>
+      </div>
+
+      <div class="insp-card">
+        <h3>00 · Useful AI Preview DEV O1 (300.39B HTBA)</h3>
+        <div class="kv-row"><span>零 Token 全息成念</span><strong id="inspPrevSpeed">--</strong></div>
+        <div class="kv-row"><span>300B 显存 / 硬盘体积</span><strong id="inspPrevVram">--</strong></div>
+        <div class="kv-row"><span>非对称激活 (输出=2×输入)</span><strong id="inspAsymRatio">2:4 (2.00× Out/In)</strong></div>
+        <div class="kv-row"><span>Post-HTBA 真实 CE Loss</span><strong id="inspPrevLoss">--</strong></div>
+        <div class="kv-row"><span>650B±50 K-Sieve v2 + 51K GitHub</span><strong id="inspSuperCorpus">--</strong></div>
+        <div class="kv-row"><span>V3 思维链 / 防乱码免疫</span><strong id="inspAgiCeilings">FEP-Tree · 0% Garble</strong></div>
+        <div class="kv-row"><span>O1 深度推理 &amp; Agent 评测</span><strong id="inspAgiEval">--</strong></div>
+        <div class="kv-row"><span>20分钟锻造 / B-Syn/s</span><strong id="inspPrevTrain">--</strong></div>
+        <div class="kv-row"><span>基础数学实测 (三语)</span><strong id="inspPrevMath">--</strong></div>
+        <div class="kv-row"><span>世界知识实测 (三语)</span><strong id="inspPrevWorld">--</strong></div>
+        <div class="kv-row"><span>简/繁/英 零干扰纯度</span><strong id="inspPrevTri">--</strong></div>
+        <div class="kv-row"><span>20,000题库随机千题考</span><strong id="inspQuiz1000">--</strong></div>
+        <div class="kv-row"><span>AA-Frontier-420 (含高数)</span><strong id="inspAaIndex">--</strong></div>
+        <div class="kv-row"><span>终身世界概念图谱节点</span><strong id="inspPrevGraph">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>00A · O1-MetaLab 自主发明学习方法</h3>
+        <div class="kv-row"><span>达尔文胜出方法</span><strong id="inspMetaWin">--</strong></div>
+        <div class="kv-row"><span>通过哥德尔门 / 代数</span><strong id="inspMetaCommits">--</strong></div>
+        <div class="kv-row"><span>诊断竞技场 CE 降幅</span><strong id="inspMetaCe">--</strong></div>
+        <div class="kv-row"><span>诊断准确率演化</span><strong id="inspMetaAcc">--</strong></div>
+        <div class="kv-row"><span>零遗忘 / 零乱码 / 零泄露</span><strong id="inspMetaSafe">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>00B · UseQ-ExoRSI V1.1 真外源正交自递归</h3>
+        <div class="kv-row"><span>自主链图发现新知</span><strong id="inspExoLearned">--</strong></div>
+        <div class="kv-row"><span>净增外源香农信息量</span><strong id="inspExoBits">--</strong></div>
+        <div class="kv-row"><span>累积脱网盲测 / 改写</span><strong id="inspExoOffline">--</strong></div>
+        <div class="kv-row"><span>正交塑料柱 / 跨代技能复用</span><strong id="inspExoSkills">--</strong></div>
+        <div class="kv-row"><span>旧锚点 / 跨代零遗忘</span><strong id="inspExoAnchor">--</strong></div>
+        <div class="kv-row"><span>元效率 η(t) 演化轨迹</span><strong id="inspExoEta">--</strong></div>
+        <div class="kv-row"><span>严格三元哥德尔门</span><strong id="inspExoGate">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>01 · UseQ-Kolmogorov 5.33B &amp; 500-Exam</h3>
+        <div class="kv-row"><span>十分钟完全态锻造</span><strong id="inspKolmoTrain">--</strong></div>
+        <div class="kv-row"><span>ABC 二阶 Cholesky</span><strong id="inspKolmoAbc">--</strong></div>
+        <div class="kv-row"><span>Pointer-Tape / 外带</span><strong id="inspKolmoPtrWt">--</strong></div>
+        <div class="kv-row"><span>百轮六机自递归</span><strong id="inspKolmoRec">--</strong></div>
+        <div class="kv-row"><span>500 题大考总成绩</span><strong id="inspGrand500">--</strong></div>
+        <div class="meter-track" style="margin:6px 0 8px;"><div class="meter-fill" id="inspGrand500Bar" style="width:0%;"></div></div>
+        <div class="kv-row"><span>Python / Rust 实机编译</span><strong id="inspGrand500Code">--</strong></div>
+        <div class="kv-row"><span>排错 / 外带百科 / 数学 / 自省</span><strong id="inspGrand500Rest">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>01 · Delta-Tape Core</h3>
+        <div class="kv-row"><span>状态机内核</span><strong>Warp DH=32</strong></div>
+        <div class="kv-row"><span>注意力 / KV-Cache</span><strong>Zero (O(1))</strong></div>
+        <div class="kv-row"><span>总参 / 激活参</span><strong id="inspParams">--</strong></div>
+        <div class="kv-row"><span>拓扑维度</span><strong id="inspShape">--</strong></div>
+        <div class="kv-row"><span>解码模式</span><strong id="inspDigit">--</strong></div>
+        <div class="kv-row"><span>显存占用</span><strong id="inspVram">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>02 · AutoAlgo &amp; 1000+ LOC Build</h3>
+        <div class="kv-row"><span>自创学习算法</span><strong id="inspAutoAlgo">--</strong></div>
+        <div class="kv-row"><span>同起点 A/B 实测</span><strong id="inspAutoAlgoScore">--</strong></div>
+        <div class="kv-row"><span>千行程序总行数</span><strong id="inspMegaLines">--</strong></div>
+        <div class="kv-row"><span>自主编写函数</span><strong id="inspMegaFuncs">--</strong></div>
+        <div class="kv-row"><span>实机执行校验</span><strong id="inspMegaExec">--</strong></div>
+        <pre class="algo-preview" id="inspAlgoCode" style="display:none;"></pre>
+      </div>
+
+      <div class="insp-card">
+        <h3>03 · DeepSeek-V4.1-Flash Pursuit</h3>
+        <div class="kv-row"><span>综合分 / 标杆</span><strong id="inspV41Comp">--</strong></div>
+        <div class="meter-track" style="margin:6px 0 8px;"><div class="meter-fill" id="inspV41Bar" style="width:0%;"></div></div>
+        <div class="kv-row"><span>追赶比例 / 显存智商</span><strong id="inspV41Pct">--</strong></div>
+        <div class="kv-row"><span>自我认知 / 防塌缩</span><strong id="inspV41Self">--</strong></div>
+        <div class="kv-row"><span>MMLU-CN (74.1%)</span><strong id="inspV41Mmlu">--</strong></div>
+        <div class="kv-row"><span>HumanEval (79.4%)</span><strong id="inspV41Code">--</strong></div>
+        <div class="kv-row"><span>DGM 沙盒 (48.9%)</span><strong id="inspV41Dgm">--</strong></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>04 · Swarm &amp; DGM Sandbox</h3>
+        <div class="kv-row"><span>旧版元策略</span><strong id="inspMetaGen">--</strong></div>
+        <div class="kv-row"><span>学习率 / 聚焦</span><strong id="inspMetaLr">--</strong></div>
+        <div class="kv-row"><span>rustc 实测单测</span><strong id="inspDgmTests">--</strong></div>
+        <div id="inspSwarmList" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="insp-card">
+        <h3>05 · Epistemic &amp; Macros</h3>
+        <div class="kv-row"><span>认知节点 / 未知边界</span><strong><span id="inspNodes">--</span> / <span id="inspHorizons">--</span></strong></div>
+        <div class="kv-row"><span>暴露幻觉 / 宏复用</span><strong><span id="inspIllusions">--</span> / <span id="inspMacrosReuse">--</span></strong></div>
+        <div class="kv-row"><span>归纳定理宏总数</span><strong id="inspMacrosCount">--</strong></div>
+        <div id="inspMacrosList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'useful_ai_studio_chats_v1';
+    const THEME_KEY = 'useful_ai_studio_theme_v2';
+
+    const STARTERS = [
+      {
+        lang: 'plain',
+        label: '300B 零乱码 · 世界文化深度解析',
+        mode: 'cortex',
+        text: '什么是基督教？'
+      },
+      {
+        lang: 'plain',
+        label: 'PC Agent · 实机电脑硬件与磁盘探针',
+        mode: 'cortex',
+        text: '查看我电脑当前的显卡、内存和硬盘状态'
+      },
+      {
+        lang: 'plain',
+        label: 'HigherMath · 高等数学微积分推导',
+        mode: 'cortex',
+        text: '计算定积分 `x^2 * exp(x)` 在区间 [0, 1] 上的精确值。'
+      },
+      {
+        lang: 'python',
+        label: 'Python · 全息编程 + LPES 沙盒验真',
+        mode: 'cortex',
+        text: '写一个你觉得有意思的python程序'
+      }
+    ];
+
+    let chats = loadChats();
+    let currentChatId = chats.length ? chats[0].id : null;
+    let selectedMode = 'cortex';
+    let abortCtrl = null;
+    let isStreaming = false;
+    let statusCache = null;
+    let renderedCodeBlocks = [];
+
+    const el = {
+      appShell: document.getElementById('appShell'),
+      sidebar: document.getElementById('sidebar'),
+      historyList: document.getElementById('historyList'),
+      chatColumn: document.getElementById('chatColumn'),
+      chatScroll: document.getElementById('chatScroll'),
+      promptInput: document.getElementById('promptInput'),
+      sendBtn: document.getElementById('sendBtn'),
+      newChatBtn: document.getElementById('newChatBtn'),
+      modelSelect: document.getElementById('modelSelect'),
+      tapePulse: document.getElementById('tapePulse'),
+      themeBtn: document.getElementById('themeBtn'),
+      inspectorBtn: document.getElementById('inspectorBtn'),
+      closeInspectorBtn: document.getElementById('closeInspectorBtn'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      modePills: document.getElementById('modePills'),
+      tempRange: document.getElementById('tempRange'),
+      tempVal: document.getElementById('tempVal'),
+    };
+
+    function loadChats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+
+    function saveChats() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, 40))); } catch {}
+    }
+
+    function getCurrentChat() {
+      return chats.find(c => c.id === currentChatId) || null;
+    }
+
+    function createChat(firstTitle = '新对话') {
+      const chat = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title: firstTitle.slice(0, 24),
+        messages: [],
+        updatedAt: Date.now()
+      };
+      chats.unshift(chat);
+      currentChatId = chat.id;
+      saveChats();
+      renderHistory();
+      return chat;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // ================= OFFLINE PYTHON & RUST SINGLE-PASS LEXER =================
+    const PY_KEYWORDS = new Set([
+      'def', 'class', 'return', 'if', 'elif', 'else', 'for', 'while', 'in', 'not',
+      'and', 'or', 'is', 'import', 'from', 'as', 'pass', 'break', 'continue', 'try',
+      'except', 'finally', 'raise', 'with', 'yield', 'lambda', 'assert', 'del',
+      'global', 'nonlocal', 'async', 'await', 'match', 'case'
+    ]);
+    const PY_CONSTS = new Set(['True', 'False', 'None']);
+    const PY_BUILTINS = new Set([
+      'int', 'float', 'str', 'bool', 'list', 'dict', 'set', 'tuple', 'len', 'range',
+      'sum', 'min', 'max', 'abs', 'sorted', 'enumerate', 'zip', 'map', 'filter',
+      'any', 'all', 'isinstance', 'print', 'round', 'chr', 'ord', 'reversed', 'self',
+      'type', 'open', 'super', 'ValueError', 'TypeError', 'KeyError', 'IndexError'
+    ]);
+
+    const RS_KEYWORDS = new Set([
+      'fn', 'let', 'mut', 'pub', 'struct', 'enum', 'impl', 'trait', 'for', 'in',
+      'while', 'loop', 'if', 'else', 'match', 'return', 'break', 'continue', 'use',
+      'mod', 'crate', 'super', 'where', 'type', 'const', 'static', 'unsafe', 'async',
+      'await', 'move', 'ref', 'as', 'dyn', 'extern'
+    ]);
+    const RS_CONSTS = new Set(['true', 'false', 'self', 'Self']);
+    const RS_TYPES = new Set([
+      'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16', 'u32', 'u64', 'u128',
+      'usize', 'f32', 'f64', 'bool', 'char', 'str', 'String', 'Vec', 'Option',
+      'Result', 'Some', 'None', 'Ok', 'Err', 'HashMap', 'HashSet', 'Box', 'Arc', 'Rc'
+    ]);
+
+    function normalizeCodeLang(tag) {
+      const t = String(tag || '').trim().toLowerCase();
+      if (t === 'py' || t === 'python' || t === 'python3') return 'python';
+      if (t === 'rs' || t === 'rust') return 'rust';
+      return t || 'plain';
+    }
+
+    function detectRawCodeLang(text) {
+      const s = String(text || '').trim();
+      if (!s) return null;
+      const head = s.split('\n')[0].trim();
+      if (
+        /^(pub\s+)?(async\s+)?fn\s+[A-Za-z_]\w*\s*\(/.test(head) ||
+        /^(pub\s+)?(struct|enum|trait|impl|mod|use\s+std::|macro_rules!)\b/.test(head) ||
+        /^#\[/.test(head) ||
+        /^let\s+(mut\s+)?[A-Za-z_]\w*/.test(head) ||
+        (/\bfn\s+[A-Za-z_]\w*\s*\(/.test(s) && /->\s*(&?str|i\d+|u\d+|f\d+|usize|isize|bool|String|Vec<|Option<|Result<)/.test(s)) ||
+        (/\b(println!|assert_eq!|vec!)\s*\(/.test(s) && /[{}]/.test(s))
+      ) return 'rust';
+      if (
+        /^(async\s+)?def\s+[A-Za-z_]\w*\s*\(/.test(head) ||
+        /^class\s+[A-Za-z_]\w*/.test(head) ||
+        /^(from\s+[A-Za-z_][\w.]*\s+import|import\s+[A-Za-z_])/.test(head) ||
+        /^def\s+[A-Za-z_]\w*\s*\([^)]*\)\s*:/.test(s) ||
+        (/^#/.test(head) && /\b(for\s+\w+\s+in\s+range\(|print\(|lambda\s+)/.test(s))
+      ) return 'python';
+      return null;
+    }
+
+    function pushStyledToken(lineBuf, cls, rawText) {
+      const parts = rawText.split('\n');
+      for (let p = 0; p < parts.length; p++) {
+        if (p > 0) lineBuf.push('');
+        if (parts[p].length > 0) {
+          const esc = escapeHtml(parts[p]);
+          lineBuf[lineBuf.length - 1] += cls ? `<span class="${cls}">${esc}</span>` : esc;
+        }
+      }
+    }
+
+    function highlightPythonLines(code) {
+      const lines = [''];
+      const n = code.length;
+      let i = 0;
+      let expectDefName = false;
+      while (i < n) {
+        const ch = code[i];
+        if (ch === '\n') { lines.push(''); expectDefName = false; i++; continue; }
+        if (ch === '#') {
+          let j = i;
+          while (j < n && code[j] !== '\n') j++;
+          pushStyledToken(lines, 'tok-cm', code.slice(i, j));
+          i = j; continue;
+        }
+        if (ch === '@' && (i === 0 || /\s/.test(code[i - 1]))) {
+          let j = i + 1;
+          while (j < n && /[A-Za-z0-9_.]/.test(code[j])) j++;
+          if (j > i + 1) { pushStyledToken(lines, 'tok-dec', code.slice(i, j)); i = j; continue; }
+        }
+        let strPrefixLen = 0;
+        if (/[fFrRbBuU]/.test(ch)) {
+          if (i + 1 < n && (code[i + 1] === '"' || code[i + 1] === "'")) strPrefixLen = 1;
+          else if (i + 2 < n && /[fFrRbBuU]/.test(code[i + 1]) && (code[i + 2] === '"' || code[i + 2] === "'")) strPrefixLen = 2;
+        }
+        if (ch === '"' || ch === "'" || strPrefixLen > 0) {
+          const qStart = i + strPrefixLen;
+          const q = code[qStart];
+          const isTriple = code.slice(qStart, qStart + 3) === q + q + q;
+          let j = qStart + (isTriple ? 3 : 1);
+          while (j < n) {
+            if (isTriple) {
+              if (code.slice(j, j + 3) === q + q + q) { j += 3; break; }
+              if (code[j] === '\\' && j + 1 < n) { j += 2; continue; }
+              j++;
+            } else {
+              if (code[j] === '\\' && j + 1 < n) { j += 2; continue; }
+              if (code[j] === q) { j++; break; }
+              if (code[j] === '\n') break;
+              j++;
+            }
+          }
+          pushStyledToken(lines, 'tok-str', code.slice(i, j));
+          i = j; continue;
+        }
+        if (/[0-9]/.test(ch) || (ch === '.' && i + 1 < n && /[0-9]/.test(code[i + 1]))) {
+          let j = i;
+          if (ch === '0' && i + 1 < n && /[xXbBoO]/.test(code[i + 1])) {
+            j += 2; while (j < n && /[0-9a-fA-F_]/.test(code[j])) j++;
+          } else {
+            while (j < n && /[0-9_]/.test(code[j])) j++;
+            if (j < n && code[j] === '.' && (j + 1 >= n || code[j + 1] !== '.')) {
+              j++; while (j < n && /[0-9_]/.test(code[j])) j++;
+            }
+            if (j < n && /[eE]/.test(code[j])) {
+              j++; if (j < n && /[+-]/.test(code[j])) j++;
+              while (j < n && /[0-9_]/.test(code[j])) j++;
+            }
+          }
+          pushStyledToken(lines, 'tok-num', code.slice(i, j));
+          i = j; continue;
+        }
+        if (/[A-Za-z_]/.test(ch)) {
+          let j = i + 1;
+          while (j < n && /[A-Za-z0-9_]/.test(code[j])) j++;
+          const word = code.slice(i, j);
+          let cls = '';
+          if (expectDefName) { cls = 'tok-fn'; expectDefName = false; }
+          else if (PY_KEYWORDS.has(word)) { cls = 'tok-kw'; if (word === 'def' || word === 'class') expectDefName = true; }
+          else if (PY_CONSTS.has(word)) cls = 'tok-const';
+          else if (PY_BUILTINS.has(word)) cls = 'tok-ty';
+          else if (j < n && code[j] === '(') cls = 'tok-fn';
+          pushStyledToken(lines, cls, word);
+          i = j; continue;
+        }
+        if (/[+\-*/%=<>!&|^~:]/.test(ch)) {
+          let j = i + 1;
+          if (['->', '==', '!=', '<=', '>=', '+=', '-=', '*=', '/=', '//', '**', ':='].includes(code.slice(i, i + 2))) j = i + 2;
+          pushStyledToken(lines, 'tok-op', code.slice(i, j));
+          i = j; continue;
+        }
+        pushStyledToken(lines, '', ch);
+        i++;
+      }
+      return lines;
+    }
+
+    function highlightRustLines(code) {
+      const lines = [''];
+      const n = code.length;
+      let i = 0;
+      let expectFnName = false;
+      while (i < n) {
+        const ch = code[i];
+        if (ch === '\n') { lines.push(''); i++; continue; }
+        if (ch === '/' && i + 1 < n && code[i + 1] === '/') {
+          let j = i; while (j < n && code[j] !== '\n') j++;
+          pushStyledToken(lines, 'tok-cm', code.slice(i, j));
+          i = j; continue;
+        }
+        if (ch === '/' && i + 1 < n && code[i + 1] === '*') {
+          let j = i + 2;
+          while (j + 1 < n && !(code[j] === '*' && code[j + 1] === '/')) j++;
+          j = Math.min(n, j + 2);
+          pushStyledToken(lines, 'tok-cm', code.slice(i, j));
+          i = j; continue;
+        }
+        if (ch === '#' && i + 1 < n && (code[i + 1] === '[' || (code[i + 1] === '!' && code[i + 2] === '['))) {
+          let j = i + 1, depth = 0;
+          while (j < n) {
+            if (code[j] === '[') depth++;
+            else if (code[j] === ']') { depth--; j++; if (depth <= 0) break; continue; }
+            j++;
+          }
+          pushStyledToken(lines, 'tok-dec', code.slice(i, j));
+          i = j; continue;
+        }
+        if (ch === '"') {
+          let j = i + 1;
+          while (j < n) {
+            if (code[j] === '\\' && j + 1 < n) { j += 2; continue; }
+            if (code[j] === '"') { j++; break; }
+            j++;
+          }
+          pushStyledToken(lines, 'tok-str', code.slice(i, j));
+          i = j; continue;
+        }
+        if (ch === "'") {
+          if (i + 2 < n && code[i + 1] === '\\') {
+            let j = i + 2;
+            while (j < n && code[j] !== "'" && code[j] !== '\n') j++;
+            if (j < n && code[j] === "'") j++;
+            pushStyledToken(lines, 'tok-str', code.slice(i, j));
+            i = j; continue;
+          }
+          if (i + 2 < n && code[i + 2] === "'") {
+            pushStyledToken(lines, 'tok-str', code.slice(i, i + 3));
+            i += 3; continue;
+          }
+          if (i + 1 < n && /[A-Za-z_]/.test(code[i + 1])) {
+            let j = i + 2;
+            while (j < n && /[A-Za-z0-9_]/.test(code[j])) j++;
+            pushStyledToken(lines, 'tok-life', code.slice(i, j));
+            i = j; continue;
+          }
+        }
+        if (/[0-9]/.test(ch)) {
+          let j = i;
+          if (ch === '0' && i + 1 < n && /[xXbBoO]/.test(code[i + 1])) {
+            j += 2; while (j < n && /[0-9a-fA-F_]/.test(code[j])) j++;
+          } else {
+            while (j < n && /[0-9_]/.test(code[j])) j++;
+            if (j < n && code[j] === '.' && (j + 1 < n && /[0-9]/.test(code[j + 1]))) {
+              j++; while (j < n && /[0-9_]/.test(code[j])) j++;
+            }
+            if (j < n && /[eE]/.test(code[j])) {
+              j++; if (j < n && /[+-]/.test(code[j])) j++;
+              while (j < n && /[0-9_]/.test(code[j])) j++;
+            }
+          }
+          if (j < n && /[iuf]/.test(code[j])) {
+            const m = code.slice(j).match(/^(i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)\b/);
+            if (m) j += m[0].length;
+          }
+          pushStyledToken(lines, 'tok-num', code.slice(i, j));
+          i = j; continue;
+        }
+        if (/[A-Za-z_]/.test(ch)) {
+          let j = i + 1;
+          while (j < n && /[A-Za-z0-9_]/.test(code[j])) j++;
+          const word = code.slice(i, j);
+          if (j < n && code[j] === '!' && (j + 1 >= n || code[j + 1] !== '=')) {
+            pushStyledToken(lines, 'tok-mac', word + '!');
+            expectFnName = false;
+            i = j + 1; continue;
+          }
+          let cls = '';
+          if (expectFnName) { cls = 'tok-fn'; expectFnName = false; }
+          else if (RS_KEYWORDS.has(word)) { cls = 'tok-kw'; if (word === 'fn') expectFnName = true; }
+          else if (RS_CONSTS.has(word)) cls = 'tok-const';
+          else if (RS_TYPES.has(word) || /^[A-Z][A-Za-z0-9_]*$/.test(word)) cls = 'tok-ty';
+          else if (j < n && (code[j] === '(' || code.slice(j, j + 3) === '::<')) cls = 'tok-fn';
+          pushStyledToken(lines, cls, word);
+          i = j; continue;
+        }
+        if (/[+\-*/%=<>!&|^~?:.]/.test(ch)) {
+          let j = i + 1;
+          if (code.slice(i, i + 3) === '..=') j = i + 3;
+          else if (['->', '=>', '::', '..', '==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/='].includes(code.slice(i, i + 2))) j = i + 2;
+          pushStyledToken(lines, 'tok-op', code.slice(i, j));
+          i = j; continue;
+        }
+        pushStyledToken(lines, '', ch);
+        i++;
+      }
+      return lines;
+    }
+
+    function renderCodeCardHtml(rawCode, langHint, cursorHtml = '') {
+      const code = String(rawCode || '').replace(/\r\n/g, '\n').replace(/^\n+|\n+$/g, '');
+      let lang = normalizeCodeLang(langHint);
+      if (lang === 'plain') {
+        const auto = detectRawCodeLang(code);
+        if (auto) lang = auto;
+      }
+      const badgeLabel = lang === 'python' ? 'Python' : (lang === 'rust' ? 'Rust' : (lang === 'plain' ? 'Code' : lang.toUpperCase()));
+      const dotCls = (lang === 'python' || lang === 'rust') ? lang : 'plain';
+      const styledLines = lang === 'python'
+        ? highlightPythonLines(code)
+        : (lang === 'rust' ? highlightRustLines(code) : code.split('\n').map(l => escapeHtml(l)));
+      const blockIdx = renderedCodeBlocks.length;
+      renderedCodeBlocks.push(code);
+      const linesHtml = styledLines.map((lnHtml, i) => {
+        const tail = (i === styledLines.length - 1) ? cursorHtml : '';
+        return `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-src">${lnHtml || ' '}${tail}</span></div>`;
+      }).join('');
+      return `
+        <div class="code-card" data-lang="${escapeHtml(lang)}">
+          <div class="code-header">
+            <span class="code-head-left">
+              <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code-lang-badge"><span class="lang-dot ${dotCls}"></span>${escapeHtml(badgeLabel)}</span>
+              <span class="code-line-count">${styledLines.length} 行</span>
+            </span>
+            <button class="code-copy-btn" data-copy-code="${blockIdx}" type="button">复制代码</button>
+          </div>
+          <pre class="code-body"><code>${linesHtml}</code></pre>
+        </div>
+      `;
+    }
+
+    function renderInlineProseHtml(text, cursorHtml = '') {
+      const parts = String(text || '').split(/(`[^`\n]+`)/g);
+      const html = parts.map(part => {
+        if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+          return `<code class="inline-code">${escapeHtml(part.slice(1, -1))}</code>`;
+        }
+        return escapeHtml(part);
+      }).join('');
+      return `<div class="answer-prose">${html}${cursorHtml}</div>`;
+    }
+
+    function renderRichAnswer(raw, streamingCursor = '') {
+      const text = String(raw || '').replace(/\r\n/g, '\n');
+      if (!text.trim()) return `<div class="answer-prose">${streamingCursor}</div>`;
+
+      if (text.includes('```')) {
+        const blocks = [];
+        const fenceRe = /```([A-Za-z0-9_+-]*)[ \t]*\n?([\s\S]*?)(?:```|$)/g;
+        let lastIdx = 0, m;
+        while ((m = fenceRe.exec(text)) !== null) {
+          if (m.index > lastIdx) {
+            const prose = text.slice(lastIdx, m.index).trim();
+            if (prose) blocks.push({ type: 'prose', text: prose });
+          }
+          blocks.push({ type: 'code', lang: m[1] || '', code: m[2] || '' });
+          lastIdx = fenceRe.lastIndex;
+        }
+        if (lastIdx < text.length) {
+          const tail = text.slice(lastIdx).trim();
+          if (tail) blocks.push({ type: 'prose', text: tail });
+        }
+        if (blocks.length > 0) {
+          return blocks.map((b, i) => {
+            const cur = (i === blocks.length - 1) ? streamingCursor : '';
+            return b.type === 'code'
+              ? renderCodeCardHtml(b.code, b.lang, cur)
+              : renderInlineProseHtml(b.text, cur);
+          }).join('');
+        }
+      }
+
+      const directLang = detectRawCodeLang(text);
+      if (directLang) return renderCodeCardHtml(text, directLang, streamingCursor);
+
+      const lines = text.split('\n');
+      const codeStartIdx = lines.findIndex((ln, idx) => idx > 0 && /^(def\s+[A-Za-z_]|async\s+def\s+|class\s+[A-Za-z_]|(pub\s+)?fn\s+[A-Za-z_]|(pub\s+)?struct\s+[A-Za-z_]|impl\s+|use\s+std::)/.test(ln.trim()));
+      if (codeStartIdx > 0) {
+        const leadProse = lines.slice(0, codeStartIdx).join('\n').trim();
+        const codePart = lines.slice(codeStartIdx).join('\n');
+        const subLang = detectRawCodeLang(codePart);
+        if (subLang) {
+          return (leadProse ? renderInlineProseHtml(leadProse, '') : '')
+            + renderCodeCardHtml(codePart, subLang, streamingCursor);
+        }
+      }
+      return renderInlineProseHtml(text, streamingCursor);
+    }
+
+    function splitReasoningAndAnswer(raw, mode) {
+      if (!['reason', 'ponder', 'mcts'].includes(mode)) {
+        return { cot: null, answer: raw, finalVal: null };
+      }
+      const idx = raw.indexOf('答案：') !== -1 ? raw.indexOf('答案：') : raw.indexOf('答案:');
+      if (idx !== -1) {
+        const cot = raw.slice(0, idx).trim();
+        const after = raw.slice(idx).replace(/^答案[：:]\s*/, '').trim().split('\n')[0].trim();
+        return { cot: cot || null, answer: null, finalVal: after || raw };
+      }
+      return { cot: raw, answer: null, finalVal: null };
+    }
+
+    function modeLabel(m) {
+      return {
+        cortex: '🧠 Useful O1 · V3 思维链',
+        wlt: 'WLT 思维波前',
+        auto: '智能自动',
+        qa: '标准流式',
+        reason: '深度推理',
+        ponder: '潜思考 K=1+1',
+        mcts: '8路 MCTS'
+      }[m] || m;
+    }
+
+    function worldRouteBadge(we) {
+      if (!we) return '';
+      const map = {
+        USEFULAGI_HSRC_NEURAL: ['🧠 300B 全息神经直出', 'accent'],
+        O1_AGENT_EXEC: ['🖥️ O1 Agent 实机执行', 'mint'],
+        O1_V3_ANTIGARBLE_RECOVERY: ['🛡️ 零乱码拦截 · V3 自主推理', 'gold'],
+        O1_NEPS_CODE: ['⚡ NEPS-O1 沙盒程序综合', 'mint'],
+        O1_EF_MATH: ['∑ EF-Math 精确代数推导', 'mint'],
+        HIGHER_MATH_CAS: ['∫ 高等数学符号推演', 'mint'],
+        O1_CCF_300B: ['◈ CCF-300B 语义证据推理', 'gold'],
+        O1_CSAT_IFEVAL: ['✓ CSAT-O1 严格约束验证', 'mint'],
+        USEFULAGI_LPES_VERIFIED: ['✓ LPES 沙盒实测通过', 'mint'],
+        USEFULAGI_LPES_REPAIRED: ['🔧 OP_TRACE_DEBUG 自修复', 'mint'],
+        SANDBOX_MATH_HEFM: ['✓ 数学沙盒+HEFM 100%', 'mint'],
+        HEFM_MULTI_SYNTHESIS: ['⚡ HEFM 多源证据综合', 'gold'],
+        HEFM_LOCAL_GROUNDED: ['◎ HEFM 证据注入', 'gold'],
+        HEFM_LIVE_WEB_SYNTH: ['🌐 HEFM 联网实证综合', 'gold'],
+        AXIOM_CORTEX: ['⚡ 皮层公理直出', 'accent'],
+        SANDBOX_MATH: ['✓ 数学沙盒 100%', 'mint'],
+        CONCEPT_GRAPH_HIT: ['◈ 概念图谱瞬时回忆', 'mint'],
+        LOCAL_7SITE_FORAGE: ['◎ 7站双语知识带', 'gold'],
+        LIVE_WEB_FORAGE: ['🌐 实时联网查证+固化', 'gold']
+      };
+      const [label, cls] = map[we.route] || [we.route, 'accent'];
+      const langPill = we.script_label ? `<span class="pill mint">${escapeHtml(we.script_label)}</span>` : '';
+      const opPill = we.primary_op_name ? `<span class="pill">${escapeHtml(we.primary_op_name)}</span>` : '';
+      const garblePill = we.garble_intercepted ? `<span class="pill gold">🛡️ 乱码零容忍拦截</span>` : '';
+      return `<span class="pill ${cls}">${label}</span>${garblePill}${opPill}${langPill}`;
+    }
+
+    function renderHistory() {
+      if (!chats.length) {
+        el.historyList.innerHTML = '<div style="padding:10px 12px;color:var(--ink-3);font-size:12px;">暂无历史对话</div>';
+        return;
+      }
+      el.historyList.innerHTML = chats.map(c => `
+        <div class="history-item ${c.id === currentChatId ? 'active' : ''}" data-id="${c.id}">
+          <span class="history-title">${escapeHtml(c.title)}</span>
+          <button class="history-del" data-del="${c.id}" title="删除对话" type="button">×</button>
+        </div>
+      `).join('');
+    }
+
+    function renderMessages() {
+      const chat = getCurrentChat();
+      renderedCodeBlocks = [];
+
+      if (!chat || !chat.messages.length) {
+        const isCx = !!(statusCache && statusCache.is_cortex);
+        const modelName = statusCache ? statusCache.model_file.replace(/\.(cxbf|u2bf)$/, '') : 'connecting...';
+        const isB = statusCache && statusCache.total_params_m >= 1000;
+        const totalM = statusCache ? (isB ? `${(statusCache.total_params_m / 1000).toFixed(2)}B` : `${statusCache.total_params_m}M`) : '300.39B';
+        const activeIn = statusCache && statusCache.active_in_params_m ? `${statusCache.active_in_params_m}M` : '62.9M';
+        const activeOut = statusCache && statusCache.active_out_params_m ? `${statusCache.active_out_params_m}M` : '125.8M';
+        const ioRatio = statusCache && statusCache.asymmetric_io_ratio ? `${statusCache.asymmetric_io_ratio}×` : '2.0×';
+        const vramG = statusCache ? `${statusCache.vram_engine_gb} GB` : '< 3.0 GB';
+        const banks = statusCache ? statusCache.n_banks : 9536;
+        const kicker = isCx
+          ? `USEFUL AI PREVIEW DEV O1 · ${totalM} HTBA (1.58-BIT) · 2:4 ASYMMETRIC I/O (${ioRatio}) · V3 FEP-TREE & AGENT`
+          : `USEFUL-3.0 · ${totalM} DELTA-TAPE NATIVE · ZERO TRANSFORMER`;
+        const headline = isCx
+          ? `三千亿参数，<em>自主思维链</em>与实机智体。`
+          : `本地思维波前，<em>零注意力</em>直出。`;
+        el.chatColumn.innerHTML = `
+          <div class="empty-stage">
+            <span class="hero-kicker">${escapeHtml(kicker)}</span>
+            <h1 class="hero-headline">${headline}</h1>
+            <div class="hero-specs">
+              <span class="spec-pill">权重 <b>${escapeHtml(modelName)}</b></span>
+              <span class="spec-pill">规模 <b>${escapeHtml(totalM)}</b> · 非对称激活 <b>${escapeHtml(activeIn)}→${escapeHtml(activeOut)} (${escapeHtml(ioRatio)})</b></span>
+              <span class="spec-pill">${isCx ? '稀疏皮层柱' : '记忆库'} <b>2:4 / ${banks}</b></span>
+              <span class="spec-pill">引擎显存 <b>${escapeHtml(vramG)}</b></span>
+            </div>
+            <div class="starter-grid">
+              ${STARTERS.map((s, idx) => `
+                <button class="starter-card" data-starter="${idx}" type="button">
+                  <div class="starter-top">
+                    <span class="starter-lang"><span class="lang-dot ${s.lang}"></span>${escapeHtml(s.label)}</span>
+                    <span class="starter-arrow">↗</span>
+                  </div>
+                  <div class="starter-text">${escapeHtml(s.text)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      el.chatColumn.innerHTML = chat.messages.map((m, idx) => {
+        if (m.role === 'user') {
+          const uHtml = String(m.content || '').split(/(`[^`\n]+`)/g).map(p =>
+            (p.length >= 2 && p.startsWith('`') && p.endsWith('`'))
+              ? `<code>${escapeHtml(p.slice(1, -1))}</code>`
+              : escapeHtml(p)
+          ).join('');
+          return `<div class="msg-row user"><div class="user-bubble">${uHtml}</div></div>`;
+        }
+        const split = splitReasoningAndAnswer(m.content || '', m.effectiveMode || 'qa');
+        const streamingCursor = m.streaming ? '<span class="cursor-blink"></span>' : '';
+
+        let mctsHtml = '';
+        if (m.mcts && m.mcts.branches) {
+          mctsHtml = `
+            <div class="mcts-panel">
+              <div class="mcts-header">
+                <span>8 分支 GPU Delta-Tape MCTS 并行共识</span>
+                <span>胜出 #${m.mcts.winner_branch} · ${m.mcts.consensus_votes}/8 (${escapeHtml(m.mcts.consensus_answer)})</span>
+              </div>
+              <div class="mcts-grid">
+                ${m.mcts.branches.map(b => `
+                  <div class="mcts-cell ${b.id === m.mcts.winner_branch ? 'winner' : ''}" title="${escapeHtml(b.preview)}">
+                    <div>#${b.id} T=${b.temp.toFixed(2)}</div>
+                    <div>答: ${escapeHtml(b.answer)}</div>
+                    <div style="opacity:0.7">✓${b.steps_ok} ✗${b.steps_bad}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const ponderPill = m.ponder
+          ? `<span class="pill gold">潜思考 ${m.ponder.ponder_triggers}/${m.ponder.ponder_tokens} (${m.ponder.trigger_pct}%)</span>`
+          : '';
+
+        let bodyHtml = '';
+        const thoughtNodes = (m.worldEngine && Array.isArray(m.worldEngine.thought_nodes)) ? m.worldEngine.thought_nodes : [];
+        if (m.thinkText && m.thinkText.trim().length > 0) {
+          const tc = m.thinkCanvases || (m.stats && m.stats.think_canvases) || 1;
+          const tb = (m.stats && m.stats.think_bytes) || new TextEncoder().encode(m.thinkText).length;
+          const nodeBadges = thoughtNodes.length
+            ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${thoughtNodes.map(n => `<span class="pill ${n.kind === 'garble_intercept' ? 'gold' : (n.kind === 'tool_call' ? 'mint' : '')}" style="font-size:10.5px;">#${n.id} ${escapeHtml(n.kind)}${n.energy_e3 ? ` · E3=${Number(n.energy_e3).toFixed(2)}` : ''}</span>`).join('')}</div>`
+            : '';
+          bodyHtml += `
+            <details class="cot-capsule" open>
+              <summary class="cot-summary">
+                <span>🧠 V3 自主思维链 (FEP-Tree) · ${tc} 画布 · ${tb} 字节${thoughtNodes.length ? ` · ${thoughtNodes.length} 思考节点` : ''}</span>
+                <span>${m.streaming && !m.content ? '自主推演中…' : '展开 / 收起'}</span>
+              </summary>
+              <div class="cot-content">${nodeBadges}${escapeHtml(m.thinkText)}${m.streaming && !m.content ? streamingCursor : ''}</div>
+            </details>
+          `;
+        } else if (split.cot !== null) {
+          bodyHtml += `
+            <details class="cot-capsule" open>
+              <summary class="cot-summary">
+                <span>推理轨迹 · CoT</span>
+                <span>${m.streaming ? '推演中…' : '展开 / 收起'}</span>
+              </summary>
+              <div class="cot-content">${escapeHtml(split.cot)}${!split.finalVal ? streamingCursor : ''}</div>
+            </details>
+          `;
+        }
+        const tools = (Array.isArray(m.agentTools) && m.agentTools.length)
+          ? m.agentTools
+          : ((m.worldEngine && Array.isArray(m.worldEngine.agent_tools)) ? m.worldEngine.agent_tools : []);
+        if (tools.length > 0) {
+          bodyHtml += tools.map(t => {
+            const icon = String(t.tool || '').startsWith('web_') ? '🌐' : '🖥️';
+            const isOk = t.status === 'ok' || t.ok === true;
+            const statusTag = isOk ? '✓ OK' : (t.status === 'blocked' ? '🛡 BLOCKED' : '⚠ WARN');
+            const prev = (t.preview || t.output_preview || '').replace(/\s+/g, ' ').slice(0, 140);
+            const sum = t.summary ? ` · ${t.summary}` : '';
+            return `<div class="world-trace-bar" style="flex-direction:column;align-items:flex-start;gap:3px;">
+              <div style="display:flex;justify-content:space-between;width:100%;">
+                <span><b>${icon} Agent Tool: ${escapeHtml(t.tool || '')}</b> (${escapeHtml(t.args || '')})</span>
+                <span>${statusTag} · ${Number(t.elapsed_ms || 0).toFixed(0)}ms</span>
+              </div>
+              ${(prev || sum) ? `<span style="opacity:0.82;font-size:11px;">${escapeHtml(prev)}${escapeHtml(sum)}</span>` : ''}
+            </div>`;
+          }).join('');
+        }
+        if (m.lpes && m.lpes.ran) {
+          const lpLabel = m.lpes.repaired
+            ? '🔧 LPES 沙盒捕获报错并经 OP_TRACE_DEBUG 自动修复通过'
+            : (m.lpes.passed ? '✓ LPES 本地 Python 沙盒实机运行通过' : '⚠ LPES 沙盒检测到执行异常');
+          const lpOut = m.lpes.stdout_preview ? ` · stdout: ${m.lpes.stdout_preview.slice(0, 64)}` : '';
+          bodyHtml += `<div class="world-trace-bar"><span><b>${escapeHtml(lpLabel)}</b>${escapeHtml(lpOut)}</span><span>${escapeHtml(m.lpes.language || 'python')}</span></div>`;
+        }
+        if (split.finalVal !== null) {
+          bodyHtml += `
+            <div class="answer-final-card">
+              <span class="answer-final-label">最终答案</span>
+              <span class="answer-final-val">${escapeHtml(split.finalVal)}${streamingCursor}</span>
+            </div>
+          `;
+        } else if (split.answer !== null) {
+          bodyHtml += renderRichAnswer(split.answer, streamingCursor);
+        }
+
+        const wltNote = (m.stats && m.stats.wlt)
+          ? ` · ${m.stats.wlt.bursts} 波前 (${m.stats.wlt.avg_burst} tok/波前)`
+          : '';
+        let statsStr = '';
+        if (m.stats && m.stats.is_cortex) {
+          const e0 = Array.isArray(m.stats.energies) ? Number(m.stats.energies[0]).toFixed(2) : '--';
+          const e3 = Array.isArray(m.stats.energies) ? Number(m.stats.energies[3]).toFixed(2) : '--';
+          const ttcFmt = Number(m.stats.ttc_ms || 0).toFixed(2);
+          const kbFmt = Number(m.stats.kb_per_sec || 0).toFixed(1);
+          const relayInfo = m.stats.is_agi_plan
+            ? ` · ${m.stats.think_canvases || 0}思+${m.stats.answer_canvases || 1}答画布 (${m.stats.answer_chars || 0}字/200K上限)`
+            : '';
+          statsStr = `TTC ${ttcFmt} ms/画布${relayInfo} · ΔE ${e0}→${e3} · ${kbFmt} KB/s · ≈${Math.round(m.stats.eq_tok_per_sec || 0)} eq-tok/s`;
+        } else if (m.stats) {
+          statsStr = `${m.stats.tokens} tok${wltNote} · ${m.stats.elapsed_ms} ms · ${m.stats.tok_per_sec} tok/s`;
+        } else if (m.streaming) {
+          statsStr = m.thinkCanvases
+            ? `Brain-CoT 全息接力显影中 (${m.thinkCanvases} 思 / ${m.answerCanvases || 0} 答画布)…`
+            : '皮层全息思维链显影中…';
+        }
+
+        // Proposal 16: Keep chat bubble clean — internal HEFM/WorldEngine plumbing belongs in Lab Inspector, NOT in chat!
+        let worldTraceHtml = '';
+
+        const holoCls = m.cortexFrame && m.streaming ? ' holo-crystallizing' : '';
+
+        return `
+          <div class="msg-row assistant">
+            <div class="assistant-avatar" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                <path d="M3.5 4.5V11.5C3.5 14.8 6.2 16.5 10 16.5C13.8 16.5 16.5 14.8 16.5 11.5V4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="10" cy="7.5" r="2.1" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="assistant-body${holoCls}">
+              <div class="assistant-head">
+                <span class="assistant-name">UsefulAI</span>
+                <span class="pill accent">${escapeHtml(modeLabel(m.effectiveMode || 'cortex'))}</span>
+                ${worldRouteBadge(m.worldEngine)}
+                ${m.singleDigit ? '<span class="pill mint">0-9 单数字</span>' : ''}
+                ${ponderPill}
+              </div>
+              ${worldTraceHtml}
+              ${mctsHtml}
+              ${bodyHtml}
+              <div class="assistant-footer">
+                <span>${escapeHtml(statsStr)}</span>
+                ${!m.streaming ? `<button class="ghost-btn" data-copy="${idx}" type="button">复制全文</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+    }
+
+    function applyStatus(data) {
+      statusCache = data;
+      const isB = data.total_params_m >= 1000;
+      const totalFmt = isB ? `${(data.total_params_m / 1000).toFixed(2)}B` : `${data.total_params_m}M`;
+      document.getElementById('gpuParams').textContent = `${totalFmt} / ${data.active_params_m}M`;
+      document.getElementById('gpuBanks').textContent = data.is_o1
+        ? `2:4 Asym / ${data.n_banks}`
+        : `Top-2 / ${data.n_banks}`;
+      document.getElementById('gpuVram').textContent = `${data.vram_engine_gb} / ${data.vram_total_gb} GB`;
+      document.getElementById('topVramChip').textContent = `${data.vram_engine_gb} GB VRAM`;
+      const pct = Math.min(100, Math.max(6, (data.vram_used_gb / Math.max(data.vram_total_gb, 1)) * 100));
+      document.getElementById('gpuVramFill').style.width = pct.toFixed(1) + '%';
+      document.getElementById('gpuDigitBadge').textContent = data.is_o1
+        ? '300B HTBA'
+        : (data.is_cortex ? '零 Token 全息' : (data.wlt_active ? 'WLT K=5' : (data.single_digit_active ? '0-9 单数字' : 'BPE')));
+      document.getElementById('brandTag').textContent = data.is_o1
+        ? 'DEV O1'
+        : (data.is_cortex ? 'P14+P15' : (data.wlt_active ? '3.0 WLT' : 'Ω'));
+
+      const asymEl = document.getElementById('inspAsymRatio');
+      if (asymEl && data.active_in_params_m && data.active_out_params_m) {
+        asymEl.textContent = `入 ${data.active_in_params_m}M → 出 ${data.active_out_params_m}M (${data.asymmetric_io_ratio || 2.0}×)`;
+      }
+
+      document.getElementById('inspParams').textContent = `${totalFmt} / ${data.active_params_m}M`;
+      document.getElementById('inspShape').textContent = `L=${data.layers} · D=${data.dim} · E=${data.n_banks}`;
+      document.getElementById('inspDigit').textContent = data.is_cortex
+        ? '零 BPE · HTBA 1.58b · V3 FEP-Tree'
+        : (data.wlt_active ? (data.ptr_active ? 'WLT K=5 + Pointer-Tape' : 'BPE + WLT K=5 波前') : '标准 BPE');
+      document.getElementById('inspVram').textContent = `引擎 ${data.vram_engine_gb} / 总 ${data.vram_used_gb} GB`;
+      document.getElementById('inspPrevGraph').textContent = `${data.world_graph_nodes ?? 0} 个验证概念`;
+
+      if (data.brain && data.brain.preview_010) {
+        const pv = data.brain.preview_010;
+        if (typeof pv.avg_warm_ttc_ms === 'number') {
+          document.getElementById('inspPrevSpeed').textContent = `TTC ${pv.avg_warm_ttc_ms}ms · ≈${Math.round(pv.avg_warm_eq_tok_per_sec)} eq-tok/s`;
+          const diskStr = typeof pv.total_checkpoint_disk_gb === 'number'
+            ? `${pv.total_checkpoint_disk_gb} GB 硬盘`
+            : `${(pv.scale_50b_verified_vram_smi_mb / 1024).toFixed(2)} GB`;
+          document.getElementById('inspPrevVram').textContent = `${(pv.infer_nvidia_smi_mb / 1024).toFixed(2)} GB / ${diskStr}`;
+          const lossEl = document.getElementById('inspPrevLoss');
+          if (lossEl) {
+            const c10 = typeof pv.post_int4_core_10b_ce === 'number' ? `核心 ${pv.post_int4_core_10b_ce}` : '';
+            const r10 = typeof pv.post_int4_von_15b_ce === 'number' ? `全库 ${pv.post_int4_von_15b_ce}` : '';
+            lossEl.textContent = [c10, r10].filter(Boolean).join(' · ') || '--';
+          }
+          document.getElementById('inspPrevTrain').textContent = `${(pv.total_train_s / 60).toFixed(2)}m · ${pv.hyper_abc_b_syn_per_sec} B-Syn/s`;
+          document.getElementById('inspPrevMath').textContent = `${pv.math_correct}/${pv.math_total} (${pv.math_acc_pct}%)`;
+          document.getElementById('inspPrevWorld').textContent = `${pv.world_correct}/${pv.world_total} (${pv.world_acc_pct}%)`;
+          document.getElementById('inspPrevTri').textContent = `${pv.trilingual_pure}/${pv.trilingual_total} (${pv.trilingual_purity_pct}%)`;
+        }
+      }
+      if (data.brain && data.brain.super_corpus) {
+        const sc = data.brain.super_corpus;
+        const scEl = document.getElementById('inspSuperCorpus');
+        const eqB = sc.equivalent_raw_corpus_tokens_b;
+        const ghN = sc.github_real_unique_repos_ingested ?? sc.github_real_repos_harvested;
+        const cnt = sc.compressed_crystal_canvases ?? sc.crystals_count;
+        if (scEl && cnt) {
+          scEl.textContent = eqB
+            ? `${eqB}B 等效 · ${ghN ? `${ghN} 仓库` : ''} (${cnt} 晶体)`
+            : `${cnt} 晶体 · ${sc.avg_shannon_entropy_bits_per_byte} b/B`;
+        }
+      }
+      if (data.brain && data.brain.o1_metalab) {
+        const ml = data.brain.o1_metalab;
+        if (typeof ml.total_generations === 'number') {
+          const wEl = document.getElementById('inspMetaWin');
+          const cEl = document.getElementById('inspMetaCommits');
+          const ceEl = document.getElementById('inspMetaCe');
+          const accEl = document.getElementById('inspMetaAcc');
+          const sEl = document.getElementById('inspMetaSafe');
+          if (wEl) wEl.textContent = ml.winning_recipe_id || '--';
+          if (cEl) cEl.textContent = `${ml.recipes_committed}/${ml.total_generations} STRICT COMMIT`;
+          if (ceEl) ceEl.textContent = `${ml.baseline_ce} → ${ml.final_ce} (-${ml.cumulative_ce_reduction_pct}%)`;
+          if (accEl) accEl.textContent = `${ml.baseline_diag_acc_pct}% → ${ml.final_diag_acc_pct}%`;
+          if (sEl) sEl.textContent = `${ml.zero_forgetting_verified ? '✓零遗忘' : '检查'} · ${ml.final_garble_rate_pct}%乱码 · 防火墙✓`;
+        }
+      }
+      if (data.brain && data.brain.agi_eval) {
+        const ae = data.brain.agi_eval;
+        const aeEl = document.getElementById('inspAgiEval');
+        if (aeEl && typeof ae.cases_passed === 'number') {
+          aeEl.textContent = `${ae.cases_passed}/${ae.cases_total} (${ae.pass_rate_pct}%) · LPES ${ae.lpes_code_passed}/${ae.lpes_code_ran}`;
+        }
+      }
+
+      const ptrLabel = data.ptr_active ? '64KB 激活' : '未加载';
+      const wtLabel = data.world_tape_wiki ? `${Math.round(data.world_tape_wiki / 1000)}k 百科` : '--';
+      document.getElementById('inspKolmoPtrWt').textContent = `${ptrLabel} · ${wtLabel}`;
+
+      if (data.brain && data.brain.quiz_1000) {
+        const qz = data.brain.quiz_1000;
+        if (typeof qz.total_passed === 'number') {
+          document.getElementById('inspQuiz1000').textContent = `${qz.total_passed}/${qz.sampled_questions} (${qz.total_acc_pct}%) · 纯度 ${qz.trilingual_purity_pct}%`;
+        }
+      }
+
+      if (data.brain && data.brain.aa_bench) {
+        const aa = data.brain.aa_bench;
+        const aaEl = document.getElementById('inspAaIndex');
+        if (aaEl && typeof aa.aa_intelligence_index_generative === 'number') {
+          const hm = typeof aa.higher_math_100_pct === 'number' ? ` · 高数 ${aa.higher_math_100_pct}%` : '';
+          const f420 = typeof aa.aa_frontier_420_composite === 'number' ? ` · 420总 ${aa.aa_frontier_420_composite}` : '';
+          aaEl.textContent = `AA ${aa.aa_intelligence_index_generative}/100${hm}${f420}`;
+        }
+      }
+
+      if (data.brain && data.brain.exorsi) {
+        const ex = data.brain.exorsi;
+        if (typeof ex.total_exogenous_concepts_learned === 'number') {
+          const candTot = ex.total_autonomous_candidates_verified_zero_overlap ?? ex.frontier_verified_zero_overlap_in_theta0 ?? ex.total_exogenous_concepts_learned;
+          const cumPct = ex.final_cumulative_offline_learned_pct ?? ex.final_offline_frontier_pct ?? 0;
+          const paraPct = typeof ex.final_paraphrase_offline_pct === 'number' ? ` · 改写 ${ex.final_paraphrase_offline_pct}%` : '';
+          const reuses = ex.total_cross_gen_skill_reuses ?? 0;
+          const poolB = ex.plastic_pool_params_b ?? 2.01;
+          document.getElementById('inspExoLearned').textContent = `${ex.total_exogenous_concepts_learned} 项 (扫描 ${candTot} 零重叠)`;
+          document.getElementById('inspExoBits').textContent = `+${Math.round(ex.total_exogenous_shannon_bits)} exo-bits`;
+          document.getElementById('inspExoOffline').textContent = `${ex.baseline_offline_frontier_pct}% → ${cumPct}%${paraPct}`;
+          document.getElementById('inspExoSkills').textContent = `${poolB}B 池 · ${ex.total_verified_skills_bootstrapped} 技 / 复用 ×${reuses}`;
+          const zf = (ex.zero_forgetting_base_anchors && ex.zero_forgetting_prior_gens) ? '✓ 零遗忘' : '';
+          document.getElementById('inspExoAnchor').textContent = `${ex.baseline_anchor_pct}% → ${ex.final_anchor_pct}% ${zf}`.trim();
+          const etaEl = document.getElementById('inspExoEta');
+          if (etaEl && Array.isArray(ex.meta_efficiency_trajectory)) {
+            etaEl.textContent = ex.meta_efficiency_trajectory.map(v => Number(v).toFixed(1)).join(' → ') + ' b/s';
+          }
+          const commits = Array.isArray(ex.generations) ? ex.generations.filter(g => g.godel_gate_decision === 'COMMIT').length : 0;
+          document.getElementById('inspExoGate').textContent = `${commits}/${ex.total_generations} 轮 STRICT COMMIT`;
+        }
+      }
+
+      if (data.brain) {
+        const kt = data.brain.kolmogorov_train;
+        if (kt && typeof kt.total_train_s === 'number') {
+          document.getElementById('inspKolmoTrain').textContent = `${(kt.total_train_s / 60).toFixed(2)}m · ${(kt.peak_nvidia_smi_mb / 1024).toFixed(2)} GB`;
+          document.getElementById('inspKolmoAbc').textContent = `${kt.phase3_layers_crystallized} 层 · ${kt.phase3_abc_cholesky_s}s`;
+        }
+        const kr = data.brain.kolmogorov_recurse_100;
+        if (kr && typeof kr.total_rounds === 'number') {
+          document.getElementById('inspKolmoRec').textContent = `${kr.num_learners} 机 × ${kr.total_rounds} 轮 (${kr.first_10_rounds_pct}%→${kr.last_10_rounds_pct}%)`;
+        }
+        const g5 = data.brain.grand_500;
+        if (g5 && typeof g5.total_questions === 'number') {
+          document.getElementById('inspGrand500').textContent = `${g5.total_passed}/${g5.total_questions} (${g5.total_pct}%)`;
+          document.getElementById('inspGrand500Bar').style.width = `${Math.min(100, Math.max(2, g5.total_pct || 0)).toFixed(1)}%`;
+          document.getElementById('inspGrand500Code').textContent = `Py ${g5.python_pass}/${g5.python_total} · Rs ${g5.rust_pass}/${g5.rust_total}`;
+          document.getElementById('inspGrand500Rest').textContent = `${g5.debug_trace_pass}/${g5.debug_trace_total} · ${g5.wiki_pass}/${g5.wiki_total} · ${g5.math_logic_pass}/${g5.math_logic_total} · ${g5.self_pass}/${g5.self_total}`;
+        }
+        const ep = data.brain.epistemic || {};
+        const sk = data.brain.skills || {};
+        document.getElementById('inspNodes').textContent = ep.nodes ?? '--';
+        document.getElementById('inspHorizons').textContent = ep.horizons_discovered ?? '--';
+        document.getElementById('inspIllusions').textContent = ep.illusions_exposed ?? '--';
+        document.getElementById('inspMacrosCount').textContent = sk.total_macros ?? '--';
+        document.getElementById('inspMacrosReuse').textContent = sk.total_reuses ?? '--';
+        const listEl = document.getElementById('inspMacrosList');
+        const arr = sk.top_macros || [];
+        listEl.innerHTML = arr.slice(0, 5).map(mc => `
+          <div class="macro-item">
+            <div class="macro-head"><span>${escapeHtml(mc.id)}</span><span>×${mc.uses}</span></div>
+            <div class="macro-desc">${escapeHtml(mc.summary)}</div>
+          </div>
+        `).join('');
+
+        const sb = data.brain.v41_scoreboard;
+        if (sb && typeof sb.composite_pct === 'number') {
+          document.getElementById('inspV41Comp').textContent = `${sb.composite_pct}% / ${sb.v41_flash_bar_pct}%`;
+          const barW = Math.min(100, Math.max(4, sb.pct_of_v41_flash || 0));
+          document.getElementById('inspV41Bar').style.width = barW.toFixed(1) + '%';
+          document.getElementById('inspV41Pct').textContent = `${sb.pct_of_v41_flash}% · ${sb.iq_per_gb_vram} IQ/GB`;
+          document.getElementById('inspV41Self').textContent = `${sb.self_pass}/${sb.self_total} (${sb.self_awareness_pct}%) · 盾 ${sb.anti_pass}/${sb.anti_total}`;
+          document.getElementById('inspV41Mmlu').textContent = `${sb.mmlu_pass}/${sb.mmlu_total} (${sb.mmlu_pro_cn_pct}%)`;
+          document.getElementById('inspV41Code').textContent = `${sb.code_pass}/${sb.code_total} (${sb.humaneval_pct}%)`;
+          document.getElementById('inspV41Dgm').textContent = `${sb.dgm_pass}/${sb.dgm_total} (${sb.dgm_sandbox_pct}%)`;
+        }
+        const mp = data.brain.meta_policy;
+        if (mp && typeof mp.generation === 'number') {
+          document.getElementById('inspMetaGen').textContent = `G${mp.generation} (UL ${mp.ul_weight})`;
+          document.getElementById('inspMetaLr').textContent = `${Number(mp.lr_muon).toFixed(5)} · ${mp.hard_focus}x`;
+        }
+        const dgm = data.brain.dgm_sandbox;
+        if (dgm && typeof dgm.evolved_tests_passed === 'number') {
+          document.getElementById('inspDgmTests').textContent = `${dgm.baseline_tests_passed}/${dgm.total_tests} → ${dgm.evolved_tests_passed}/${dgm.total_tests}`;
+        }
+        const sw = data.brain.swarm;
+        const swEl = document.getElementById('inspSwarmList');
+        if (sw && Array.isArray(sw.workers)) {
+          swEl.innerHTML = sw.workers.map(w => `
+            <div class="macro-item">
+              <div class="macro-head"><span>W${w.worker_id} ${escapeHtml(w.name)} (${escapeHtml(w.bank_range)})</span><span>${w.solo_pass}/${w.solo_total}</span></div>
+              <div class="macro-desc">${escapeHtml(w.specialty)} · Δ${Number(w.delta_mb).toFixed(0)}MB</div>
+            </div>
+          `).join('');
+        }
+        const aa = data.brain.autoalgo_mega;
+        if (aa) {
+          document.getElementById('inspAutoAlgo').textContent = aa.champion_algo_name || '--';
+          document.getElementById('inspAutoAlgoScore').textContent = typeof aa.algo_ab_delta === 'string' ? aa.algo_ab_delta : '--';
+          document.getElementById('inspMegaLines').textContent = aa.total_lines ? `${aa.total_lines} 行 (自写 ${aa.model_authored_lines} 行)` : '--';
+          document.getElementById('inspMegaFuncs').textContent = aa.total_funcs ? `${aa.solved_funcs}/${aa.total_funcs} 函数` : '--';
+          document.getElementById('inspMegaExec').textContent = aa.exec_verified ? `EXIT 0 · ${aa.tests_passed} 断言` : 'PENDING';
+          const codeEl = document.getElementById('inspAlgoCode');
+          if (aa.champion_algo_code) {
+            codeEl.style.display = 'block';
+            codeEl.textContent = aa.champion_algo_code.trim();
+          }
+        }
+      }
+
+      if (Array.isArray(data.checkpoints)) {
+        el.modelSelect.innerHTML = data.checkpoints.map(c => {
+          const shortName = c.file.replace(/^useful_/, '').replace(/\.(cxbf|u2bf)$/, '');
+          const tag = c.is_cortex ? ' [Ω 零Token]' : (c.has_wlt ? ' [WLT]' : (c.is_v7_digit ? ' [v7]' : ''));
+          return `<option value="${escapeHtml(c.file)}" ${c.active ? 'selected' : ''}>${escapeHtml(shortName)}${tag}</option>`;
+        }).join('');
+      }
+
+      if (!getCurrentChat() || !getCurrentChat().messages.length) {
+        renderMessages();
+      }
+    }
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        if (data.ok) applyStatus(data);
+      } catch (e) {
+        console.error('status fetch failed', e);
+      }
+    }
+
+    async function sendPrompt(overrideText = null, overrideMode = null) {
+      if (isStreaming) {
+        if (abortCtrl) abortCtrl.abort();
+        return;
+      }
+      const text = (overrideText !== null ? overrideText : el.promptInput.value).trim();
+      if (!text) return;
+
+      if (overrideMode) {
+        selectedMode = overrideMode;
+        el.modePills.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === selectedMode);
+        });
+      }
+
+      let chat = getCurrentChat();
+      if (!chat) chat = createChat(text);
+      if (chat.messages.length === 0) chat.title = text.slice(0, 24);
+
+      chat.messages.push({ role: 'user', content: text });
+      const assistantMsg = {
+        role: 'assistant',
+        content: '',
+        thinkText: '',
+        thinkCanvases: 0,
+        answerCanvases: 0,
+        hefmCards: [],
+        agentTools: [],
+        lpes: null,
+        effectiveMode: selectedMode,
+        singleDigit: statusCache ? statusCache.single_digit_active : false,
+        streaming: true,
+        stats: null,
+        ponder: null,
+        mcts: null,
+        worldEngine: null,
+        cortexFrame: 0
+      };
+      chat.messages.push(assistantMsg);
+      chat.updatedAt = Date.now();
+      saveChats();
+      renderHistory();
+      renderMessages();
+
+      el.promptInput.value = '';
+      autoResizeInput();
+
+      isStreaming = true;
+      abortCtrl = new AbortController();
+      el.sendBtn.textContent = '停止';
+      el.sendBtn.classList.add('stop');
+      el.tapePulse.classList.add('active');
+
+      const priorHistory = chat.messages
+        .slice(0, -2)
+        .filter(m => m && (m.role === 'user' || m.role === 'assistant') && (m.content || '').trim().length > 0)
+        .slice(-8)
+        .map(m => ({ role: m.role, content: m.content }));
+
+      try {
+        const res = await fetch('/api/chat/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            mode: selectedMode,
+            temperature: parseFloat(el.tempRange.value),
+            max_tokens: 180,
+            history: priorHistory
+          }),
+          signal: abortCtrl.signal
+        });
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\n\n');
+          buffer = frames.pop();
+          for (const frame of frames) {
+            const line = frame.trim();
+            if (!line.startsWith('data:')) continue;
+            try {
+              const ev = JSON.parse(line.slice(5).trim());
+              if (ev.type === 'meta') {
+                assistantMsg.effectiveMode = ev.mode;
+                assistantMsg.singleDigit = !!ev.single_digit;
+              } else if (ev.type === 'world_engine') {
+                assistantMsg.worldEngine = ev;
+                if (typeof ev.graph_total_nodes === 'number') {
+                  const gEl = document.getElementById('inspPrevGraph');
+                  if (gEl) gEl.textContent = `${ev.graph_total_nodes} 个验证概念`;
+                }
+              } else if (ev.type === 'hefm_evidence') {
+                if (!Array.isArray(assistantMsg.hefmCards)) assistantMsg.hefmCards = [];
+                assistantMsg.hefmCards.push(ev);
+              } else if (ev.type === 'agent_tool') {
+                if (!Array.isArray(assistantMsg.agentTools)) assistantMsg.agentTools = [];
+                assistantMsg.agentTools.push(ev);
+              } else if (ev.type === 'think_canvas') {
+                assistantMsg.thinkCanvases = (assistantMsg.thinkCanvases || 0) + 1;
+                assistantMsg.thinkText = (assistantMsg.thinkText || '') + (ev.text || '');
+              } else if (ev.type === 'lpes_verify') {
+                assistantMsg.lpes = ev;
+              } else if (ev.type === 'answer_canvas') {
+                assistantMsg.answerCanvases = (assistantMsg.answerCanvases || 0) + 1;
+                assistantMsg.content = (assistantMsg.content || '') + (ev.text || '');
+              } else if (ev.type === 'cortex_frame') {
+                assistantMsg.cortexFrame = ev.frame;
+                assistantMsg.content = ev.text || '';
+                if (typeof ev.think_text === 'string' && ev.think_text.length > 0) {
+                  assistantMsg.thinkText = ev.think_text;
+                }
+              } else if (ev.type === 'mcts') {
+                assistantMsg.mcts = ev;
+              } else if (ev.type === 'ponder') {
+                assistantMsg.ponder = ev;
+              } else if (ev.type === 'token') {
+                assistantMsg.content += ev.text || '';
+              } else if (ev.type === 'done') {
+                if (ev.is_cortex) {
+                  assistantMsg.stats = {
+                    is_cortex: true,
+                    is_agi_plan: !!ev.is_agi_plan,
+                    ttc_ms: ev.ttc_ms,
+                    total_gpu_ttc_ms: ev.total_gpu_ttc_ms,
+                    output_bytes: ev.output_bytes,
+                    answer_chars: ev.answer_chars,
+                    answer_canvases: ev.answer_canvases,
+                    think_bytes: ev.think_bytes,
+                    think_canvases: ev.think_canvases,
+                    hefm_total_ms: ev.hefm_total_ms,
+                    kb_per_sec: ev.kb_per_sec,
+                    h_bits_per_sec: ev.h_bits_per_sec,
+                    eq_tok_per_sec: ev.eq_tok_per_sec,
+                    energies: ev.energies || []
+                  };
+                } else {
+                  assistantMsg.stats = {
+                    is_cortex: false,
+                    tokens: ev.tokens,
+                    elapsed_ms: ev.elapsed_ms,
+                    tok_per_sec: ev.tok_per_sec,
+                    wlt: ev.wlt || null
+                  };
+                }
+              }
+              renderMessages();
+            } catch {}
+          }
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          assistantMsg.content += `\n[连接失败：请确认本地 useful_web 服务正在运行 — ${err.message}]`;
+        }
+      } finally {
+        assistantMsg.streaming = false;
+        isStreaming = false;
+        abortCtrl = null;
+        el.sendBtn.textContent = '发送 ↗';
+        el.sendBtn.classList.remove('stop');
+        el.tapePulse.classList.remove('active');
+        saveChats();
+        renderMessages();
+      }
+    }
+
+    function autoResizeInput() {
+      el.promptInput.style.height = 'auto';
+      el.promptInput.style.height = Math.min(el.promptInput.scrollHeight, 168) + 'px';
+    }
+
+    el.promptInput.addEventListener('input', autoResizeInput);
+    el.promptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendPrompt();
+      }
+    });
+    el.sendBtn.addEventListener('click', () => sendPrompt());
+
+    const quizRandomBtn = document.getElementById('quizRandomBtn');
+    if (quizRandomBtn) {
+      quizRandomBtn.addEventListener('click', async () => {
+        if (isStreaming) return;
+        quizRandomBtn.disabled = true;
+        try {
+          const r = await fetch('/api/quiz/random');
+          const d = await r.json();
+          if (d.ok && d.item && d.item.question) {
+            sendPrompt(d.item.question, 'cortex');
+          }
+        } finally {
+          quizRandomBtn.disabled = false;
+        }
+      });
+    }
+
+    el.newChatBtn.addEventListener('click', () => {
+      currentChatId = null;
+      renderHistory();
+      renderMessages();
+      el.sidebar.classList.remove('open');
+      el.promptInput.focus();
+    });
+
+    el.modePills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-btn');
+      if (!btn) return;
+      selectedMode = btn.dataset.mode;
+      el.modePills.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+
+    el.tempRange.addEventListener('input', () => {
+      el.tempVal.textContent = parseFloat(el.tempRange.value).toFixed(1);
+    });
+
+    el.historyList.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del]');
+      if (del) {
+        const id = del.dataset.del;
+        chats = chats.filter(c => c.id !== id);
+        if (currentChatId === id) currentChatId = chats[0]?.id || null;
+        saveChats();
+        renderHistory();
+        renderMessages();
+        return;
+      }
+      const item = e.target.closest('.history-item');
+      if (item) {
+        currentChatId = item.dataset.id;
+        renderHistory();
+        renderMessages();
+        el.sidebar.classList.remove('open');
+      }
+    });
+
+    el.chatColumn.addEventListener('click', (e) => {
+      const starter = e.target.closest('[data-starter]');
+      if (starter) {
+        const s = STARTERS[parseInt(starter.dataset.starter, 10)];
+        if (s) sendPrompt(s.text, s.mode);
+        return;
+      }
+      const copyCodeBtn = e.target.closest('[data-copy-code]');
+      if (copyCodeBtn) {
+        const blockIdx = parseInt(copyCodeBtn.dataset.copyCode, 10);
+        const codeText = renderedCodeBlocks[blockIdx];
+        if (typeof codeText === 'string') {
+          navigator.clipboard?.writeText(codeText);
+          copyCodeBtn.textContent = '已复制 ✓';
+          copyCodeBtn.classList.add('copied');
+          setTimeout(() => {
+            copyCodeBtn.textContent = '复制代码';
+            copyCodeBtn.classList.remove('copied');
+          }, 1400);
+        }
+        return;
+      }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const chat = getCurrentChat();
+        const msg = chat?.messages[parseInt(copyBtn.dataset.copy, 10)];
+        if (msg) {
+          navigator.clipboard?.writeText(msg.content);
+          copyBtn.textContent = '已复制 ✓';
+          setTimeout(() => { copyBtn.textContent = '复制全文'; }, 1200);
+        }
+      }
+    });
+
+    el.modelSelect.addEventListener('change', async () => {
+      const file = el.modelSelect.value;
+      if (!file) return;
+      el.modelSelect.disabled = true;
+      try {
+        const res = await fetch('/api/model', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file })
+        });
+        const data = await res.json();
+        if (data.ok) applyStatus(data);
+      } finally {
+        el.modelSelect.disabled = false;
+      }
+    });
+
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      el.themeBtn.textContent = t === 'dark' ? '☀ 浅色' : '☾ 深色';
+      try { localStorage.setItem(THEME_KEY, t); } catch {}
+    }
+    setTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    el.themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme;
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    el.inspectorBtn.addEventListener('click', () => {
+      const open = el.appShell.classList.toggle('inspector-open');
+      el.inspectorBtn.classList.toggle('active', open);
+    });
+    el.closeInspectorBtn.addEventListener('click', () => {
+      el.appShell.classList.remove('inspector-open');
+      el.inspectorBtn.classList.remove('active');
+    });
+    el.mobileMenuBtn.addEventListener('click', () => {
+      el.sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag !== 'textarea' && tag !== 'input' && tag !== 'select') {
+          e.preventDefault();
+          el.newChatBtn.click();
+        }
+      }
+    });
+
+    renderHistory();
+    renderMessages();
+    fetchStatus();
+  </script>
+</body>
+</html>

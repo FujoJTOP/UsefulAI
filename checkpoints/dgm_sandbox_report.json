@@ -1,0 +1,39 @@
+{
+  "baseline_tests_passed": 0,
+  "evolved_tests_passed": 1,
+  "total_tests": 4,
+  "patches": [
+    {
+      "task_id": "DGM_01",
+      "fn_name": "lr_warmup",
+      "passed": false,
+      "rounds_used": 3,
+      "verified_code": "",
+      "compiler_note": "rustc_err: error: unexpected token: `...`\n --> useful_ai/sandbox_dgm\\tmp_p07\\test_DGM_01_p07dgm_0_3_0.rs:5:2\n  |\n5 | 1.."
+    },
+    {
+      "task_id": "DGM_02",
+      "fn_name": "lerp_w",
+      "passed": true,
+      "rounds_used": 1,
+      "verified_code": "pub fn lerp_w(a: f32, b: f32, alpha: f32) -> f32 {\n    (1.0 - alpha) * a + alpha * b\n}",
+      "compiler_note": "rustc --test PASSED"
+    },
+    {
+      "task_id": "DGM_03",
+      "fn_name": "strip_user_tail",
+      "passed": false,
+      "rounds_used": 3,
+      "verified_code": "",
+      "compiler_note": "\nthread 'main' (231756) panicked at useful_ai/sandbox_dgm\\tmp_p07\\test_DGM_03_p07dgm_2_3_0.rs:9:13:\nassertion `left == r"
+    },
+    {
+      "task_id": "DGM_04",
+      "fn_name": "iq_per_gb",
+      "passed": false,
+      "rounds_used": 3,
+      "verified_code": "",
+      "compiler_note": "rustc_err: error: unknown start of token: \\u{3002}\n --> useful_ai/sandbox_dgm\\tmp_p07\\test_DGM_04_p07dgm_3_3_0.rs:2:18\n "
+    }
+  ]
+}

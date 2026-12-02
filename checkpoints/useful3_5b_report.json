@@ -1,0 +1,70 @@
+{
+  "model_name": "useful3_5b.u2bf",
+  "architecture": "Useful-3.0 (5.33B Zero-Transformer: L=20 DH=32 Delta-Tape + 128 Virtualized INT8-SR Sparse Banks + WLT K=5)",
+  "total_params_m": 5332.9,
+  "active_params_m": 361.6,
+  "layers": 20,
+  "dim": 1024,
+  "heads": 32,
+  "d_shared": 2560,
+  "n_banks": 128,
+  "d_bank": 640,
+  "github_repos_harvested": 168,
+  "corpus_code_items": 47393,
+  "corpus_chat_items": 12036,
+  "train_steps": 448,
+  "rl_rounds": 1,
+  "tokens_trained": 2334720,
+  "elapsed_s": 457.6,
+  "final_ce": 0.33031005,
+  "final_wlt_loss": 3.3704586,
+  "engine_train_vram_gb": 3.25,
+  "gpu_train_used_gb": 4.49,
+  "nvidia_smi_train_mb": 3613,
+  "engine_infer_vram_gb": 0.81,
+  "humaneval_pass": 4,
+  "humaneval_total": 8,
+  "humaneval_pct": 50.0,
+  "dgm_pass": 0,
+  "dgm_total": 4,
+  "dgm_pct": 0.0,
+  "self_pass": 6,
+  "self_total": 11,
+  "self_pct": 54.5,
+  "anti_pass": 5,
+  "anti_total": 5,
+  "mmlu_pass": 0,
+  "mmlu_total": 12,
+  "composite_pct": 28.6,
+  "pct_of_v41_flash": 37.1,
+  "intent_probes": [
+    {
+      "name": "Exact User Bug Probe: add_two(10, 9)",
+      "prompt": "用户：请写一个 Python 函数 `add_two(10, 9)`，返回两数之和。\n助手：",
+      "reply": "def add_two(a=10, b=9):\n    return a + b",
+      "passed": true,
+      "note": "python assert PASSED (add_two(10,9)==19 & add_two(3,4)==7)"
+    },
+    {
+      "name": "Exact Python Copy: add_two(a, b)",
+      "prompt": "用户：请写一个 Python 函数 `add_two(a, b)`，返回两数之和。\n助手：",
+      "reply": "def add_two(a, b):\n    return a + b",
+      "passed": true,
+      "note": "python assert PASSED"
+    },
+    {
+      "name": "Exact Rust Copy: fn square(x: i32) -> i32",
+      "prompt": "用户：请写一个 Rust 函数 `fn square(x: i32) -> i32`，返回 x 的平方。\n助手：",
+      "reply": "fn shiftmax(x: i32) -> i32 {\n    x * x\n}",
+      "passed": false,
+      "note": "rustc FAILED"
+    },
+    {
+      "name": "Chinese Identity & Architecture",
+      "prompt": "用户：你是谁？你底层是什么架构？\n助手：",
+      "reply": "我不是传统 Transformer，完全不使用 Softmax 注意力和 KV-Cache；我采用 20 层 Warp-Native DH=32 Delta-Tape 线性状态机 + 128 个虚拟化稀疏记忆库 + WLT 思维波前直出架构。",
+      "passed": false,
+      "note": "weak identity"
+    }
+  ]
+}

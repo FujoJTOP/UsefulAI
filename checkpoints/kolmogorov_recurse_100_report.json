@@ -1,0 +1,1826 @@
+{
+  "model_name": "useful3_5b_kolmogorov.u2bf",
+  "num_learners": 6,
+  "learner_names": [
+    "Python算法与数据结构学习机",
+    "Rust所有权与类型系统学习机",
+    "Pointer-Tape符号拷贝学习机",
+    "GitHub排错与代码追踪学习机",
+    "无限外带百科与数学逻辑学习机",
+    "元自我认知与反幻觉审计机"
+  ],
+  "total_rounds": 100,
+  "total_tasks_attempted": 600,
+  "total_tasks_passed": 424,
+  "first_10_rounds_pct": 53.3,
+  "last_10_rounds_pct": 76.7,
+  "final_elites_bank": 438,
+  "slab_fusions": 4,
+  "peak_nvidia_smi_mb": 3515,
+  "recurse_elapsed_s": 1575.3,
+  "grand_500_passed": 200,
+  "grand_500_total": 500,
+  "grand_500_pct": 40.0,
+  "rounds_history": [
+    {
+      "round": 1,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.23629262,
+      "wlt": 1.4392852,
+      "ptr": 0.3861399,
+      "elites_size": 6,
+      "elapsed_s": 18.2
+    },
+    {
+      "round": 2,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.109541565,
+      "wlt": 0.8957478,
+      "ptr": 0.16076048,
+      "elites_size": 12,
+      "elapsed_s": 33.4
+    },
+    {
+      "round": 3,
+      "passed": 1,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.26945713,
+      "wlt": 1.3631005,
+      "ptr": 0.03118057,
+      "elites_size": 18,
+      "elapsed_s": 52.0
+    },
+    {
+      "round": 4,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.4343004,
+      "wlt": 2.00327,
+      "ptr": 0.078534655,
+      "elites_size": 24,
+      "elapsed_s": 74.7
+    },
+    {
+      "round": 5,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.07669028,
+      "wlt": 1.2446859,
+      "ptr": 0.05763198,
+      "elites_size": 30,
+      "elapsed_s": 98.6
+    },
+    {
+      "round": 6,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "ce": 0.11881922,
+      "wlt": 0.98370415,
+      "ptr": 0.08279519,
+      "elites_size": 36,
+      "elapsed_s": 115.2
+    },
+    {
+      "round": 7,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.10494392,
+      "wlt": 0.67076504,
+      "ptr": 0.0909344,
+      "elites_size": 42,
+      "elapsed_s": 126.0
+    },
+    {
+      "round": 8,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.103601195,
+      "wlt": 1.1905152,
+      "ptr": 0.07698912,
+      "elites_size": 48,
+      "elapsed_s": 137.8
+    },
+    {
+      "round": 9,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.4632139,
+      "wlt": 2.2140965,
+      "ptr": 0.4225828,
+      "elites_size": 54,
+      "elapsed_s": 156.0
+    },
+    {
+      "round": 10,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.03643217,
+      "wlt": 1.2578572,
+      "ptr": 0.2099203,
+      "elites_size": 60,
+      "elapsed_s": 169.8
+    },
+    {
+      "round": 11,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "ce": 0.14018145,
+      "wlt": 0.874959,
+      "ptr": 0.10363152,
+      "elites_size": 66,
+      "elapsed_s": 185.1
+    },
+    {
+      "round": 12,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.10513063,
+      "wlt": 1.0814312,
+      "ptr": 0.06043388,
+      "elites_size": 72,
+      "elapsed_s": 197.1
+    },
+    {
+      "round": 13,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.19568557,
+      "wlt": 0.9316441,
+      "ptr": 0.08280765,
+      "elites_size": 78,
+      "elapsed_s": 211.2
+    },
+    {
+      "round": 14,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.45616823,
+      "wlt": 1.4008865,
+      "ptr": 0.582112,
+      "elites_size": 84,
+      "elapsed_s": 223.0
+    },
+    {
+      "round": 15,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.10536259,
+      "wlt": 1.0447134,
+      "ptr": 0.124808855,
+      "elites_size": 90,
+      "elapsed_s": 233.6
+    },
+    {
+      "round": 16,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.10081734,
+      "wlt": 0.704881,
+      "ptr": 0.029000426,
+      "elites_size": 96,
+      "elapsed_s": 246.3
+    },
+    {
+      "round": 17,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.18712355,
+      "wlt": 1.3627877,
+      "ptr": 0.034798972,
+      "elites_size": 102,
+      "elapsed_s": 263.4
+    },
+    {
+      "round": 18,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.1408618,
+      "wlt": 0.92527956,
+      "ptr": 0.4190458,
+      "elites_size": 108,
+      "elapsed_s": 275.9
+    },
+    {
+      "round": 19,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.13882883,
+      "wlt": 0.9690921,
+      "ptr": 0.097143,
+      "elites_size": 114,
+      "elapsed_s": 286.7
+    },
+    {
+      "round": 20,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.2907481,
+      "wlt": 1.1245377,
+      "ptr": 0.010249353,
+      "elites_size": 120,
+      "elapsed_s": 309.0
+    },
+    {
+      "round": 21,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.12745057,
+      "wlt": 0.90531373,
+      "ptr": 0.4368619,
+      "elites_size": 126,
+      "elapsed_s": 323.7
+    },
+    {
+      "round": 22,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "ce": 0.31864214,
+      "wlt": 1.3183717,
+      "ptr": 0.5480764,
+      "elites_size": 132,
+      "elapsed_s": 333.9
+    },
+    {
+      "round": 23,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.33965293,
+      "wlt": 1.6035612,
+      "ptr": 0.05881993,
+      "elites_size": 138,
+      "elapsed_s": 351.1
+    },
+    {
+      "round": 24,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.17238352,
+      "wlt": 1.3531433,
+      "ptr": 0.1337755,
+      "elites_size": 144,
+      "elapsed_s": 369.5
+    },
+    {
+      "round": 25,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.1690176,
+      "wlt": 0.63518864,
+      "ptr": 0.43807715,
+      "elites_size": 150,
+      "elapsed_s": 394.1
+    },
+    {
+      "round": 26,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "ce": 0.30081218,
+      "wlt": 1.6941688,
+      "ptr": 0.24882649,
+      "elites_size": 156,
+      "elapsed_s": 410.2
+    },
+    {
+      "round": 27,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.46471423,
+      "wlt": 1.3975457,
+      "ptr": 0.011112659,
+      "elites_size": 162,
+      "elapsed_s": 422.9
+    },
+    {
+      "round": 28,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.2650015,
+      "wlt": 0.79439163,
+      "ptr": 0.027768558,
+      "elites_size": 168,
+      "elapsed_s": 441.4
+    },
+    {
+      "round": 29,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.22704066,
+      "wlt": 1.9361739,
+      "ptr": 0.025458919,
+      "elites_size": 174,
+      "elapsed_s": 461.1
+    },
+    {
+      "round": 30,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.23458272,
+      "wlt": 1.3454312,
+      "ptr": 0.24907988,
+      "elites_size": 180,
+      "elapsed_s": 480.4
+    },
+    {
+      "round": 31,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.28492498,
+      "wlt": 1.69298,
+      "ptr": 0.0051752883,
+      "elites_size": 186,
+      "elapsed_s": 493.3
+    },
+    {
+      "round": 32,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.12994118,
+      "wlt": 0.95650005,
+      "ptr": 0.0169083,
+      "elites_size": 192,
+      "elapsed_s": 507.0
+    },
+    {
+      "round": 33,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.3647643,
+      "wlt": 2.1937976,
+      "ptr": 0.29520682,
+      "elites_size": 198,
+      "elapsed_s": 527.0
+    },
+    {
+      "round": 34,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.56048423,
+      "wlt": 2.0237203,
+      "ptr": 0.71610093,
+      "elites_size": 204,
+      "elapsed_s": 536.9
+    },
+    {
+      "round": 35,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.019112306,
+      "wlt": 0.64971817,
+      "ptr": 0.062573045,
+      "elites_size": 210,
+      "elapsed_s": 554.3
+    },
+    {
+      "round": 36,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.118024565,
+      "wlt": 1.15045,
+      "ptr": 0.033646293,
+      "elites_size": 216,
+      "elapsed_s": 566.6
+    },
+    {
+      "round": 37,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.19164437,
+      "wlt": 1.0616505,
+      "ptr": 0.1870896,
+      "elites_size": 222,
+      "elapsed_s": 579.9
+    },
+    {
+      "round": 38,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.11823808,
+      "wlt": 0.6054816,
+      "ptr": 0.030579915,
+      "elites_size": 228,
+      "elapsed_s": 589.9
+    },
+    {
+      "round": 39,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.2990828,
+      "wlt": 1.4662694,
+      "ptr": 0.34669232,
+      "elites_size": 234,
+      "elapsed_s": 601.0
+    },
+    {
+      "round": 40,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.025121402,
+      "wlt": 0.97104895,
+      "ptr": 0.10940696,
+      "elites_size": 240,
+      "elapsed_s": 619.3
+    },
+    {
+      "round": 41,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.13249493,
+      "wlt": 0.94728684,
+      "ptr": 0.018525057,
+      "elites_size": 246,
+      "elapsed_s": 634.8
+    },
+    {
+      "round": 42,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.0843026,
+      "wlt": 0.96430075,
+      "ptr": 0.117002495,
+      "elites_size": 252,
+      "elapsed_s": 645.6
+    },
+    {
+      "round": 43,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.081698455,
+      "wlt": 1.0540876,
+      "ptr": 0.023399042,
+      "elites_size": 258,
+      "elapsed_s": 657.8
+    },
+    {
+      "round": 44,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.47223726,
+      "wlt": 1.3931959,
+      "ptr": 0.23676512,
+      "elites_size": 264,
+      "elapsed_s": 676.6
+    },
+    {
+      "round": 45,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.13873154,
+      "wlt": 1.0652932,
+      "ptr": 0.008083957,
+      "elites_size": 270,
+      "elapsed_s": 695.8
+    },
+    {
+      "round": 46,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.3140793,
+      "wlt": 1.8260562,
+      "ptr": 0.018231427,
+      "elites_size": 276,
+      "elapsed_s": 708.2
+    },
+    {
+      "round": 47,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.035623915,
+      "wlt": 0.57285905,
+      "ptr": 0.072822936,
+      "elites_size": 282,
+      "elapsed_s": 720.0
+    },
+    {
+      "round": 48,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.031644,
+      "wlt": 0.51634496,
+      "ptr": 0.07961259,
+      "elites_size": 288,
+      "elapsed_s": 732.8
+    },
+    {
+      "round": 49,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.003793932,
+      "wlt": 0.62550855,
+      "ptr": 0.010546845,
+      "elites_size": 294,
+      "elapsed_s": 748.0
+    },
+    {
+      "round": 50,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.3056419,
+      "wlt": 1.6719754,
+      "ptr": 0.2526973,
+      "elites_size": 300,
+      "elapsed_s": 769.6
+    },
+    {
+      "round": 51,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.11385369,
+      "wlt": 1.4723947,
+      "ptr": 0.24079388,
+      "elites_size": 306,
+      "elapsed_s": 782.8
+    },
+    {
+      "round": 52,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.07598726,
+      "wlt": 0.8210464,
+      "ptr": 0.07735103,
+      "elites_size": 312,
+      "elapsed_s": 798.0
+    },
+    {
+      "round": 53,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.055115018,
+      "wlt": 0.55494726,
+      "ptr": 0.03300923,
+      "elites_size": 318,
+      "elapsed_s": 818.7
+    },
+    {
+      "round": 54,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.17626,
+      "wlt": 1.5026369,
+      "ptr": 0.042700138,
+      "elites_size": 324,
+      "elapsed_s": 835.4
+    },
+    {
+      "round": 55,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.072871394,
+      "wlt": 0.6677265,
+      "ptr": 0.06709526,
+      "elites_size": 330,
+      "elapsed_s": 847.0
+    },
+    {
+      "round": 56,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.16358973,
+      "wlt": 0.8550509,
+      "ptr": 0.0070819594,
+      "elites_size": 336,
+      "elapsed_s": 859.3
+    },
+    {
+      "round": 57,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.023903718,
+      "wlt": 0.5133731,
+      "ptr": 0.036704324,
+      "elites_size": 342,
+      "elapsed_s": 879.2
+    },
+    {
+      "round": 58,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.17004314,
+      "wlt": 1.1534799,
+      "ptr": 0.14869258,
+      "elites_size": 348,
+      "elapsed_s": 889.3
+    },
+    {
+      "round": 59,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.095255524,
+      "wlt": 0.9814564,
+      "ptr": 0.033466525,
+      "elites_size": 354,
+      "elapsed_s": 902.3
+    },
+    {
+      "round": 60,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.19317114,
+      "wlt": 0.88692117,
+      "ptr": 0.5826112,
+      "elites_size": 360,
+      "elapsed_s": 922.7
+    },
+    {
+      "round": 61,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.033534214,
+      "wlt": 0.52430385,
+      "ptr": 0.020790813,
+      "elites_size": 362,
+      "elapsed_s": 936.9
+    },
+    {
+      "round": 62,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.31657207,
+      "wlt": 1.4569416,
+      "ptr": 0.15112379,
+      "elites_size": 365,
+      "elapsed_s": 947.7
+    },
+    {
+      "round": 63,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.3310758,
+      "wlt": 0.9831728,
+      "ptr": 0.02190673,
+      "elites_size": 370,
+      "elapsed_s": 961.1
+    },
+    {
+      "round": 64,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.2253005,
+      "wlt": 0.8606204,
+      "ptr": 0.1859461,
+      "elites_size": 372,
+      "elapsed_s": 979.4
+    },
+    {
+      "round": 65,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.16004542,
+      "wlt": 1.0695602,
+      "ptr": 0.017505901,
+      "elites_size": 375,
+      "elapsed_s": 999.6
+    },
+    {
+      "round": 66,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.0191494,
+      "wlt": 0.5905441,
+      "ptr": 0.0063526966,
+      "elites_size": 378,
+      "elapsed_s": 1010.6
+    },
+    {
+      "round": 67,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.31449726,
+      "wlt": 1.238934,
+      "ptr": 0.27316612,
+      "elites_size": 379,
+      "elapsed_s": 1022.5
+    },
+    {
+      "round": 68,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.39512813,
+      "wlt": 1.3528081,
+      "ptr": 0.26589188,
+      "elites_size": 381,
+      "elapsed_s": 1035.3
+    },
+    {
+      "round": 69,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.0995544,
+      "wlt": 0.40662262,
+      "ptr": 0.061724696,
+      "elites_size": 383,
+      "elapsed_s": 1049.9
+    },
+    {
+      "round": 70,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.41281965,
+      "wlt": 2.0114381,
+      "ptr": 0.6130074,
+      "elites_size": 386,
+      "elapsed_s": 1064.4
+    },
+    {
+      "round": 71,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.16071439,
+      "wlt": 1.0860229,
+      "ptr": 0.093086176,
+      "elites_size": 388,
+      "elapsed_s": 1078.1
+    },
+    {
+      "round": 72,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.002126239,
+      "wlt": 0.5082432,
+      "ptr": 0.008626958,
+      "elites_size": 391,
+      "elapsed_s": 1090.6
+    },
+    {
+      "round": 73,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.11002411,
+      "wlt": 0.9471036,
+      "ptr": 0.033933405,
+      "elites_size": 393,
+      "elapsed_s": 1104.5
+    },
+    {
+      "round": 74,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.25674862,
+      "wlt": 0.714736,
+      "ptr": 0.008007875,
+      "elites_size": 395,
+      "elapsed_s": 1121.4
+    },
+    {
+      "round": 75,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.09834067,
+      "wlt": 0.4799069,
+      "ptr": 0.024005001,
+      "elites_size": 398,
+      "elapsed_s": 1141.2
+    },
+    {
+      "round": 76,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.06239275,
+      "wlt": 0.3801037,
+      "ptr": 0.008416582,
+      "elites_size": 400,
+      "elapsed_s": 1157.7
+    },
+    {
+      "round": 77,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.074007906,
+      "wlt": 0.8732462,
+      "ptr": 0.0143468855,
+      "elites_size": 402,
+      "elapsed_s": 1180.9
+    },
+    {
+      "round": 78,
+      "passed": 3,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.31014735,
+      "wlt": 1.2183405,
+      "ptr": 0.4363447,
+      "elites_size": 404,
+      "elapsed_s": 1197.9
+    },
+    {
+      "round": 79,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.0012469833,
+      "wlt": 0.6100647,
+      "ptr": 0.011018156,
+      "elites_size": 406,
+      "elapsed_s": 1213.2
+    },
+    {
+      "round": 80,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.20161591,
+      "wlt": 0.73217356,
+      "ptr": 0.035746846,
+      "elites_size": 407,
+      "elapsed_s": 1232.9
+    },
+    {
+      "round": 81,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.34565374,
+      "wlt": 1.7488844,
+      "ptr": 0.0068726907,
+      "elites_size": 408,
+      "elapsed_s": 1252.4
+    },
+    {
+      "round": 82,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.14927837,
+      "wlt": 0.6507033,
+      "ptr": 0.23407575,
+      "elites_size": 410,
+      "elapsed_s": 1265.2
+    },
+    {
+      "round": 83,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.24035706,
+      "wlt": 1.0980029,
+      "ptr": 0.15365393,
+      "elites_size": 413,
+      "elapsed_s": 1283.6
+    },
+    {
+      "round": 84,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.45910338,
+      "wlt": 1.9092829,
+      "ptr": 0.7747292,
+      "elites_size": 414,
+      "elapsed_s": 1301.7
+    },
+    {
+      "round": 85,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.2481747,
+      "wlt": 1.024209,
+      "ptr": 0.23606645,
+      "elites_size": 415,
+      "elapsed_s": 1323.6
+    },
+    {
+      "round": 86,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.049173966,
+      "wlt": 0.4350283,
+      "ptr": 0.0072014937,
+      "elites_size": 417,
+      "elapsed_s": 1335.4
+    },
+    {
+      "round": 87,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.17611232,
+      "wlt": 0.8426497,
+      "ptr": 0.0074593485,
+      "elites_size": 418,
+      "elapsed_s": 1350.4
+    },
+    {
+      "round": 88,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.1173447,
+      "wlt": 0.9129064,
+      "ptr": 0.21231288,
+      "elites_size": 419,
+      "elapsed_s": 1364.0
+    },
+    {
+      "round": 89,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.1989287,
+      "wlt": 1.5384331,
+      "ptr": 0.5263118,
+      "elites_size": 420,
+      "elapsed_s": 1381.8
+    },
+    {
+      "round": 90,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ce": 0.033971593,
+      "wlt": 0.8345103,
+      "ptr": 0.028092654,
+      "elites_size": 421,
+      "elapsed_s": 1397.2
+    },
+    {
+      "round": 91,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.16290195,
+      "wlt": 1.0252478,
+      "ptr": 0.13677186,
+      "elites_size": 422,
+      "elapsed_s": 1414.0
+    },
+    {
+      "round": 92,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.07059637,
+      "wlt": 0.6340933,
+      "ptr": 0.052115016,
+      "elites_size": 422,
+      "elapsed_s": 1430.0
+    },
+    {
+      "round": 93,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.16609831,
+      "wlt": 0.861833,
+      "ptr": 0.009632417,
+      "elites_size": 425,
+      "elapsed_s": 1446.6
+    },
+    {
+      "round": 94,
+      "passed": 6,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.083485216,
+      "wlt": 0.447882,
+      "ptr": 0.015644005,
+      "elites_size": 429,
+      "elapsed_s": 1457.5
+    },
+    {
+      "round": 95,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.1497651,
+      "wlt": 0.5263002,
+      "ptr": 0.10774085,
+      "elites_size": 430,
+      "elapsed_s": 1472.0
+    },
+    {
+      "round": 96,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.34366146,
+      "wlt": 2.044817,
+      "ptr": 0.35823828,
+      "elites_size": 431,
+      "elapsed_s": 1486.2
+    },
+    {
+      "round": 97,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.18037921,
+      "wlt": 0.86100525,
+      "ptr": 0.0055261506,
+      "elites_size": 431,
+      "elapsed_s": 1506.0
+    },
+    {
+      "round": 98,
+      "passed": 4,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.24250464,
+      "wlt": 0.52535486,
+      "ptr": 0.057871226,
+      "elites_size": 435,
+      "elapsed_s": 1526.9
+    },
+    {
+      "round": 99,
+      "passed": 5,
+      "total": 6,
+      "learner_pass": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ce": 0.21109644,
+      "wlt": 1.0795379,
+      "ptr": 0.024763374,
+      "elites_size": 436,
+      "elapsed_s": 1543.4
+    },
+    {
+      "round": 100,
+      "passed": 2,
+      "total": 6,
+      "learner_pass": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "ce": 0.27297425,
+      "wlt": 1.1209131,
+      "ptr": 0.087558866,
+      "elites_size": 438,
+      "elapsed_s": 1575.2
+    }
+  ]
+}

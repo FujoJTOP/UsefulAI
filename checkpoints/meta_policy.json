@@ -1,0 +1,13 @@
+{
+  "generation": 1,
+  "lr_muon": 0.00033039998,
+  "lr_adam": 0.00013799999,
+  "ul_weight": 0.34,
+  "hard_focus": 2.8,
+  "diversity_penalty": 0.35000002,
+  "temp_max": 1.12,
+  "anchor_ratio": 0.9,
+  "steps_per_cycle": 2,
+  "eos_boost": 1.2,
+  "rationale": "Gen1 诊断突变：针对薄弱类(4项)提高难例聚焦=2.8x，加强反向抑制UL=0.34清除矛盾，引入模板多样性惩罚=0.35"
+}

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Swiss Alabaster Atelier Squircle Surface -->
+    <linearGradient id="bgLight" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDFCF9" />
+      <stop offset="55%" stop-color="#F4F1E8" />
+      <stop offset="100%" stop-color="#E8E3D6" />
+    </linearGradient>
+
+    <linearGradient id="rimLight" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8D2C5" />
+      <stop offset="50%" stop-color="#C8C1B2" />
+      <stop offset="100%" stop-color="#AEA695" />
+    </linearGradient>
+
+    <pattern id="dotGridLight" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="0.95" fill="#161513" fill-opacity="0.075" />
+    </pattern>
+
+    <!-- Obsidian-Ink U-Waveguide -->
+    <linearGradient id="uInkGrad" x1="256" y1="118" x2="256" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282724" />
+      <stop offset="50%" stop-color="#191816" />
+      <stop offset="100%" stop-color="#0E0D0C" />
+    </linearGradient>
+
+    <!-- Vermilion Delta Prism (Light Palette: #D14B28) -->
+    <linearGradient id="dLeftL" x1="202" y1="280" x2="256" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D14B28" />
+      <stop offset="100%" stop-color="#F27250" />
+    </linearGradient>
+    <linearGradient id="dRightL" x1="256" y1="184" x2="310" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E45C39" />
+      <stop offset="100%" stop-color="#AE3416" />
+    </linearGradient>
+    <linearGradient id="dBaseL" x1="256" y1="248" x2="256" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C23E1E" />
+      <stop offset="100%" stop-color="#962910" />
+    </linearGradient>
+
+    <linearGradient id="mintArcL" x1="204" y1="306" x2="308" y2="306" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12785F" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#16A07F" stop-opacity="1" />
+      <stop offset="100%" stop-color="#12785F" stop-opacity="0.35" />
+    </linearGradient>
+
+    <clipPath id="squircleClipL">
+      <rect x="28" y="28" width="456" height="456" rx="108" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircleClipL)">
+    <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#bgLight)" />
+    <rect x="28" y="28" width="456" height="456" fill="url(#dotGridLight)" />
+
+    <!-- Precision Instrumentation Ticks -->
+    <g stroke="#161513" stroke-linecap="round">
+      <path d="M 108 264 A 148 148 0 0 0 404 264" stroke-opacity="0.12" stroke-width="1" />
+      <g opacity="0.28" stroke-width="1.3">
+        <line x1="256" y1="416" x2="256" y2="429" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(30 256 262)" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(-30 256 262)" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(60 256 262)" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(-60 256 262)" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(86 256 262)" />
+        <line x1="256" y1="416" x2="256" y2="429" transform="rotate(-86 256 262)" />
+      </g>
+    </g>
+
+    <!-- Obsidian-Ink U-Waveguide -->
+    <path
+      d="M 134 124
+         L 166 124
+         L 184 142
+         L 184 262
+         A 72 72 0 0 0 328 262
+         L 328 142
+         L 346 124
+         L 378 124
+         Q 386 124 386 132
+         L 386 262
+         A 130 130 0 0 1 126 262
+         L 126 132
+         Q 126 124 134 124 Z"
+      fill="url(#uInkGrad)"
+    />
+    <path
+      d="M 155 132 L 155 262 A 101 101 0 0 0 357 262 L 357 132"
+      stroke="#FFFFFF"
+      stroke-opacity="0.16"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+
+    <!-- Jade-Mint Harmonic Arc -->
+    <path
+      d="M 206 300 A 62 62 0 0 0 306 300"
+      stroke="url(#mintArcL)"
+      stroke-width="6.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Faceted Vermilion Delta Prism -->
+    <polygon points="256,178 202,274 256,242" fill="url(#dLeftL)" />
+    <polygon points="256,178 310,274 256,242" fill="url(#dRightL)" />
+    <polygon points="202,274 310,274 256,242" fill="url(#dBaseL)" />
+    <path d="M 256 178 L 256 242 M 256 242 L 202 274 M 256 242 L 310 274" stroke="#FFD6C9" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+
+  <rect x="28" y="28" width="456" height="456" rx="108" stroke="url(#rimLight)" stroke-width="4" />
+</svg>
