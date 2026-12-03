@@ -1895,7 +1895,7 @@ def _apply_relative_modifier(cl_low: str, nums: list[tuple[Fraction, bool]], ref
     return None
 
 
-def solve_word_math(prompt: str) -> dict | None:
+def solve_word_math(prompt: str, allow_neural: bool = False) -> dict | None:
     low = prompt.lower()
     if not any(k in low for k in (
         'how many', 'how much', 'what is the total', 'what was the', 'what is the',
@@ -2689,6 +2689,40 @@ def solve_word_math(prompt: str) -> dict | None:
             if len(chain_tr) >= 3 and cur_ent[:4] in q_sent:
                 return {'ok': True, 'answer': fmt_frac(prod), 'trace': 'Chain: ' + ' '.join(chain_tr)}
 
+    # =========================================================================
+    # ENGINE W10: Gate-1 Self-STaR Neural Program-of-Thought (`UseQ-DeltaPoT`)
+    #   100% Zero-Transformer, Zero-Attention, Zero-KV-Cache, Zero-BPE, 0 MiB VRAM (CPU).
+    #   Strictly gated against IFEval formatting prompts and LaTeX competition math!
+    # =========================================================================
+    if allow_neural:
+        ifeval_cues = (
+            'write a ', 'write an ', 'paragraph', 'bullet point', 'json', 'markdown',
+            'highlight', 'all caps', 'lowercase', 'uppercase', 'postscript', 'p.s.',
+            'poem', 'essay', 'email', 'blog post', 'resume', 'keyword', 'do not include',
+            'without using', 'sections', 'placeholder', 'repeat the request', 'translate',
+            'at least ', 'at most ', 'word limit', 'words long', 'sentences long',
+        )
+        latex_cues = (
+            '\\frac', '\\sqrt', '\\sum', '\\int', '\\pi', '\\theta', '\\sin', '\\cos',
+            '\\tan', '\\log', '\\binom', 'polynomial', 'matrix', 'determinant',
+            'eigenvalue', 'derivative', 'integral', 'remainder when', 'modulo', 'mod ',
+            'base ', 'triangle ', 'circle ', 'angle ', 'f(x)', 'g(x)', 'p(x)',
+        )
+        q_asks_word_num = any(k in q_sent for k in (
+            'how many', 'how much', 'how long', 'how far', 'how old', 'how fast',
+            'how tall', 'how heavy', 'how wide', 'how high', 'what is ', 'what was ',
+            'what will', "what's ", 'what percentage', 'what percent', 'calculate',
+            'determine', 'find the', 'in total', 'altogether',
+        ))
+        if q_asks_word_num and not any(k in low for k in ifeval_cues) and not any(k in low for k in latex_cues):
+            try:
+                import rsi_deltapot_infer as _dp
+                r_dp = _dp.solve_deltapot(prompt, beam_size=24, min_conf=0.0, min_votes=1, use_gpu=False)
+                if r_dp and r_dp.get('ok'):
+                    return r_dp
+            except Exception:
+                pass
+
     return None
 
 
@@ -3208,8 +3242,9 @@ def solve_higher_math_sympy(prompt: str) -> dict | None:
             try:
                 z_r = Symbol('z', real=True)
                 pt_map = {x: sp.Integer(0), y: sp.Integer(0), z_r: sp.Integer(0)}
-                m_pt3 = re.search(r'\(\s*([^,()]+)\s*,\s*([^,()]+)\s*,\s*([^,()]+)\s*\)', prompt)
-                m_pt2 = re.search(r'\(\s*([^,()]+)\s*,\s*([^,()]+)\s*\)', prompt)
+                pt_prose = prompt.replace(snip, ' ')
+                m_pt3 = re.search(r'\(\s*([^,()]+)\s*,\s*([^,()]+)\s*,\s*([^,()]+)\s*\)', pt_prose)
+                m_pt2 = re.search(r'\(\s*([^,()]+)\s*,\s*([^,()]+)\s*\)', pt_prose)
                 if m_pt3:
                     pt_map = {x: parse_sympy_expr(m_pt3.group(1)), y: parse_sympy_expr(m_pt3.group(2)), z_r: parse_sympy_expr(m_pt3.group(3))}
                 elif m_pt2:
@@ -3241,7 +3276,7 @@ def dispatch(req: dict) -> dict:
         if mode == 'latex_math':
             return solve_latex_math(req.get('prompt', '')) or {'ok': False}
         elif mode == 'word_math':
-            return solve_word_math(req.get('prompt', '')) or {'ok': False}
+            return solve_word_math(req.get('prompt', ''), allow_neural=bool(req.get('allow_neural', False))) or {'ok': False}
         elif mode == 'higher_math':
             return solve_higher_math_sympy(req.get('prompt', '')) or {'ok': False}
         elif mode == 'stem_mcq':

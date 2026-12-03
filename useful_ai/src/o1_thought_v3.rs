@@ -1036,20 +1036,26 @@ fn fmt_clean_num(v: f64) -> String {
 
 /// General Multi-Step Quantitative Word Problem Formalizer (Zero dataset-specific names!)
 pub fn try_solve_ef_word_math(prompt: &str, ch: ScriptChannel) -> Option<O1ReasoningSolution> {
+    try_solve_ef_word_math_ex(prompt, ch, false)
+}
+
+pub fn try_solve_ef_word_math_ex(prompt: &str, ch: ScriptChannel, allow_neural: bool) -> Option<O1ReasoningSolution> {
     // Only engage on prose word problems asking a numeric question (not MCQ or code or HigherMath CAS)
     let low = prompt.to_lowercase();
     if prompt.contains("def ") || prompt.contains("[[") || low.contains("answer: x") || low.contains("multiple-choice") {
         return None;
     }
     let asks_qty = low.contains("how many") || low.contains("how much") || low.contains("what is the total")
-        || low.contains("what is the") || low.contains("what was the") || low.contains("what will")
-        || low.contains("what percentage") || low.contains("what percent") || low.contains("how long")
-        || low.contains("how far") || low.contains("how old") || low.contains("how fast")
-        || low.contains("how tall") || low.contains("how heavy") || low.contains("how wide")
-        || low.contains("how high") || low.contains("average") || low.contains("profit")
-        || low.contains("cost") || low.contains("left") || low.contains("remain")
-        || low.contains("original") || low.contains("change") || low.contains("find the")
-        || low.contains("what is its") || low.contains("area") || low.contains("perimeter");
+        || low.contains("what is ") || low.contains("what was ") || low.contains("what will")
+        || low.contains("what's ") || low.contains("what percentage") || low.contains("what percent")
+        || low.contains("how long") || low.contains("how far") || low.contains("how old")
+        || low.contains("how fast") || low.contains("how tall") || low.contains("how heavy")
+        || low.contains("how wide") || low.contains("how high") || low.contains("average")
+        || low.contains("profit") || low.contains("cost") || low.contains("left")
+        || low.contains("remain") || low.contains("original") || low.contains("change")
+        || low.contains("find the") || low.contains("calculate") || low.contains("determine")
+        || low.contains("in total") || low.contains("altogether") || low.contains("area")
+        || low.contains("perimeter");
     if !asks_qty {
         return None;
     }
@@ -1182,7 +1188,7 @@ pub fn try_solve_ef_word_math(prompt: &str, ch: ScriptChannel) -> Option<O1Reaso
     }
 
     if derived.is_none() {
-        if let Some(resp) = sympy_rpc_call(&serde_json::json!({"mode": "word_math", "prompt": prompt})) {
+        if let Some(resp) = sympy_rpc_call(&serde_json::json!({"mode": "word_math", "prompt": prompt, "allow_neural": allow_neural})) {
             if resp.get("ok").and_then(|x| x.as_bool()) == Some(true) {
                 if let Some(ans_s) = resp.get("answer").and_then(|x| x.as_str()) {
                     let trace_step = resp.get("trace").and_then(|x| x.as_str()).unwrap_or(ans_s);

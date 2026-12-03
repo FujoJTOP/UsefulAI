@@ -1,0 +1,188 @@
+{
+  "model": "UseQ-DeltaPoT v3 (100% Zero-Transformer, Zero-Softmax-Attention, Zero-KV-Cache, Zero-BPE)",
+  "params_m": 10.92,
+  "d_model": 320,
+  "vocab_size": 10161,
+  "char_buckets": 16384,
+  "peak_vram_mb": 2917,
+  "under_4gb_vram": true,
+  "promoted_gen": 2,
+  "champion_val_cal": {
+    "total": 300,
+    "greedy_pct": 5.33,
+    "top1_ok": 16,
+    "top1_pct": 5.33,
+    "vote_ok": 17,
+    "vote_pct": 5.67,
+    "passk_ok": 71,
+    "passk_pct": 23.67,
+    "high_prec_op": {
+      "thr": 0.85,
+      "prec": 100.0,
+      "cov": 0.3,
+      "correct": 1,
+      "accepted": 1
+    }
+  },
+  "champion_val_verify": {
+    "total": 300,
+    "greedy_pct": 6.33,
+    "top1_ok": 22,
+    "top1_pct": 7.33,
+    "vote_ok": 24,
+    "vote_pct": 8.0,
+    "passk_ok": 65,
+    "passk_pct": 21.67,
+    "high_prec_op": {
+      "thr": 0.5,
+      "prec": 0.0,
+      "cov": 0.0,
+      "correct": 0,
+      "accepted": 0
+    }
+  },
+  "total_wall_s": 522.4,
+  "generations": [
+    {
+      "gen": 1,
+      "type": "supervised_verified_ssa",
+      "wall_s": 362.5,
+      "val_cal": {
+        "total": 300,
+        "greedy_pct": 4.67,
+        "top1_ok": 20,
+        "top1_pct": 6.67,
+        "vote_ok": 18,
+        "vote_pct": 6.0,
+        "passk_ok": 62,
+        "passk_pct": 20.67,
+        "high_prec_op": {
+          "thr": 0.85,
+          "prec": 100.0,
+          "cov": 0.3,
+          "correct": 1,
+          "accepted": 1
+        }
+      },
+      "val_verify": {
+        "total": 300,
+        "greedy_pct": 6.0,
+        "top1_ok": 19,
+        "top1_pct": 6.33,
+        "vote_ok": 21,
+        "vote_pct": 7.0,
+        "passk_ok": 74,
+        "passk_pct": 24.67,
+        "high_prec_op": {
+          "thr": 0.5,
+          "prec": 0.0,
+          "cov": 0.0,
+          "correct": 0,
+          "accepted": 0
+        }
+      },
+      "gate_decision": "PROMOTED_BASE",
+      "peak_vram_mb": 2917
+    },
+    {
+      "gen": 2,
+      "type": "self_star_rlvr",
+      "wall_s": 70.5,
+      "star_harvest": {
+        "scanned": 6870,
+        "train_top1_pct": 21.24,
+        "train_passk_pct": 38.73,
+        "discovered_uncompiled": 39,
+        "rescued_hard_passk": 1172,
+        "shorter_verified": 107,
+        "wall_s": 14.1
+      },
+      "val_cal": {
+        "total": 300,
+        "greedy_pct": 5.33,
+        "top1_ok": 16,
+        "top1_pct": 5.33,
+        "vote_ok": 17,
+        "vote_pct": 5.67,
+        "passk_ok": 71,
+        "passk_pct": 23.67,
+        "high_prec_op": {
+          "thr": 0.85,
+          "prec": 100.0,
+          "cov": 0.3,
+          "correct": 1,
+          "accepted": 1
+        }
+      },
+      "val_verify": {
+        "total": 300,
+        "greedy_pct": 6.33,
+        "top1_ok": 22,
+        "top1_pct": 7.33,
+        "vote_ok": 24,
+        "vote_pct": 8.0,
+        "passk_ok": 65,
+        "passk_pct": 21.67,
+        "high_prec_op": {
+          "thr": 0.5,
+          "prec": 0.0,
+          "cov": 0.0,
+          "correct": 0,
+          "accepted": 0
+        }
+      },
+      "gate_decision": "PROMOTED",
+      "peak_vram_mb": 2917
+    },
+    {
+      "gen": 3,
+      "type": "self_star_rlvr",
+      "wall_s": 89.3,
+      "star_harvest": {
+        "scanned": 6870,
+        "train_top1_pct": 25.68,
+        "train_passk_pct": 42.9,
+        "discovered_uncompiled": 52,
+        "rescued_hard_passk": 1152,
+        "shorter_verified": 152,
+        "wall_s": 9.3
+      },
+      "val_cal": {
+        "total": 300,
+        "greedy_pct": 4.0,
+        "top1_ok": 15,
+        "top1_pct": 5.0,
+        "vote_ok": 16,
+        "vote_pct": 5.33,
+        "passk_ok": 73,
+        "passk_pct": 24.33,
+        "high_prec_op": {
+          "thr": 0.5,
+          "prec": 0.0,
+          "cov": 0.0,
+          "correct": 0,
+          "accepted": 0
+        }
+      },
+      "val_verify": {
+        "total": 300,
+        "greedy_pct": 5.33,
+        "top1_ok": 20,
+        "top1_pct": 6.67,
+        "vote_ok": 19,
+        "vote_pct": 6.33,
+        "passk_ok": 66,
+        "passk_pct": 22.0,
+        "high_prec_op": {
+          "thr": 0.5,
+          "prec": 0.0,
+          "cov": 0.0,
+          "correct": 0,
+          "accepted": 0
+        }
+      },
+      "gate_decision": "ROLLED_BACK",
+      "peak_vram_mb": 2917
+    }
+  ]
+}

@@ -40,7 +40,7 @@ use crate::higher_math_cas::try_solve_higher_math;
 use crate::iq_reasoner::try_cognitive_reason;
 use crate::o1_agent::{try_run_o1_agent, AgentToolTrace};
 use crate::o1_thought_v3::{
-    try_solve_ef_latex_math, try_solve_ef_word_math,
+    try_solve_ef_latex_math, try_solve_ef_word_math_ex,
     try_solve_humaneval_neps, O1ThoughtNode,
 };
 use crate::uvocab::{PGramPriorV8, UVocab16K};
@@ -1021,7 +1021,7 @@ where
                 lm.nodes, lm.tools,
             );
         }
-        if let Some(wm) = try_solve_ef_word_math(prompt, ch) {
+        if let Some(wm) = try_solve_ef_word_math_ex(prompt, ch, true) {
             return emit_verified_solution(
                 cortex, world_engine, &mut on_event, wm.subscale, wm.route_tag,
                 &wm.think_text, &wm.answer_text, &wm.short_answer, wm.lpes_passed, hefm_total_ms,
