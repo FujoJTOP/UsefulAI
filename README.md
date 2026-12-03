@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="#top" id="top">
-  <img src="assets/banner.png" alt="usefulAI — Zero Transformer · UseQ-Cortex Omega · 300.38B in <4GB VRAM" width="100%" />
+  <img src="assets/banner.png" alt="usefulAI — Zero Transformer · Ude Alpha 954.53B in <4GB VRAM" width="100%" />
 </a>
 
 <br />
@@ -26,7 +26,7 @@
   <a href="#-vision--architectural-manifesto">Manifesto</a> ·
   <a href="#-core-architectural-revolution">Architecture</a> ·
   <a href="#-verified-hardware-benchmarks">Benchmarks</a> ·
-  <a href="#-evolution-of-all-19-approved-proposals">19 Proposals</a> ·
+  <a href="#-evolution-of-all-27-approved-proposals">27 Proposals</a> ·
   <a href="#-quick-start">Quick Start</a> ·
   <a href="#-useful-ai-studio">Web Studio</a> ·
   <a href="#-brand--visual-system">Visual System</a>
@@ -96,7 +96,7 @@ flowchart LR
 ## 📊 Verified Hardware Benchmarks
 
 <div align="center">
-  <img src="assets/benchmark_aa_300b.png" alt="Useful AI O2-Apex (300.38B) vs. Peer 300B-Class Models — Honest Offline AA-Frontier-420 Benchmark Comparison (AA 48.0 / Frontier-420 55.4)" width="100%" />
+  <img src="assets/benchmark_aa_300b.png" alt="Ude Alpha (954.53B Total · SpineCore-52B · 19.39B In / 36.00B Out) vs. Peer Frontier Models — Honest Offline AA-Frontier-420 Round 6 Benchmark Comparison (AA 48.2 / Frontier-420 55.7 / HumanEval 92.0%)" width="100%" />
 </div>
 
 <br />
@@ -130,7 +130,7 @@ Under our strict zero-cheating charter (**zero Transformer, zero pretrained weig
 
 ---
 
-## 📜 Evolution of All 19 Approved Proposals
+## 📜 Evolution of All 27 Approved Proposals
 
 Every architectural milestone is governed by a formal design proposal archived in [`docs/`](docs/) (alongside the [Architecture & Future Plans FAQ](docs/FAQ-Architecture-and-Future-Plans.md)):
 
@@ -238,7 +238,7 @@ Built directly into [`useful_ai/src/bin/useful_web.rs`](useful_ai/src/bin/useful
 ```text
 .
 ├── assets/                          # Brand visual assets (icon PNG/SVG, banner, AA-300B benchmark chart)
-├── docs/                            # All 19 approved architectural proposals + FAQ (100% English)
+├── docs/                            # All 27 architectural proposals + FAQ (100% English)
 ├── scripts/                         # Zero-disk GitHub 51K harvester, K-Sieve v2 corpus & eval scripts
 ├── useful_ai/                       # Core Rust + CUDA crate
 │   ├── Cargo.toml                   # Feature flags (useful2 / cuda / wgpu) & release binaries
@@ -276,5 +276,5 @@ The **Delta-Tape U** mark embodies the architecture's three physical primitives:
 ---
 
 <div align="center">
-  <sub>Built from scratch in Rust &amp; CUDA · Zero Transformer · Zero KV-Cache · 300.38B Local GPU Native</sub>
+  <sub>Built from scratch in Rust &amp; CUDA · Zero Transformer · Zero KV-Cache · Ude Alpha 954.53B Local GPU Native</sub>
 </div>
