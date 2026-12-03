@@ -20,7 +20,15 @@ pub mod world_tape;
 #[cfg(feature = "useful2")]
 pub mod cortex_omega;
 #[cfg(feature = "useful2")]
-pub mod anti_garble;
+pub mod uvocab;
+#[cfg(feature = "useful2")]
+pub mod fluent_core_v8;
+#[cfg(feature = "useful2")]
+pub mod fluent_core_100b;
+#[cfg(feature = "useful2")]
+pub mod asym_core_36b;
+#[cfg(feature = "useful2")]
+pub mod spine_core_52b;
 #[cfg(feature = "useful2")]
 pub mod o1_agent;
 #[cfg(feature = "useful2")]

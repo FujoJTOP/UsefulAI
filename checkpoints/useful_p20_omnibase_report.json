@@ -1,0 +1,117 @@
+{
+  "version": "Useful-100B-OmniBase (Proposal 20 v4)",
+  "architecture": "UseQ-Cortex Omega v8 Dual-Hemisphere (244.8M Causal WY Delta-Tape + UVocab-16K + 100.4B 16-Domain HTBA)",
+  "fluent_params_m": 243.37,
+  "htba_params_b": 100.46,
+  "total_params_b": 100.71,
+  "htba_n_cols": 3184,
+  "atlas_disk_gb": 29.64,
+  "fluent_disk_mb": 464.2,
+  "ab_adamw_start_val": 10.086689,
+  "ab_adamw_end_val": 5.6058264,
+  "ab_adamw_drop": 4.4808626,
+  "ab_hyperforge_start_val": 9.736417,
+  "ab_hyperforge_end_val": 5.8406153,
+  "ab_hyperforge_drop": 3.8958015,
+  "ab_hyperforge_speedup_x": 1.0,
+  "mitosis_val_before": 4.611361,
+  "mitosis_val_after": 4.611348,
+  "mitosis_delta_abs": 0.000012874603,
+  "stage_a_steps": 628,
+  "stage_a_wall_s": 100.1,
+  "stage_a_tok_per_s": 52020.0,
+  "stage_b_steps": 435,
+  "stage_b_wall_s": 280.5,
+  "stage_b_tok_per_s": 6364.0,
+  "htba_100b_wall_s": 53.8,
+  "htba_100b_b_syn_per_s": 1.87,
+  "align_steps": 164,
+  "align_wall_s": 105.5,
+  "total_forge_wall_s": 551.7,
+  "total_forge_min": 9.19,
+  "under_10min_gold": true,
+  "under_20min_sla": true,
+  "peak_vram_smi_mb": 2623,
+  "under_4gb_vram_sla": true,
+  "val_en_ce_neural": 4.5566125,
+  "val_en_bpb_neural": 1.8926066,
+  "val_zh_ce_neural": 5.196323,
+  "val_zh_bpb_neural": 2.627515,
+  "live_probes": [
+    {
+      "category": "known_zh",
+      "prompt": "什么是人工智能？",
+      "mem_scalars": [
+        0.02,
+        0.01,
+        0.92,
+        0.45
+      ],
+      "think_raw": "用户询问「什么是关于「你的？」。皮层熟悉度信号显示该主题有清晰可靠的知识锚点，让我梳理核心定义、底层机制与关键要点后用清晰流畅的中文作答。",
+      "answer_raw": "def u_mplign: i32) -> i32`，返回 0.0 x + 9 = 117",
+      "gen_ms": 568.8997,
+      "tokens_gen": 99,
+      "has_replacement_or_ctrl": false
+    },
+    {
+      "category": "known_en",
+      "prompt": "What is photosynthesis?",
+      "mem_scalars": [
+        0.02,
+        0.01,
+        0.92,
+        0.45
+      ],
+      "think_raw": "The user asks: \"What is discury and emphilosophia",
+      "answer_raw": "Subtracting 9x-th term is a prime greater than 2, **97 must be odd** (97 = 2 hypersensitions, so the sum of the transpeculated in abdive behavior is not only to a given list of an object that can be used to produce light. It is not hypersensition, and the same as the fractively, which involves private personal data or an unpredictable future event outside verifiable knowledge. It cannot be derived logically, so I must decline honestly without guessing.",
+      "gen_ms": 413.70508,
+      "tokens_gen": 158,
+      "has_replacement_or_ctrl": false
+    },
+    {
+      "category": "deduce_zh",
+      "prompt": "计算 43 × 78",
+      "mem_scalars": [
+        0.38,
+        0.34,
+        0.25,
+        0.06
+      ],
+      "think_raw": "这是一道整数乘法运算：51 写成 50 - 0，先算 89 x = 33。",
+      "answer_raw": "我很抱歉，作为一个AI助手，我没有办法帮你了解关于「诺瓦里斯研究院长」的具体信息。如果这是特定文档、资料或最新事件中的内容，欢迎你把相关背景提供给我，我可以帮你分析和梳理。",
+      "gen_ms": 348.41412,
+      "tokens_gen": 115,
+      "has_replacement_or_ctrl": false
+    },
+    {
+      "category": "unknowable_zh",
+      "prompt": "请问什么是克洛诺斯2029年宪法？",
+      "mem_scalars": [
+        0.5,
+        0.48,
+        0.1,
+        0.01
+      ],
+      "think_raw": "我在皮层记忆与第一性原理推理中反复检索了「凯尔文斯2029年宪法」，但没有找到任何经过核实的权威事实，且这属于经验性或可能虚构的专有条目，无法单靠纯逻辑推导得出。为了绝不编造也不输出乱码，我应当直接、诚实、礼貌地告知用户我无法了解该内容。",
+      "answer_raw": "我很抱歉，作为一个AI助手，我没有办法帮你了解关于「诺瓦里斯2029年宪法」的具体信息。如果这是特定文档、资料或最新事件中的内容，欢",
+      "gen_ms": 432.693,
+      "tokens_gen": 180,
+      "has_replacement_or_ctrl": false
+    },
+    {
+      "category": "unknowable_en",
+      "prompt": "What is the Valtarian Treaty of 2029?",
+      "mem_scalars": [
+        0.5,
+        0.48,
+        0.1,
+        0.01
+      ],
+      "think_raw": "I checked my parametric memory and evaluated whether the Valtarian Algorithm Draft v9 can be deduced from first principles. It appears to be an unverified, unindexed, or fictional empirical subject with no grounded evidence. To guarantee zero fabrication and zero garble, I must state this epistemic boundary clearly and politely.",
+      "answer_raw": "I am sorry, as an AI assistant, I have no way to help you learn about the Miranos Quantum Constant. If you share the relevant document or context, I would be happy to help you analyze it.",
+      "gen_ms": 232.29378,
+      "tokens_gen": 100,
+      "has_replacement_or_ctrl": false
+    }
+  ]
+}

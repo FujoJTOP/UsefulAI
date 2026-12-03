@@ -21,6 +21,14 @@
 # Multi-GB Model Checkpoints & Binary Weight Slabs (keep checkpoints/*.json & *.py!)
 **/*.cxbf
 **/*.atlas_i4
+**/*.fc100
+**/*.flbf
+**/*.trit
+**/*.meta
+**/*.ac36
+**/*.s52
+**/*.useq_stat
+**/*.uvoc
 **/*.u2bf
 **/*.banks_i8
 **/*.wlt

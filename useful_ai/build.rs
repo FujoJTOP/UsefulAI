@@ -55,6 +55,10 @@ fn find_msvc_bindir() -> Option<PathBuf> {
 fn main() {
     println!("cargo:rerun-if-changed=cuda/useful_v2.cu");
     println!("cargo:rerun-if-changed=cuda/cortex_omega.cu");
+    println!("cargo:rerun-if-changed=cuda/fluent_core_v8.cu");
+    println!("cargo:rerun-if-changed=cuda/fluent_core_100b.cu");
+    println!("cargo:rerun-if-changed=cuda/asym_core_36b.cu");
+    println!("cargo:rerun-if-changed=cuda/spine_core_52b.cu");
     println!("cargo:rerun-if-changed=build.rs");
 
     if env::var_os("CARGO_FEATURE_USEFUL2").is_none() {
@@ -99,6 +103,11 @@ fn main() {
     );
     compile_cu("cuda/useful_v2.cu", "useful_v2_cuda");
     compile_cu("cuda/cortex_omega.cu", "cortex_omega_cuda");
+    compile_cu("cuda/fluent_core_v8.cu", "fluent_core_v8_cuda");
+    compile_cu("cuda/fluent_core_100b.cu", "fluent_core_100b_cuda");
+    compile_cu("cuda/asym_core_36b.cu", "asym_core_36b_cuda");
+    compile_cu("cuda/spine_core_52b.cu", "spine_core_52b_cuda");
     println!("cargo:rustc-link-lib=dylib=cudart");
     println!("cargo:rustc-link-lib=dylib=cublas");
+    println!("cargo:rustc-link-lib=dylib=cublasLt");
 }

@@ -2031,14 +2031,25 @@
     }
 
     function renderInlineProseHtml(text, cursorHtml = '') {
-      const parts = String(text || '').split(/(`[^`\n]+`)/g);
-      const html = parts.map(part => {
-        if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
-          return `<code class="inline-code">${escapeHtml(part.slice(1, -1))}</code>`;
+      const lines = String(text || '').split('\n');
+      const rendered = lines.map(line => {
+        const hm = line.match(/^(#{1,3})\s+(.+)$/);
+        const formatInline = (s) => {
+          const parts = s.split(/(`[^`\n]+`)/g);
+          return parts.map(part => {
+            if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+              return `<code class="inline-code">${escapeHtml(part.slice(1, -1))}</code>`;
+            }
+            return escapeHtml(part).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+          }).join('');
+        };
+        if (hm) {
+          const sz = hm[1].length === 1 ? '16px' : (hm[1].length === 2 ? '15px' : '14px');
+          return `<div style="font-weight:700;font-size:${sz};margin:10px 0 4px 0;color:var(--ink-1);">${formatInline(hm[2])}</div>`;
         }
-        return escapeHtml(part);
-      }).join('');
-      return `<div class="answer-prose">${html}${cursorHtml}</div>`;
+        return formatInline(line);
+      }).join('\n');
+      return `<div class="answer-prose">${rendered}${cursorHtml}</div>`;
     }
 
     function renderRichAnswer(raw, streamingCursor = '') {
@@ -2245,12 +2256,12 @@
           const tc = m.thinkCanvases || (m.stats && m.stats.think_canvases) || 1;
           const tb = (m.stats && m.stats.think_bytes) || new TextEncoder().encode(m.thinkText).length;
           const nodeBadges = thoughtNodes.length
-            ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${thoughtNodes.map(n => `<span class="pill ${n.kind === 'garble_intercept' ? 'gold' : (n.kind === 'tool_call' ? 'mint' : '')}" style="font-size:10.5px;">#${n.id} ${escapeHtml(n.kind)}${n.energy_e3 ? ` · E3=${Number(n.energy_e3).toFixed(2)}` : ''}</span>`).join('')}</div>`
+            ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${thoughtNodes.map((n, idx) => `<span class="pill ${n.kind === 'endogenous_cot' ? 'gold' : (n.kind === 'tool_call' ? 'mint' : '')}" style="font-size:10.5px;">#${n.step ?? n.id ?? (idx + 1)} ${escapeHtml(n.kind)}${n.energy_e3 != null ? ` · E3=${Number(n.energy_e3).toFixed(2)}` : ''}</span>`).join('')}</div>`
             : '';
           bodyHtml += `
             <details class="cot-capsule" open>
               <summary class="cot-summary">
-                <span>🧠 V3 自主思维链 (FEP-Tree) · ${tc} 画布 · ${tb} 字节${thoughtNodes.length ? ` · ${thoughtNodes.length} 思考节点` : ''}</span>
+                <span>🧠 V5 因果内生思维链 (FluentCore v8) · ${tc} 画布 · ${tb} 字节${thoughtNodes.length ? ` · ${thoughtNodes.length} 思考节点` : ''}</span>
                 <span>${m.streaming && !m.content ? '自主推演中…' : '展开 / 收起'}</span>
               </summary>
               <div class="cot-content">${nodeBadges}${escapeHtml(m.thinkText)}${m.streaming && !m.content ? streamingCursor : ''}</div>

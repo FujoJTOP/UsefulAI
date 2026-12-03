@@ -188,3 +188,43 @@ required-features = ["useful2"]
 name = "useful_frontier_lab"
 path = "src/bin/useful_frontier_lab.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p20_train"
+path = "src/bin/useful_p20_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p20_omni_eval"
+path = "src/bin/useful_p20_omni_eval.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p21_postforge"
+path = "src/bin/useful_p21_postforge.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p23_train"
+path = "src/bin/useful_p23_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p22_train"
+path = "src/bin/useful_p22_train.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p24_horizon300k_eval"
+path = "src/bin/useful_p24_horizon300k_eval.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p25_ude_alpha"
+path = "src/bin/useful_p25_ude_alpha.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p26_spine52b"
+path = "src/bin/useful_p26_spine52b.rs"
+required-features = ["useful2"]

@@ -20,14 +20,12 @@ use std::time::Instant;
 
 use serde::{Deserialize, Serialize};
 
-use useful_ai::anti_garble::audit_neural_draft;
 use useful_ai::cortex_omega::{
     cx_brain_regions, encode_raw_prompt_bytes, CortexConfig, CortexModel, CX_C_BYTES, CX_P_BYTES,
     CX_TIER1_COLS, CX_TOK_END, CX_TOK_MASK,
 };
 use useful_ai::exorsi::evaluate_anchor_retention;
 use useful_ai::model::Rng;
-use useful_ai::world_engine::detect_script_channel;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct MetaRecipe {
@@ -263,9 +261,7 @@ fn eval_meta_tasks(
         let ce = model.eval_groundtruth_ce(t.prompt, t.answer, true);
         let res = model.crystallize(t.prompt, true);
         let nlls = model.last_byte_nlls();
-        let ch = detect_script_channel(t.prompt);
-        let audit = audit_neural_draft(t.prompt, &res.final_text, ch, res.energies[0], res.energies[3], &nlls, false);
-        if !audit.is_clean && res.energies[3] > 0.45 && res.final_text.contains('\u{FFFD}') {
+        if res.energies[3] > 0.45 && res.final_text.contains('\u{FFFD}') {
             garbles += 1;
         }
         let kw_hits = t

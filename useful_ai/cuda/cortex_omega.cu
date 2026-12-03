@@ -69,7 +69,7 @@ static constexpr int CX_I4_GRP      = 64;
 static constexpr int CX_TILE_E      = 64;
 static constexpr int CX_HOT_SLOTS   = 768;  // 12 full 4-col topics hot in VRAM (~1.55 GB -> 300.39B Infer ~2.75 GB << 4 GB!)
 static constexpr int CX_MAX_LAYERS  = 32;
-static constexpr int CX_MAX_COLS    = 16384; // Supports 10B (320), 50B (1600), 300.39B (9536), up to 515B!
+static constexpr int CX_MAX_COLS    = 32768; // Supports 10B (320), 50B (1600), 100B (3184), 300B (9536), 1.031T (32768)!
 static constexpr int CX_TIER1_COLS  = 384;   // Tier-1 [0..384) = 12.08B INT8-SR | Tier-2 [384..E) = 1.58-bit Ternary-SR!
 static constexpr int CX_T158_GRP    = 128;   // BitNet b1.58 absmean scale group size
 static constexpr int CX_BASE_COLS   = 288;

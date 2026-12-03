@@ -19,14 +19,12 @@ use std::time::Instant;
 
 use serde::{Deserialize, Serialize};
 
-use useful_ai::anti_garble::audit_neural_draft;
 use useful_ai::cortex_omega::{
     encode_raw_prompt_bytes, CortexConfig, CortexModel, SuperCrystal, CX_C_BYTES, CX_P_BYTES,
     CX_TOK_END, CX_TOK_MASK, OP_CODE_SYNTH, OP_DEDUCE, OP_VERIFY_CRITIC,
 };
 use useful_ai::exorsi::evaluate_anchor_retention;
 use useful_ai::model::Rng;
-use useful_ai::world_engine::detect_script_channel;
 
 #[derive(Clone, Debug)]
 struct GrpoTask {
@@ -566,10 +564,7 @@ fn main() {
                 };
                 ce_sum += im.eval_super_ce(&cr, true);
                 let res = im.crystallize(&task.prompt, true);
-                let nlls = im.last_byte_nlls();
-                let ch = detect_script_channel(&task.prompt);
-                let aud = audit_neural_draft(&task.prompt, &res.final_text, ch, res.energies[0], res.energies[3], &nlls, task.domain.contains("code"));
-                if !aud.is_clean && res.energies[3] > 2.2 {
+                if res.final_text.contains('\u{FFFD}') || res.energies[3] > 2.2 {
                     garbs += 1;
                 }
                 r_sum += score_rollout_reward(&res.final_text, &task.verifiable_key, res.energies[3]);

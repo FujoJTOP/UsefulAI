@@ -1,0 +1,30 @@
+{
+  "version": "Proposal 21 — UseQ-PostForge-1T",
+  "format": "Full-NVMe Materialized 1.58-bit HTBA (5 trits/byte)",
+  "base_model": "checkpoints/useful_100b_v8.cxbf",
+  "base_cols": 3184,
+  "base_params_b": 100.66,
+  "target_cols": 25416,
+  "target_params_b": 800.43,
+  "new_orthogonal_cols_forged": 22232,
+  "rank_r": 8,
+  "crystals_absorbed": 88928,
+  "product_key_grid": [
+    128,
+    128
+  ],
+  "product_key_lookup_ms": 0.002,
+  "nso_nullspace_orthogonality_err": 0.08477999,
+  "nlrc_max_residual_ratio": 0.25,
+  "base_anchors_retained": 8,
+  "base_anchors_total": 8,
+  "zero_knowledge_decay_verified": true,
+  "zero_garble_probes_clean": 4,
+  "zero_garble_probes_total": 5,
+  "atlas_disk_gb": 170.08,
+  "peak_vram_smi_mb": 2275,
+  "total_wall_s": 378.3,
+  "total_wall_min": 6.3,
+  "under_20min_sla": true,
+  "projected_1t_32768_wall_min": 8.79
+}

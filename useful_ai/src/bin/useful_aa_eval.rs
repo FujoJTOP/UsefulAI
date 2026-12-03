@@ -453,7 +453,7 @@ fn main() {
             .map(|w| w[1].clone())
             .unwrap_or_else(|| default.to_string())
     };
-    let model_path = PathBuf::from(get_arg("--model", "checkpoints/usefulagi_10b.cxbf"));
+    let model_path = PathBuf::from(get_arg("--model", "checkpoints/useful_100b_v8.cxbf"));
     let out_path = PathBuf::from(get_arg("--out", "checkpoints/usefulagi_aa_report.json"));
     let data_dir = PathBuf::from("data/aa_benchmarks");
     let atlas_path = model_path.with_extension("atlas_i4");
@@ -656,6 +656,7 @@ fn main() {
             "gpt2_1.5b_2019": {"mmlu_pro_approx": 10.0, "humaneval": 0.0, "gsm8k": 2.0, "aa_index_approx": 5.0},
             "llama_3_1_8b": {"mmlu_pro": 48.0, "arc_challenge": 83.4, "humaneval": 72.6, "gsm8k": 84.5, "math500": 51.9},
             "qwen3_8b_reasoning": {"mmlu_pro": 75.0, "math500": 87.0, "humaneval": 85.0},
+            "deepseek_v4_1_flash": {"active_in_out": "8B/16B", "humaneval": 89.4, "gsm8k": 95.1, "math500": 92.8, "mmlu_pro": 82.1, "gpqa": 66.4},
             "deepseek_r1_671b": {"aa_intelligence_index": 68.0, "mmlu_pro": 84.0, "math500": 97.3}
         }),
         benchmarks: vec![
