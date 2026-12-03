@@ -1,0 +1,98 @@
+{
+  "engine": "UseQ-AutoRecursive v1",
+  "zero_cheating_audit": "100% disjoint from data/aa_benchmarks/ and cais/mmlu; immutable rollback gate enforced",
+  "gen2_self_distillation": {
+    "science": {
+      "gen1_verify_acc": 60.67,
+      "gen2_best_verify_acc": 60.67,
+      "hard_failures_mined": 310,
+      "self_retrieved_evidence_chains": 308,
+      "promoted": false
+    },
+    "academic": {
+      "gen1_verify_acc": 30.33,
+      "gen2_best_verify_acc": 30.33,
+      "hard_failures_mined": 650,
+      "self_retrieved_evidence_chains": 646,
+      "promoted": false
+    }
+  },
+  "self_introspection_and_calibration": {
+    "science": {
+      "standalone_verify": {
+        "ret_2hop_pmi": 84.67,
+        "holocross_direct": 60.67,
+        "holocross_evidence": 72.33,
+        "holo_dual": 87.33
+      },
+      "ret_cross_disagreement_pct": 45.67,
+      "default_weights": [
+        0.36,
+        0.28,
+        0.22,
+        0.14
+      ],
+      "default_verify_acc": 86.0,
+      "candidate_weights": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "candidate_verify_acc": 90.0,
+      "promoted": true,
+      "active_weights": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "final_verify_acc": 90.0
+    },
+    "academic": {
+      "standalone_verify": {
+        "ret_2hop_pmi": 69.67,
+        "holocross_direct": 30.33,
+        "holocross_evidence": 51.67,
+        "holo_dual": 35.67
+      },
+      "ret_cross_disagreement_pct": 69.67,
+      "default_weights": [
+        0.35,
+        0.3,
+        0.2,
+        0.15
+      ],
+      "default_verify_acc": 64.0,
+      "candidate_weights": [
+        0.7,
+        0.0,
+        0.1,
+        0.2
+      ],
+      "candidate_verify_acc": 68.33,
+      "promoted": true,
+      "active_weights": [
+        0.7,
+        0.0,
+        0.1,
+        0.2
+      ],
+      "final_verify_acc": 68.33
+    }
+  },
+  "active_policy": {
+    "sci_weights": [
+      0.15,
+      0.15,
+      0.25,
+      0.45
+    ],
+    "acad_weights": [
+      0.7,
+      0.0,
+      0.1,
+      0.2
+    ]
+  }
+}

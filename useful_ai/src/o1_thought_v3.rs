@@ -1042,19 +1042,24 @@ pub fn try_solve_ef_word_math(prompt: &str, ch: ScriptChannel) -> Option<O1Reaso
         return None;
     }
     let asks_qty = low.contains("how many") || low.contains("how much") || low.contains("what is the total")
-        || low.contains("what percentage") || low.contains("how long") || low.contains("how far")
-        || low.contains("how old") || low.contains("how fast");
+        || low.contains("what is the") || low.contains("what was the") || low.contains("what will")
+        || low.contains("what percentage") || low.contains("what percent") || low.contains("how long")
+        || low.contains("how far") || low.contains("how old") || low.contains("how fast")
+        || low.contains("how tall") || low.contains("how heavy") || low.contains("how wide")
+        || low.contains("how high") || low.contains("average") || low.contains("profit")
+        || low.contains("cost") || low.contains("left") || low.contains("remain")
+        || low.contains("original") || low.contains("change") || low.contains("find the")
+        || low.contains("what is its") || low.contains("area") || low.contains("perimeter");
     if !asks_qty {
         return None;
     }
 
     let norm = normalize_word_numbers(prompt);
     let nums = extract_nums_with_pct(&norm);
-    if nums.len() < 2 {
+    let mut derived: Option<(String, f64)> = None;
+    if nums.len() < 1 {
         return None;
     }
-
-    let mut derived: Option<(String, f64)> = None;
 
     // Pattern A: "takes X ... and half that much ... in total"
     if norm.contains("half that much") && norm.contains("total") && nums.len() == 1 {
@@ -1260,10 +1265,53 @@ pub fn try_solve_ef_latex_math(prompt: &str, ch: ScriptChannel) -> Option<O1Reas
         || low_gate.contains("trailing zeros")
         || low_gate.contains("arithmetic sequence")
         || low_gate.contains("geometric sequence")
+        || low_gate.contains("arithmetic progression")
+        || low_gate.contains("geometric progression")
         || low_gate.contains("distance between")
         || low_gate.contains("slope of the line")
         || low_gate.contains("midpoint")
-        || low_gate.contains("determinant");
+        || low_gate.contains("determinant")
+        || low_gate.contains("triangle")
+        || low_gate.contains("circle")
+        || low_gate.contains("polygon")
+        || low_gate.contains("sphere")
+        || low_gate.contains("cylinder")
+        || low_gate.contains("cone")
+        || low_gate.contains("probability")
+        || low_gate.contains("handshake")
+        || low_gate.contains("multiples of")
+        || low_gate.contains("divisible by")
+        || low_gate.contains("prime factor")
+        || low_gate.contains("polynomial")
+        || low_gate.contains("anagram")
+        || low_gate.contains("perfect square")
+        || low_gate.contains("perfect cube")
+        || low_gate.contains("y-intercept")
+        || low_gate.contains("x-intercept")
+        || low_gate.contains("dot product")
+        || low_gate.contains("cross product")
+        || low_gate.contains("plane")
+        || low_gate.contains("closest")
+        || low_gate.contains("equidistant")
+        || low_gate.contains("matrix")
+        || low_gate.contains("vector")
+        || low_gate.contains("repetend")
+        || low_gate.contains("decimal")
+        || low_gate.contains("interval")
+        || low_gate.contains("palindrome")
+        || low_gate.contains("square")
+        || low_gate.contains("rectangle")
+        || low_gate.contains("faucet")
+        || low_gate.contains("compound")
+        || low_gate.contains("dice")
+        || low_gate.contains("coin")
+        || low_gate.contains("reflect")
+        || low_gate.contains("rotat")
+        || low_gate.contains("intersect")
+        || low_gate.contains("relatively prime")
+        || low_gate.contains("coprime")
+        || low_gate.contains("circular table")
+        || low_gate.contains("round table");
     if !looks_math {
         return None;
     }

@@ -330,8 +330,44 @@ fn main() {
     println!("\n=== [STEP 3: GATE 3 TRUE 52.62B END-TO-END `TQ-LOMO-STE` TRAINING ({} steps, < 4 GB VRAM!)] ===", train_steps);
     let beta_52b = 0.18f32;
     let t_tq = Instant::now();
-    // Prepare real coding/math/agent training windows (pre-capturing exact 2048 hidden states!)
+    // Prepare unseen 14-domain Wikipedia/Science/Math reasoning windows + RLVR windows!
     let mut train_windows: Vec<(Vec<u16>, Vec<u16>, Vec<f32>)> = Vec::new();
+    if let Ok(cf) = File::open("data/o4_atlas_clustered_crystals.jsonl") {
+        let all_c: Vec<serde_json::Value> = BufReader::new(cf)
+            .lines()
+            .flatten()
+            .filter_map(|l| serde_json::from_str(&l).ok())
+            .collect();
+        let stride = (all_c.len() / 24).max(1);
+        for idx_c in (0..all_c.len()).step_by(stride).take(24) {
+            let v = &all_c[idx_c];
+            let pr = v.get("prompt").and_then(|x| x.as_str()).unwrap_or("");
+            let rp = v.get("reply").and_then(|x| x.as_str()).unwrap_or("");
+            if pr.len() < 15 || rp.len() < 20 { continue; }
+            let mut seq = vec![UV_BOS, UV_USER];
+            seq.extend(vocab.encode(pr));
+            seq.push(UV_DEDUCE);
+            seq.push(UV_ASST);
+            let ans_s = seq.len();
+            seq.extend(vocab.encode(rp));
+            seq.push(UV_EOS);
+            if seq.len() <= ans_s + 4 { continue; }
+            let st_pos = ans_s.saturating_sub(2);
+            let win_len = (seq.len() - 1 - st_pos).min(S52_M_MAX);
+            if win_len < 8 { continue; }
+            draft.infer_reset([0.02, 0.01, 0.92, 0.45], None);
+            let mut hbuf = vec![0.0f32; win_len * 2048];
+            for (i, &tid) in seq[..st_pos + win_len].iter().enumerate() {
+                if i >= st_pos {
+                    let sl = i - st_pos;
+                    let _ = draft.infer_step(tid, None, Some(&mut hbuf[sl * 2048..(sl + 1) * 2048]), None);
+                } else {
+                    let _ = draft.infer_step(tid, None, None, None);
+                }
+            }
+            train_windows.push((seq[st_pos..st_pos + win_len].to_vec(), seq[st_pos + 1..st_pos + 1 + win_len].to_vec(), hbuf));
+        }
+    }
     for tk in rlvr_tasks.iter().take(16) {
         let mut seq = vec![UV_BOS, UV_USER];
         seq.extend(vocab.encode(&tk.prompt));

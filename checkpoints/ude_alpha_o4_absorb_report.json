@@ -1,0 +1,12 @@
+{
+  "model": "checkpoints/ude_alpha_800b.cxbf",
+  "col_start": 19296,
+  "col_end": 25416,
+  "basins_forged": 3060,
+  "rank_r": 8,
+  "crystals_loaded": 63027,
+  "crystals_absorbed": 24480,
+  "peak_vram_mb": 2275,
+  "under_4gb_vram": true,
+  "wall_s": 68.3
+}

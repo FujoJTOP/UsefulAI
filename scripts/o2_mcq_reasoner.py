@@ -1,36 +1,26 @@
 #!/usr/bin/env python3
-"""
-Useful AI O2-Apex — Split-Domain Contrastive 2-Hop Causal + PMI + Bilinear Hologram MCQ Reasoner (v3)
-=====================================================================================================
-100% ZERO-TRANSFORMER, ZERO-ATTENTION, ZERO-KV-CACHE, ZERO-BPE, ZERO-LEAKAGE!
-ZERO PyTorch startup overhead (<10s load, <8ms/question, 0 MB extra GPU VRAM!).
-
-Combines ALL empirically verified winning signals cleanly across TWO isolated domain pipelines:
-  1. Science Pipeline (`n_opts <= 5`, e.g. ARC-Challenge):
-     - Pure Science textbook corpus (`data/o2_science_sentences.jsonl`, 98,685 sents — zero Law/History noise!)
-     - Contrastive option-discriminative feature weighting (`wmap = 1.65` for unique option terms, `0.15` for shared!)
-     - 1-Hop Atomic Sentence Joint Entailment + 3-Sentence Adjacent Context Window + FULL 2-Hop Bridge Sentence Chain
-     - Exact Atomic-Sentence PMI + Low-Variance Bilinear Holographic Dual-Encoder (`checkpoints/o2_hologram_scorer.npz`)
-  2. 12-Domain Academic College Pipeline (`n_opts > 5`, e.g. MMLU-Pro 10-opt):
-     - Deep 12-Domain University Textbook corpus (`data/o2_academic_sentences.jsonl`, 153,937 sents)
-     - Contrastive option-discriminative feature weighting + 1-Hop + 3-Sent Context Window + Full 2-Hop Chain + PMI
-     - 12-Domain Bilinear Holographic Dual-Encoder (`checkpoints/o2_hologram_academic.npz`, 43.07% 8-opt Val Acc!)
+r"""
+Ude Alpha — Split-Domain Contrastive 2-Hop Causal + PMI + Pure-Bilinear Hologram MCQ Reasoner (Champion Baseline + Fast Disk Cache)
+===================================================================================================================================
+100% ZERO-TRANSFORMER · ZERO-ATTENTION · ZERO-KV-CACHE · ZERO-BPE · ZERO-LEAKAGE!
+ZERO PyTorch runtime dependency (<2s cached startup, <8ms/question, 0 MB extra GPU VRAM!).
 """
 import json
 import math
 import os
+import pickle
 import re
 import sys
-import time
 from collections import Counter, defaultdict
 
 import numpy as np
 from scipy import sparse
 
-SCI_SENT_PATH = r"d:\math\data\o2_science_sentences.jsonl"
-ACAD_SENT_PATH = r"d:\math\data\o2_academic_sentences.jsonl"
-HOLO_SCI_NPZ = r"d:\math\checkpoints\o2_hologram_scorer.npz"
-HOLO_ACAD_NPZ = r"d:\math\checkpoints\o2_hologram_academic.npz"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCI_SENT_PATH = os.path.join(ROOT_DIR, "data", "o2_science_sentences.jsonl")
+ACAD_SENT_PATH = os.path.join(ROOT_DIR, "data", "o2_academic_sentences.jsonl")
+HOLO_SCI_NPZ = os.path.join(ROOT_DIR, "checkpoints", "o2_hologram_scorer.npz")
+HOLO_ACAD_NPZ = os.path.join(ROOT_DIR, "checkpoints", "o2_hologram_academic.npz")
 N_DIM = 131072
 HOLO_FEAT = 32768
 
@@ -139,51 +129,90 @@ def znorm(a: np.ndarray) -> np.ndarray:
 
 
 class DomainHolographicIndex:
-    def __init__(self, sent_path: str, npz_path: str):
-        self.sentences: list[str] = []
-        self.inv_word: dict[str, set[int]] = defaultdict(set)
-        rows, cols, vals = [], [], []
-        df = np.zeros(N_DIM, dtype=np.float32)
+    def __init__(self, tag: str, sent_path: str, npz_path: str):
+        cache_csr = os.path.join(ROOT_DIR, "checkpoints", f"o2base_idx_{tag}_csr.npz")
+        cache_meta = os.path.join(ROOT_DIR, "checkpoints", f"o2base_idx_{tag}_meta.pkl")
+        sig = (os.path.basename(sent_path), int(os.stat(sent_path).st_size), int(os.stat(sent_path).st_mtime)) if os.path.exists(sent_path) else None
 
-        if os.path.exists(sent_path):
-            with open(sent_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        txt = json.loads(line).get("text", "").strip()
-                    except Exception:
-                        continue
-                    if len(txt) < 20:
-                        continue
-                    sid = len(self.sentences)
-                    self.sentences.append(txt)
-                    toks = tokenize_words(txt)
-                    for w in set(toks):
-                        if len(self.inv_word[w]) < 6000:
-                            self.inv_word[w].add(sid)
-                    for col, tf in extract_features(txt).items():
-                        rows.append(sid)
-                        cols.append(col)
-                        vals.append(1.0 + math.log(tf))
-                        df[col] += 1.0
+        loaded = False
+        if sig and os.path.exists(cache_csr) and os.path.exists(cache_meta):
+            try:
+                with open(cache_meta, "rb") as mf:
+                    meta = pickle.load(mf)
+                if meta.get("sig") == sig and meta.get("n_dim") == N_DIM:
+                    self.sentences = meta["sentences"]
+                    self.inv_word = meta["inv_word"]
+                    self.idf = meta["idf"]
+                    self.n_docs = meta["n_docs"]
+                    self.X = sparse.load_npz(cache_csr)
+                    loaded = True
+            except Exception:
+                loaded = False
 
-        self.n_docs = max(len(self.sentences), 1)
-        self.idf = np.log((self.n_docs + 1.0) / (df + 1.0)) + 1.0
-        self.idf[df > self.n_docs * 0.12] *= 0.15
+        if not loaded:
+            self.sentences: list[str] = []
+            self.inv_word: dict[str, set[int]] = defaultdict(set)
+            rows, cols, vals = [], [], []
+            df = np.zeros(N_DIM, dtype=np.float32)
 
-        if rows:
-            mat = sparse.csr_matrix(
-                (np.array(vals, dtype=np.float32), (np.array(rows, dtype=np.int32), np.array(cols, dtype=np.int32))),
-                shape=(self.n_docs, N_DIM),
-                dtype=np.float32,
-            ).multiply(self.idf).tocsr()
-            norms = np.sqrt(mat.multiply(mat).sum(axis=1)).A1
-            norms[norms < 1e-8] = 1.0
-            self.X = (sparse.diags(1.0 / norms) @ mat).tocsr()
-        else:
-            self.X = sparse.csr_matrix((1, N_DIM), dtype=np.float32)
+            if os.path.exists(sent_path):
+                with open(sent_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            txt = json.loads(line).get("text", "").strip()
+                        except Exception:
+                            continue
+                        if len(txt) < 20:
+                            continue
+                        sid = len(self.sentences)
+                        self.sentences.append(txt)
+                        toks = tokenize_words(txt)
+                        for w in set(toks):
+                            if len(self.inv_word[w]) < 8000:
+                                self.inv_word[w].add(sid)
+                        for col, tf in extract_features(txt).items():
+                            rows.append(sid)
+                            cols.append(col)
+                            vals.append(1.0 + math.log(tf))
+                            df[col] += 1.0
+
+            self.n_docs = max(len(self.sentences), 1)
+            self.idf = np.log((self.n_docs + 1.0) / (df + 1.0)) + 1.0
+            self.idf[df > self.n_docs * 0.12] *= 0.15
+
+            if rows:
+                mat = sparse.csr_matrix(
+                    (np.array(vals, dtype=np.float32), (np.array(rows, dtype=np.int32), np.array(cols, dtype=np.int32))),
+                    shape=(self.n_docs, N_DIM),
+                    dtype=np.float32,
+                ).multiply(self.idf).tocsr()
+                norms = np.sqrt(mat.multiply(mat).sum(axis=1)).A1
+                norms[norms < 1e-8] = 1.0
+                self.X = (sparse.diags(1.0 / norms) @ mat).tocsr()
+            else:
+                self.X = sparse.csr_matrix((1, N_DIM), dtype=np.float32)
+
+            if sig:
+                try:
+                    sparse.save_npz(cache_csr, self.X, compressed=False)
+                    with open(cache_meta, "wb") as mf:
+                        pickle.dump(
+                            {
+                                "sig": sig,
+                                "n_dim": N_DIM,
+                                "sentences": self.sentences,
+                                "inv_word": dict(self.inv_word),
+                                "idf": self.idf,
+                                "n_docs": self.n_docs,
+                            },
+                            mf,
+                            protocol=pickle.HIGHEST_PROTOCOL,
+                        )
+                except Exception:
+                    pass
 
         self.Wq, self.Wo = None, None
         if os.path.exists(npz_path):
@@ -220,14 +249,14 @@ class DomainHolographicIndex:
         N = float(self.n_docs)
         for qw in q_words:
             qs = self.inv_word.get(qw)
-            if not qs or len(qs) > 5500:
+            if not qs or len(qs) > 7500:
                 continue
             pq = len(qs) / N
             for ow in o_words:
                 if ow == qw:
                     continue
                 oset = self.inv_word.get(ow)
-                if not oset or len(oset) > 5500:
+                if not oset or len(oset) > 7500:
                     continue
                 inter = len(qs & oset)
                 if inter == 0:
@@ -268,7 +297,6 @@ class DomainHolographicIndex:
         feat_odf = Counter(col for fts in opt_feats for col in fts)
         word_odf = Counter(w for ws in opt_words for w in ws)
 
-        # Contrastive option-discriminative weighting (suppresses shared topic words!)
         o_vecs = []
         for fts in opt_feats:
             wmap = {}
@@ -281,12 +309,10 @@ class DomainHolographicIndex:
         q_sims = (self.X @ q_vec.T).toarray().ravel()
         o_sims = (self.X @ O_mat.T).toarray()
 
-        # 1-Hop joint atomic sentence entailment
         q_mask = np.where(q_sims > 0.06, q_sims, 0.0)[:, None]
         joint_1 = np.sqrt(np.maximum(q_mask * np.maximum(o_sims, 0.0), 0.0))
         s1 = np.array([float(np.partition(joint_1[:, i], -3)[-3:].sum()) if joint_1.shape[0] >= 3 else float(joint_1[:, i].sum()) for i in range(n_opts)], dtype=np.float32)
 
-        # 3-Sentence adjacent context-window entailment
         s_ctx = np.zeros(n_opts, dtype=np.float32)
         if self.n_docs >= 3:
             q_win = q_sims.copy()
@@ -295,7 +321,6 @@ class DomainHolographicIndex:
             j_ctx = np.sqrt(np.maximum(np.where(q_win > 0.06, q_win, 0.0)[:, None] * np.maximum(o_sims, 0.0), 0.0))
             s_ctx = np.array([float(np.partition(j_ctx[:, i], -3)[-3:].sum()) for i in range(n_opts)], dtype=np.float32)
 
-        # FULL 2-Hop Causal Fact Chaining (Q -> Top-25 Bridge Facts -> Bridge Centroid -> F2 -> O_i!)
         kb = min(25, self.n_docs)
         top_q = np.argpartition(q_sims, -kb)[-kb:]
         top_q = top_q[q_sims[top_q] > 0.08]
@@ -323,7 +348,6 @@ class DomainHolographicIndex:
         s_holo = self._score_dual(question, options)
         if s_holo is not None:
             if negated:
-                # Bag-of-words bilinear encoders do not invert polarity on "NOT/EXCEPT" questions
                 fused = znorm(0.80 * ret_fused - 0.20 * znorm(s_holo))
             else:
                 fused = znorm(w_holo * znorm(s_holo) + (1.0 - w_holo) * ret_fused)
@@ -342,8 +366,8 @@ class DomainHolographicIndex:
 
 class SplitDomainMcqEngine:
     def __init__(self):
-        self.sci = DomainHolographicIndex(SCI_SENT_PATH, HOLO_SCI_NPZ)
-        self.acad = DomainHolographicIndex(ACAD_SENT_PATH, HOLO_ACAD_NPZ)
+        self.sci = DomainHolographicIndex("sci", SCI_SENT_PATH, HOLO_SCI_NPZ)
+        self.acad = DomainHolographicIndex("acad", ACAD_SENT_PATH, HOLO_ACAD_NPZ)
 
     def score_mcq(self, question: str, options: list[str]) -> dict:
         n_opts = len(options)

@@ -39,6 +39,7 @@
 **/*.pt
 **/*.pth
 **/*.npz
+**/*.pkl
 **/*.safetensors
 **/*.onnx
 **/*.godel_bak

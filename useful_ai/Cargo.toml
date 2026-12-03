@@ -228,3 +228,8 @@ required-features = ["useful2"]
 name = "useful_p26_spine52b"
 path = "src/bin/useful_p26_spine52b.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_o4_atlas_absorb"
+path = "src/bin/useful_o4_atlas_absorb.rs"
+required-features = ["useful2"]

@@ -451,6 +451,14 @@ pub fn diff_expr(e: &Expr, var: char) -> Expr {
                     Box::new(Expr::Num(1.0)),
                     Box::new(Expr::Add(Box::new(Expr::Num(1.0)), Box::new(Expr::Pow(u.clone(), Box::new(Expr::Num(2.0)))))),
                 ),
+                "asin" => Expr::Div(
+                    Box::new(Expr::Num(1.0)),
+                    Box::new(Expr::Func("sqrt".to_string(), Box::new(Expr::Sub(Box::new(Expr::Num(1.0)), Box::new(Expr::Pow(u.clone(), Box::new(Expr::Num(2.0)))))))),
+                ),
+                "acos" => Expr::Neg(Box::new(Expr::Div(
+                    Box::new(Expr::Num(1.0)),
+                    Box::new(Expr::Func("sqrt".to_string(), Box::new(Expr::Sub(Box::new(Expr::Num(1.0)), Box::new(Expr::Pow(u.clone(), Box::new(Expr::Num(2.0)))))))),
+                ))),
                 "sinh" => Expr::Func("cosh".to_string(), u.clone()),
                 "cosh" => Expr::Func("sinh".to_string(), u.clone()),
                 _ => Expr::Num(0.0),
@@ -488,12 +496,15 @@ pub fn format_exact_real(v: f64) -> String {
     for (c_val, c_name) in [
         (PI, "π"),
         (PI * PI, "π^2"),
+        (PI.sqrt(), "√π"),
         (E, "e"),
         (E * E, "e^2"),
         (E * E * E, "e^3"),
         (2.0f64.ln(), "ln(2)"),
+        (3.0f64.ln(), "ln(3)"),
         (2.0f64.sqrt(), "√2"),
         (3.0f64.sqrt(), "√3"),
+        (5.0f64.sqrt(), "√5"),
     ] {
         let r = v / c_val;
         if (r - r.round()).abs() < 1e-6 && r.round().abs() <= 40.0 && r.round() != 0.0 {
@@ -552,6 +563,35 @@ fn gauss_legendre_integrate(e: &Expr, a: f64, b: f64) -> f64 {
         0.1012285362903763, 0.2223810344533745, 0.3137066458778873, 0.3626837833783620,
         0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763,
     ];
+    // Handle improper integral (-inf, +inf) by splitting into (-inf, 0] + [0, +inf)
+    if a.is_infinite() && a.is_sign_negative() && b.is_infinite() && b.is_sign_positive() {
+        return gauss_legendre_integrate(e, f64::NEG_INFINITY, 0.0)
+            + gauss_legendre_integrate(e, 0.0, f64::INFINITY);
+    }
+    // Handle improper integral (-inf, b] via x = b - t / (1 - t)
+    if a.is_infinite() && a.is_sign_negative() && b.is_finite() {
+        let panels = 128;
+        let h = 1.0 / panels as f64;
+        let mut total = 0.0;
+        for k in 0..panels {
+            let t0 = k as f64 * h;
+            let t1 = t0 + h;
+            let mid = 0.5 * (t0 + t1);
+            let half = 0.5 * h;
+            for j in 0..8 {
+                let t = mid + half * NODES[j];
+                let d = 1.0 - t;
+                if d > 1e-9 {
+                    let x = b - t / d;
+                    let fx = eval_expr(e, x, 0.0);
+                    if fx.is_finite() {
+                        total += WEIGHTS[j] * fx / (d * d);
+                    }
+                }
+            }
+        }
+        return total * 0.5 * h;
+    }
     // Handle improper integral [a, +inf) via u = t / (1 - t), dx = dt / (1 - t)^2
     if b.is_infinite() && b.is_sign_positive() && a.is_finite() {
         let panels = 128;
@@ -1105,6 +1145,33 @@ pub fn try_solve_higher_math(prompt: &str, ch: ScriptChannel) -> Option<HigherMa
                     None
                 };
                 if let Some(tgt) = target_opt {
+                    // For indeterminate 0/0 or inf/inf limits, verify via exact symbolic SymPy first (zero f64 cancellation!)
+                    if !eval_expr(&expr, tgt, 0.0).is_finite() {
+                        if let Some(resp) = crate::o1_thought_v3::sympy_rpc_call(&serde_json::json!({"mode": "higher_math", "prompt": prompt})) {
+                            if resp.get("ok").and_then(|x| x.as_bool()) == Some(true) {
+                                if let Some(ans_s) = resp.get("answer").and_then(|x| x.as_str()) {
+                                    let tr = resp.get("trace").and_then(|x| x.as_str()).unwrap_or(ans_s);
+                                    let tgt_s = format_exact_real(tgt);
+                                    let (think, ans) = match ch {
+                                        ScriptChannel::English => (
+                                            format!("Exact symbolic limit (L'Hôpital/Gruntz) for `{}` as x -> {}: {} -> {}.", expr_str, tgt_s, tr, ans_s),
+                                            format!("Evaluating the exact symbolic limit as $x \\to {}$:\n\n$$\\lim_{{x \\to {}}} \\left({}\\right) = \\mathbf{{{}}}$$\n\n**Final Answer**: **{}**", tgt_s, tgt_s, expr_str, ans_s, ans_s),
+                                        ),
+                                        _ => (
+                                            format!("对未定式极限 `{}` (x → {}) 执行严格符号求极限（洛必达/泰勒展开，零浮点截断误差）：{}，精确结果为 {}。", expr_str, tgt_s, tr, ans_s),
+                                            format!("严格符号求极限（消除未定式）：\n\n$$\\lim_{{x \\to {}}} \\left({}\\right) = \\mathbf{{{}}}$$\n\n**最终答案**：**{}**", tgt_s, expr_str, ans_s, ans_s),
+                                        ),
+                                    };
+                                    return Some(HigherMathSolution {
+                                        branch: "CALCULUS",
+                                        think_trace: enforce_script_purity(&think, ch),
+                                        answer_text: enforce_script_purity(&ans, ch),
+                                        short_answer: ans_s.to_string(),
+                                    });
+                                }
+                            }
+                        }
+                    }
                     if let Some(lim_v) = eval_limit_numeric(&expr, tgt) {
                         let exact_s = format_exact_real(lim_v);
                         let tgt_s = format_exact_real(tgt);
@@ -1572,6 +1639,53 @@ pub fn try_solve_higher_math(prompt: &str, ch: ScriptChannel) -> Option<HigherMa
                     answer_text: enforce_script_purity(&ans, ch),
                     short_answer: s,
                 });
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // BRANCH F: Exact Symbolic SymPy Fallback for HigherMath (0/0 limits,
+    //   improper integrals, infinite series, uniform/geometric distributions,
+    //   high-order symbolic derivatives & matrices!)
+    // ------------------------------------------------------------------------
+    let looks_hm = norm.contains("极限") || norm.contains("积分") || norm.contains("导数")
+        || norm.contains("偏导") || norm.contains("泰勒") || norm.contains("麦克劳林")
+        || norm.contains("行列式") || norm.contains("特征值") || norm.contains("级数")
+        || norm.contains("均匀分布") || norm.contains("几何分布") || norm.contains("微分方程")
+        || low.contains("limit") || low.contains("integral") || low.contains("derivative")
+        || low.contains("taylor") || low.contains("maclaurin") || low.contains("eigenvalue")
+        || low.contains("determinant") || low.contains("series") || low.contains("uniform distribution")
+        || low.contains("geometric distribution");
+    if looks_hm {
+        if let Some(resp) = crate::o1_thought_v3::sympy_rpc_call(&serde_json::json!({"mode": "higher_math", "prompt": prompt})) {
+            if resp.get("ok").and_then(|x| x.as_bool()) == Some(true) {
+                if let Some(ans_s) = resp.get("answer").and_then(|x| x.as_str()) {
+                    let tr = resp.get("trace").and_then(|x| x.as_str()).unwrap_or(ans_s);
+                    let br_str = resp.get("branch").and_then(|x| x.as_str()).unwrap_or("CALCULUS");
+                    let branch: &'static str = match br_str {
+                        "LINEAR_ALGEBRA" => "LINEAR_ALGEBRA",
+                        "ODE" => "ODE",
+                        "PROBABILITY" => "PROBABILITY",
+                        "NUMBER_THEORY_ALGEBRA" => "NUMBER_THEORY_ALGEBRA",
+                        _ => "CALCULUS",
+                    };
+                    let (think, ans) = match ch {
+                        ScriptChannel::English => (
+                            format!("Symbolic SymPy CAS verification: {}. Exact verified value = {}.", tr, ans_s),
+                            format!("Exact symbolic derivation:\n\n- {}\n\n**Final Answer**: **{}**", tr, ans_s),
+                        ),
+                        _ => (
+                            format!("符号计算机代数系统（SymPy CAS）严格推导与验算：{}，得到精确结果 {}。", tr, ans_s),
+                            format!("严格符号推导与验算：\n\n- {}\n\n**最终答案**：**{}**", tr, ans_s),
+                        ),
+                    };
+                    return Some(HigherMathSolution {
+                        branch,
+                        think_trace: enforce_script_purity(&think, ch),
+                        answer_text: enforce_script_purity(&ans, ch),
+                        short_answer: ans_s.to_string(),
+                    });
+                }
             }
         }
     }
