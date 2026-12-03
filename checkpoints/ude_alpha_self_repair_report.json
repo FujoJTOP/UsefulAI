@@ -1,0 +1,110 @@
+{
+  "schema": "ude_alpha_self_repair_v1",
+  "timestamp_utc": "2026-12-03T20:05:54.010460+00:00",
+  "total_tasks": 12,
+  "repaired_count": 12,
+  "self_repair_pct": 100.0,
+  "gate3_target_pct": 50.0,
+  "gate3_self_repair_passed": true,
+  "total_candidate_patches_tried": 54,
+  "proposal_acceptance_rate_pct": 22.2,
+  "wall_s": 5.66,
+  "tasks": [
+    {
+      "id": "sr_01_carnot_sign",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Add->Sub",
+      "candidates_tried": 1
+    },
+    {
+      "id": "sr_02_parallel_resistors",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Mult->Div",
+      "candidates_tried": 1
+    },
+    {
+      "id": "sr_03_wacc_tax_shield",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Add->Sub",
+      "candidates_tried": 7
+    },
+    {
+      "id": "sr_04_spending_multiplier",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Add->Sub",
+      "candidates_tried": 2
+    },
+    {
+      "id": "sr_05_amdahl_speedup",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Mult->Div",
+      "candidates_tried": 8
+    },
+    {
+      "id": "sr_06_slot_bounds_off_by_one",
+      "module": "rsi_pot_vm_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "CmpOp Gt->GtE",
+      "candidates_tried": 4
+    },
+    {
+      "id": "sr_07_znorm_sign",
+      "module": "o2_mcq_reasoner_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Add->Sub",
+      "candidates_tried": 8
+    },
+    {
+      "id": "sr_08_kinetic_energy_coeff",
+      "module": "o2_sympy_solver_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "Const 2.0->0.5",
+      "candidates_tried": 7
+    },
+    {
+      "id": "sr_09_spring_pe",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "SquareVar(x)",
+      "candidates_tried": 2
+    },
+    {
+      "id": "sr_10_ece_abs_diff",
+      "module": "rsi_train_nli_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "WrapSubWithAbs",
+      "candidates_tried": 7
+    },
+    {
+      "id": "sr_11_hw_guard_temp_cmp",
+      "module": "rsi_hw_guard_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "CmpOp Gt->Lt",
+      "candidates_tried": 2
+    },
+    {
+      "id": "sr_12_gordon_growth",
+      "module": "o6_stem_college_copy",
+      "pre_failed": true,
+      "repaired": true,
+      "patch_type": "BinOp Add->Sub",
+      "candidates_tried": 5
+    }
+  ]
+}

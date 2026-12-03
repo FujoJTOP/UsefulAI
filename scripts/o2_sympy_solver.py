@@ -2717,7 +2717,7 @@ def solve_word_math(prompt: str, allow_neural: bool = False) -> dict | None:
         if q_asks_word_num and not any(k in low for k in ifeval_cues) and not any(k in low for k in latex_cues):
             try:
                 import rsi_deltapot_infer as _dp
-                r_dp = _dp.solve_deltapot(prompt, beam_size=24, min_conf=0.0, min_votes=1, use_gpu=False)
+                r_dp = _dp.solve_deltapot(prompt, beam_size=32, min_conf=0.0, min_votes=1, use_gpu=False)
                 if r_dp and r_dp.get('ok'):
                     return r_dp
             except Exception:
@@ -2991,6 +2991,14 @@ def solve_stem_mcq(question: str, options: list[tuple[str, str]]) -> dict | None
                 matches.append(lbl)
         if len(matches) == 1:
             return {'ok': True, 'label': matches[0], 'trace': f'{trace} -> uniquely matches Option {matches[0]}'}
+
+    try:
+        import o6_stem_college as _o6s
+        r6 = _o6s.solve_college_stem_extra(question, options, _extract_opt_number)
+        if r6 and r6.get('ok'):
+            return r6
+    except Exception:
+        pass
 
     return None
 

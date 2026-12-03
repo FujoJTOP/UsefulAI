@@ -141,6 +141,16 @@ def build_self_model(aa_path: str = None, spine_path: str = None, deltapot_path:
             "gate_decision": status,
         })
 
+    # Load live calibrated ECE (`rsi_nli_delta_report.json`) & Self-Repair (`ude_alpha_self_repair_report.json`)
+    nli_rep = _load_json(os.path.join(CKPT_DIR, "rsi_nli_delta_report.json")) or {}
+    sr_rep = _load_json(os.path.join(CKPT_DIR, "ude_alpha_self_repair_report.json")) or {}
+    ece_pct = None
+    if nli_rep.get("fused_val_verify"):
+        ece_pct = float(nli_rep["fused_val_verify"].get("ece_pct", 99.0))
+    elif nli_rep.get("base_val_verify"):
+        ece_pct = float(nli_rep["base_val_verify"].get("ece_pct", 99.0))
+    sr_pct = float(sr_rep.get("self_repair_pct", 0.0)) if sr_rep else None
+
     # Evaluate Proposal 27 Four-Gate Privilege Ladder
     gate2_checks = {
         "humaneval_ge_90": {"current": humaneval, "target": 90.0, "passed": humaneval >= 90.0, "gap": round(max(0.0, 90.0 - humaneval), 2)},
@@ -149,6 +159,7 @@ def build_self_model(aa_path: str = None, spine_path: str = None, deltapot_path:
         "math500_ge_40": {"current": math500, "target": 40.0, "passed": math500 >= 40.0, "gap": round(max(0.0, 40.0 - math500), 2)},
         "arc_c_ge_70": {"current": arc_c, "target": 70.0, "passed": arc_c >= 70.0, "gap": round(max(0.0, 70.0 - arc_c), 2)},
         "mmlu_pro_ge_45": {"current": mmlu_pro, "target": 45.0, "passed": mmlu_pro >= 45.0, "gap": round(max(0.0, 45.0 - mmlu_pro), 2)},
+        "ece_lt_10": {"current": ece_pct, "target": 10.0, "passed": (ece_pct is not None and ece_pct < 10.0), "gap": round(max(0.0, (ece_pct or 10.0) - 10.0), 2)},
     }
     gate2_passed = all(c["passed"] for c in gate2_checks.values())
 
@@ -158,6 +169,7 @@ def build_self_model(aa_path: str = None, spine_path: str = None, deltapot_path:
         "math500_ge_70": {"current": math500, "target": 70.0, "passed": math500 >= 70.0, "gap": round(max(0.0, 70.0 - math500), 2)},
         "arc_c_ge_85": {"current": arc_c, "target": 85.0, "passed": arc_c >= 85.0, "gap": round(max(0.0, 85.0 - arc_c), 2)},
         "mmlu_pro_ge_65": {"current": mmlu_pro, "target": 65.0, "passed": mmlu_pro >= 65.0, "gap": round(max(0.0, 65.0 - mmlu_pro), 2)},
+        "self_repair_ge_50": {"current": sr_pct, "target": 50.0, "passed": (sr_pct is not None and sr_pct >= 50.0), "gap": round(max(0.0, 50.0 - (sr_pct or 0.0)), 2)},
     }
     gate3_passed = gate2_passed and all(c["passed"] for c in gate3_checks.values())
 

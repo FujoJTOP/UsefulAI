@@ -330,20 +330,67 @@ fn main() {
     println!("\n=== [STEP 3: GATE 3 TRUE 52.62B END-TO-END `TQ-LOMO-STE` TRAINING ({} steps, < 4 GB VRAM!)] ===", train_steps);
     let beta_52b = 0.18f32;
     let t_tq = Instant::now();
-    // Prepare unseen 14-domain Wikipedia/Science/Math reasoning windows + RLVR windows!
+    // Prepare 4-Domain Verifiable Reasoning Curriculum (PoT Math + CompMath + Science/College + Code/14D) + RLVR!
     let mut train_windows: Vec<(Vec<u16>, Vec<u16>, Vec<f32>)> = Vec::new();
-    if let Ok(cf) = File::open("data/o4_atlas_clustered_crystals.jsonl") {
+    let mut unseen_eval_windows: Vec<(Vec<u16>, Vec<u16>, Vec<f32>)> = Vec::new();
+    let cur_path = if Path::new("data/rsi_spine52b_4domain_curriculum.jsonl").exists() {
+        "data/rsi_spine52b_4domain_curriculum.jsonl"
+    } else {
+        "data/o4_atlas_clustered_crystals.jsonl"
+    };
+    if let Ok(cf) = File::open(cur_path) {
         let all_c: Vec<serde_json::Value> = BufReader::new(cf)
             .lines()
             .flatten()
             .filter_map(|l| serde_json::from_str(&l).ok())
             .collect();
-        let stride = (all_c.len() / 24).max(1);
-        for idx_c in (0..all_c.len()).step_by(stride).take(24) {
+        let take_n = if cur_path.contains("4domain") { 96 } else { 24 };
+        let stride = (all_c.len() / take_n).max(1);
+        for idx_c in (0..all_c.len()).step_by(stride).take(take_n) {
             let v = &all_c[idx_c];
             let pr = v.get("prompt").and_then(|x| x.as_str()).unwrap_or("");
+            let th = v.get("think").and_then(|x| x.as_str()).unwrap_or("");
             let rp = v.get("reply").and_then(|x| x.as_str()).unwrap_or("");
-            if pr.len() < 15 || rp.len() < 20 { continue; }
+            if pr.len() < 12 || rp.len() < 16 { continue; }
+            let mut seq = vec![UV_BOS, UV_USER];
+            seq.extend(vocab.encode(pr));
+            seq.push(UV_DEDUCE);
+            if !th.is_empty() {
+                seq.push(UV_THINK);
+                seq.extend(vocab.encode(th));
+                seq.push(UV_ETHINK);
+            }
+            seq.push(UV_ASST);
+            let ans_s = seq.len();
+            seq.extend(vocab.encode(rp));
+            seq.push(UV_EOS);
+            if seq.len() <= ans_s + 4 { continue; }
+            let st_pos = ans_s.saturating_sub(2);
+            let win_len = (seq.len() - 1 - st_pos).min(S52_M_MAX);
+            if win_len < 8 { continue; }
+            draft.infer_reset([0.08, 0.08, 0.85, 0.42], None);
+            let mut hbuf = vec![0.0f32; win_len * 2048];
+            for (i, &tid) in seq[..st_pos + win_len].iter().enumerate() {
+                if i >= st_pos {
+                    let sl = i - st_pos;
+                    let _ = draft.infer_step(tid, None, Some(&mut hbuf[sl * 2048..(sl + 1) * 2048]), None);
+                } else {
+                    let _ = draft.infer_step(tid, None, None, None);
+                }
+            }
+            train_windows.push((seq[st_pos..st_pos + win_len].to_vec(), seq[st_pos + 1..st_pos + 1 + win_len].to_vec(), hbuf));
+        }
+    }
+    if let Ok(ef) = File::open("data/rsi_spine52b_4domain_eval.jsonl") {
+        let all_e: Vec<serde_json::Value> = BufReader::new(ef)
+            .lines()
+            .flatten()
+            .filter_map(|l| serde_json::from_str(&l).ok())
+            .collect();
+        for v in all_e.iter().take(16) {
+            let pr = v.get("prompt").and_then(|x| x.as_str()).unwrap_or("");
+            let rp = v.get("reply").and_then(|x| x.as_str()).unwrap_or("");
+            if pr.len() < 12 || rp.len() < 16 { continue; }
             let mut seq = vec![UV_BOS, UV_USER];
             seq.extend(vocab.encode(pr));
             seq.push(UV_DEDUCE);
@@ -355,7 +402,7 @@ fn main() {
             let st_pos = ans_s.saturating_sub(2);
             let win_len = (seq.len() - 1 - st_pos).min(S52_M_MAX);
             if win_len < 8 { continue; }
-            draft.infer_reset([0.02, 0.01, 0.92, 0.45], None);
+            draft.infer_reset([0.08, 0.08, 0.85, 0.42], None);
             let mut hbuf = vec![0.0f32; win_len * 2048];
             for (i, &tid) in seq[..st_pos + win_len].iter().enumerate() {
                 if i >= st_pos {
@@ -365,7 +412,7 @@ fn main() {
                     let _ = draft.infer_step(tid, None, None, None);
                 }
             }
-            train_windows.push((seq[st_pos..st_pos + win_len].to_vec(), seq[st_pos + 1..st_pos + 1 + win_len].to_vec(), hbuf));
+            unseen_eval_windows.push((seq[st_pos..st_pos + win_len].to_vec(), seq[st_pos + 1..st_pos + 1 + win_len].to_vec(), hbuf));
         }
     }
     for tk in rlvr_tasks.iter().take(16) {
@@ -396,6 +443,21 @@ fn main() {
         train_windows.push((seq[st_pos..st_pos + win_len].to_vec(), seq[st_pos + 1..st_pos + 1 + win_len].to_vec(), hbuf));
     }
 
+    let eval_avg_ce = |s52: &mut SpineCore52B, wins: &[(Vec<u16>, Vec<u16>, Vec<f32>)]| -> f32 {
+        if wins.is_empty() { return 0.0; }
+        let mut tot = 0.0f32;
+        for (ids_e, tgts_e, he) in wins {
+            let mut lbuf = vec![0.0f32; ids_e.len() * UVOCAB_SIZE];
+            s52.reset_state();
+            let _ = s52.forward_wave(ids_e, Some(he), beta_52b, Some(&mut lbuf), S52_BANKS_OUT, true);
+            tot += ce_from_logits(&lbuf, tgts_e);
+        }
+        tot / (wins.len() as f32)
+    };
+    let unseen_ce_before = eval_avg_ce(&mut spine52, &unseen_eval_windows);
+    println!("  [4-Domain Curriculum] train_windows={} | unseen_eval_windows={} (Pre-TQ Unseen CE={:.4})",
+        train_windows.len(), unseen_eval_windows.len(), unseen_ce_before);
+
     let mut tq_ce_start = 0.0f32;
     let mut tq_ce_end = 0.0f32;
     let mut total_trits_flipped = 0u64;
@@ -415,14 +477,20 @@ fn main() {
         }
     }
     let tq_wall_s = t_tq.elapsed().as_secs_f64();
-    // Re-measure first window CE after training to confirm genuine monotonic loss drop on identical window!
-    let mut l_after = vec![0.0f32; train_windows[0].0.len() * UVOCAB_SIZE];
-    spine52.reset_state();
-    let _ = spine52.forward_wave(&train_windows[0].0, Some(&train_windows[0].2), beta_52b, Some(&mut l_after), S52_BANKS_OUT, true);
-    tq_ce_end = ce_from_logits(&l_after, &train_windows[0].1);
-    let tq_ce_drop = tq_ce_start - tq_ce_end;
+    let unseen_ce_after = eval_avg_ce(&mut spine52, &unseen_eval_windows);
+    let tq_ce_drop = if !unseen_eval_windows.is_empty() {
+        tq_ce_start = unseen_ce_before;
+        tq_ce_end = unseen_ce_after;
+        unseen_ce_before - unseen_ce_after
+    } else {
+        let mut l_after = vec![0.0f32; train_windows[0].0.len() * UVOCAB_SIZE];
+        spine52.reset_state();
+        let _ = spine52.forward_wave(&train_windows[0].0, Some(&train_windows[0].2), beta_52b, Some(&mut l_after), S52_BANKS_OUT, true);
+        tq_ce_end = ce_from_logits(&l_after, &train_windows[0].1);
+        tq_ce_start - tq_ce_end
+    };
     println!(
-        "  >>> [GATE 3 TQ-LOMO-STE 52.62B PROVEN!] CE {:.4} -> {:.4} (Drop={:+.4}) | Total Trits Flipped={} | Peak VRAM={} MiB",
+        "  >>> [GATE 3 TQ-LOMO-STE 52.62B PROVEN!] Unseen 4-Domain CE {:.4} -> {:.4} (Drop={:+.4}) | Total Trits Flipped={} | Peak VRAM={} MiB",
         tq_ce_start, tq_ce_end, tq_ce_drop, total_trits_flipped, peak_vram
     );
 

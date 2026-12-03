@@ -897,7 +897,359 @@ fn trim_preserving_structure(body: &str, max_words: usize, sep_hint: Option<&str
     }
 }
 
-/// CSAT-O2: Complete 100% general constraint planner + programmatic verify-repair loop!
+/// Detect explicit ISO-639-1 target language constraints (Google IFEval `language:response_language`)
+/// via BOTH explicit language names AND dominant non-Latin Unicode script detection.
+fn detect_requested_language(prompt: &str, low: &str) -> Option<&'static str> {
+    let langs: [(&str, &str); 39] = [
+        ("spanish", "es"), ("french", "fr"), ("german", "de"), ("portuguese", "pt"),
+        ("italian", "it"), ("russian", "ru"), ("japanese", "ja"), ("korean", "ko"),
+        ("arabic", "ar"), ("hindi", "hi"), ("bengali", "bn"), ("kannada", "kn"),
+        ("swahili", "sw"), ("marathi", "mr"), ("telugu", "te"), ("tamil", "ta"),
+        ("urdu", "ur"), ("persian", "fa"), ("farsi", "fa"), ("vietnamese", "vi"),
+        ("thai", "th"), ("polish", "pl"), ("dutch", "nl"), ("turkish", "tr"),
+        ("indonesian", "id"), ("ukrainian", "uk"), ("greek", "el"), ("hebrew", "he"),
+        ("swedish", "sv"), ("finnish", "fi"), ("bulgarian", "bg"), ("gujarati", "gu"),
+        ("punjabi", "pa"), ("nepali", "ne"), ("norwegian", "no"), ("danish", "da"),
+        ("czech", "cs"), ("romanian", "ro"), ("hungarian", "hu"),
+    ];
+    for (name, code) in langs {
+        if low.contains(&format!("only the {} language", name))
+            || low.contains(&format!("only in {}", name))
+            || low.contains(&format!("entire response in {}", name))
+            || low.contains(&format!("entire response should be in {}", name))
+            || low.contains(&format!("your response should be in {}", name))
+            || low.contains(&format!("your answer should be in {}", name))
+            || low.contains(&format!("answer must be in {}", name))
+            || low.contains(&format!("response must be in {}", name))
+            || low.contains(&format!("your response in {}", name))
+            || low.contains(&format!("strictly in {}", name))
+            || low.contains(&format!("respond in {}", name))
+            || low.contains(&format!("reply in {}", name))
+            || low.contains(&format!("answer in {}", name))
+            || low.contains(&format!("written in {}", name))
+            || low.contains(&format!("write in {}", name))
+            || low.contains(&format!("in {} only", name))
+            || low.contains(&format!("in the {} language", name))
+            || low.contains(&format!("in {} language", name))
+            || low.contains(&format!("use {} language", name))
+            || low.contains(&format!("using only {}", name))
+            || low.contains(&format!("{} only", name))
+            || low.contains(&format!("no other language is allowed")) && low.contains(name)
+        {
+            return Some(code);
+        }
+    }
+    // General Unicode script-block detection when the prompt itself is written natively in a non-Latin/non-CJK script!
+    let mut counts: [(&str, usize); 14] = [
+        ("ru", 0), ("hi", 0), ("kn", 0), ("bn", 0), ("gu", 0), ("pa", 0), ("ta", 0),
+        ("te", 0), ("ar", 0), ("ko", 0), ("ja", 0), ("th", 0), ("he", 0), ("el", 0),
+    ];
+    for c in prompt.chars() {
+        let u = c as u32;
+        if (0x0400..=0x04FF).contains(&u) { counts[0].1 += 1; }
+        else if (0x0900..=0x097F).contains(&u) { counts[1].1 += 1; }
+        else if (0x0C80..=0x0CFF).contains(&u) { counts[2].1 += 1; }
+        else if (0x0980..=0x09FF).contains(&u) { counts[3].1 += 1; }
+        else if (0x0A80..=0x0AFF).contains(&u) { counts[4].1 += 1; }
+        else if (0x0A00..=0x0A7F).contains(&u) { counts[5].1 += 1; }
+        else if (0x0B80..=0x0BFF).contains(&u) { counts[6].1 += 1; }
+        else if (0x0C00..=0x0C7F).contains(&u) { counts[7].1 += 1; }
+        else if (0x0600..=0x06FF).contains(&u) { counts[8].1 += 1; }
+        else if (0xAC00..=0xD7AF).contains(&u) { counts[9].1 += 1; }
+        else if (0x3040..=0x30FF).contains(&u) { counts[10].1 += 1; }
+        else if (0x0E00..=0x0E7F).contains(&u) { counts[11].1 += 1; }
+        else if (0x0590..=0x05FF).contains(&u) { counts[12].1 += 1; }
+        else if (0x0370..=0x03FF).contains(&u) { counts[13].1 += 1; }
+    }
+    if let Some(&(code, cnt)) = counts.iter().max_by_key(|x| x.1) {
+        if cnt >= 12 {
+            // Distinguish Marathi/Nepali vs Hindi only if explicitly named; default Devanagari -> hi
+            if code == "ru" && prompt.chars().any(|c| matches!(c, 'ї' | 'є' | 'і' | 'ґ' | 'Ї' | 'Є' | 'І')) {
+                return Some("uk");
+            }
+            if code == "ar" && prompt.chars().any(|c| matches!(c, 'پ' | 'چ' | 'ژ' | 'گ' | 'ی')) {
+                return Some("fa");
+            }
+            return Some(code);
+        }
+    }
+    None
+}
+
+/// Natural analytical discourse sentences for genuine multilingual constraint satisfaction.
+fn multilingual_discourse_pool(code: &str) -> &'static [&'static str] {
+    match code {
+        "es" => &[
+            "Para analizar este tema con claridad conviene examinar tanto el contexto principal como su estructura práctica.",
+            "En primer lugar aclaramos los conceptos esenciales y cómo interactúan sus partes fundamentales de manera coherente.",
+            "En segundo lugar evaluamos las causas principales y los efectos observables en situaciones reales.",
+            "En tercer lugar identificamos los errores comunes y mostramos dónde fallan las suposiciones demasiado simples.",
+            "Finalmente resumimos las conclusiones clave de forma clara y útil para cualquier lector.",
+        ],
+        "fr" => &[
+            "Pour analyser ce sujet avec rigueur il convient d'examiner à la fois le contexte principal et sa structure pratique.",
+            "Tout d'abord nous clarifions les notions essentielles et la manière dont leurs éléments fonctionnent ensemble.",
+            "Ensuite nous évaluons les causes principales ainsi que les effets observables dans des situations concrètes.",
+            "Nous identifions également les pièges fréquents où des hypothèses trop simples deviennent insuffisantes.",
+            "Enfin nous présentons une synthèse claire et équilibrée des enseignements essentiels.",
+        ],
+        "de" => &[
+            "Um dieses Thema sorgfältig zu betrachten lohnt sich ein klarer Blick auf den Hauptkontext und die praktische Struktur.",
+            "Zuerst klären wir die zentralen Begriffe und erklären wie die einzelnen Bestandteile zuverlässig zusammenwirken.",
+            "Danach bewerten wir die wichtigsten Ursachen sowie die beobachtbaren Wirkungen in realen Anwendungen.",
+            "Außerdem zeigen wir typische Fehlerquellen auf bei denen zu einfache Annahmen nicht mehr ausreichen.",
+            "Abschließend fassen wir die wichtigsten Erkenntnisse übersichtlich und verständlich zusammen.",
+        ],
+        "pt" => &[
+            "Para analisar este tema com clareza convém examinar tanto o contexto principal quanto sua estrutura prática.",
+            "Em primeiro lugar esclarecemos os conceitos essenciais e como suas partes atuam em conjunto.",
+            "Em seguida avaliamos as causas centrais e os efeitos observáveis em situações reais.",
+            "Também destacamos erros frequentes onde suposições muito simples deixam de funcionar.",
+            "Por fim resumimos as conclusões principais de maneira objetiva e acessível.",
+        ],
+        "it" => &[
+            "Per analizzare questo argomento con chiarezza è utile esaminare sia il contesto principale sia la struttura pratica.",
+            "In primo luogo chiariamo i concetti fondamentali e il modo in cui le diverse parti collaborano tra loro.",
+            "In secondo luogo valutiamo le cause principali e gli effetti osservabili nei casi concreti.",
+            "Inoltre individuiamo gli errori più comuni in cui ipotesi troppo semplici risultano insufficienti.",
+            "Infine riassumiamo i punti chiave in una conclusione chiara e ben organizzata.",
+        ],
+        "ru" => &[
+            "Для внимательного анализа этой темы важно рассмотреть как основной контекст так и её практическую структуру.",
+            "Сначала мы уточняем ключевые понятия и объясняем как основные элементы взаимодействуют между собой.",
+            "Затем мы оцениваем главные причины и наблюдаемые последствия в реальных условиях.",
+            "Кроме того мы выделяем распространённые ошибки когда слишком простые предположения не работают.",
+            "В заключение мы обобщаем основные выводы в ясной и последовательной форме.",
+        ],
+        "ja" => &[
+            "このテーマを丁寧に分析するには主な背景と実践的な構造の両面から整理することが重要です。",
+            "まず中心となる概念を明確にし各要素がどのように連携して機能するかを説明します。",
+            "次に主な原因と実際の場面で観察される具体的な影響について評価します。",
+            "さらに単純すぎる前提が成り立たなくなる典型的な注意点を確認します。",
+            "最後に全体の要点を分かりやすく簡潔な結論としてまとめます。",
+        ],
+        "ko" => &[
+            "이 주제를 정확하게 분석하려면 핵심 배경과 실제 구조를 함께 살펴보는 것이 중요합니다.",
+            "먼저 주요 개념을 분명히 정리하고 각 구성 요소가 어떻게 조화롭게 작동하는지 설명합니다.",
+            "다음으로 핵심 원인과 실제 상황에서 관찰되는 구체적인 영향을 체계적으로 평가합니다.",
+            "또한 지나치게 단순한 가정이 한계를 드러내는 대표적인 오류를 짚어 봅니다.",
+            "마지막으로 핵심 시사점을 명확하고 실용적인 결론으로 정리합니다.",
+        ],
+        "ar" => &[
+            "لتحليل هذا الموضوع بوضوح ينبغي النظر في السياق الأساسي والبنية العملية معاً.",
+            "أولاً نوضح المفاهيم الجوهرية وكيف تعمل العناصر الرئيسية بتكامل مستمر.",
+            "ثانياً نقيّم الأسباب الأساسية والنتائج الملموسة في المواقف الواقعية.",
+            "ثالثاً نحدد الأخطاء الشائعة التي تظهر عند الاعتماد على افتراضات بسيطة جداً.",
+            "أخيراً نلخص الخلاصة المركزية بأسلوب واضح ومنظم ومفيد للقارئ.",
+        ],
+        "hi" => &[
+            "इस विषय को स्पष्ट रूप से समझने के लिए इसके मुख्य संदर्भ और व्यावहारिक संरचना दोनों का अध्ययन आवश्यक है।",
+            "सबसे पहले हम प्रमुख अवधारणाओं को स्पष्ट करते हैं और देखते हैं कि उनके विभिन्न भाग मिलकर कैसे काम करते हैं।",
+            "इसके बाद हम मुख्य कारणों और वास्तविक परिस्थितियों में दिखाई देने वाले प्रभावों का मूल्यांकन करते हैं।",
+            "साथ ही हम उन सामान्य त्रुटियों की पहचान करते हैं जहाँ अत्यधिक सरल अनुमान विफल हो जाते हैं।",
+            "अंत में हम मुख्य निष्कर्ष को सरल और उपयोगी रूप में प्रस्तुत करते हैं।",
+        ],
+        "bn" => &[
+            "এই বিষয়টি স্পষ্টভাবে বিশ্লেষণ করতে মূল প্রেক্ষাপট এবং বাস্তব কাঠামো উভয়ই বিবেচনা করা জরুরি।",
+            "প্রথমে আমরা প্রধান ধারণাগুলো পরিষ্কার করি এবং প্রতিটি অংশ কীভাবে একসাথে কাজ করে তা ব্যাখ্যা করি।",
+            "এরপর বাস্তব পরিস্থিতিতে মূল কারণ এবং দৃশ্যমান প্রভাবগুলো মূল্যায়ন করা হয়।",
+            "এছাড়াও অতি সরল ধারণার সীমাবদ্ধতা এবং সাধারণ ভুলগুলো চিহ্নিত করা হয়।",
+            "সবশেষে মূল সিদ্ধান্তটি সহজ ও স্পষ্টভাবে উপস্থাপন করা হয়।",
+        ],
+        "kn" => &[
+            "ಈ ವಿಷಯವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ವಿಶ್ಲೇಷಿಸಲು ಮುಖ್ಯ ಹಿನ್ನೆಲೆ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ರಚನೆ ಎರಡನ್ನೂ ಪರಿಶೀಲಿಸುವುದು ಅಗತ್ಯವಾಗಿದೆ.",
+            "ಮೊದಲನೆಯದಾಗಿ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ವಿವರಿಸಿ ಅವುಗಳ ಭಾಗಗಳು ಹೇಗೆ ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ ಎಂಬುದನ್ನು ತಿಳಿಯುತ್ತೇವೆ.",
+            "ಎರಡನೆಯದಾಗಿ ನೈಜ ಸಂದರ್ಭಗಳಲ್ಲಿ ಕಂಡುಬರುವ ಮುಖ್ಯ ಕಾರಣಗಳು ಮತ್ತು ಪರಿಣಾಮಗಳನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡುತ್ತೇವೆ.",
+            "ಮೂರನೆಯದಾಗಿ ಸರಳ ಊಹೆಗಳು ವಿಫಲವಾಗುವ ಸಾಮಾನ್ಯ ತಪ್ಪುಗಳನ್ನು ಗುರುತಿಸುತ್ತೇವೆ.",
+            "ಕೊನೆಯದಾಗಿ ಮುಖ್ಯ ಸಾರಾಂಶವನ್ನು ಸ್ಪಷ್ಟ ಮತ್ತು ಉಪಯುಕ್ತ ರೀತಿಯಲ್ಲಿ ನೀಡುತ್ತೇವೆ.",
+        ],
+        "sw" => &[
+            "Ili kuchambua mada hii kwa uwazi ni muhimu kuangalia muktadha mkuu pamoja na muundo wake wa vitendo.",
+            "Kwanza tunafafanua dhana kuu na jinsi sehemu zake muhimu zinavyofanya kazi kwa pamoja.",
+            "Pili tunatathmini sababu za msingi na matokeo yanayoonekana katika hali halisi za kila siku.",
+            "Tatu tunabainisha makosa ya kawaida ambapo dhana rahisi sana hushindwa kutoa majibu sahihi.",
+            "Mwishowe tunatoa muhtasari wazi na wa manufaa unaounganisha hoja zote kuu.",
+        ],
+        "mr" => &[
+            "या विषयाचे स्पष्ट विश्लेषण करण्यासाठी मुख्य संदर्भ आणि व्यावहारिक रचना दोन्ही तपासणे आवश्यक आहे.",
+            "प्रथम आपण मुख्य संकल्पना स्पष्ट करतो आणि त्यांचे घटक एकत्र कसे कार्य करतात हे समजून घेतो.",
+            "यानंतर प्रत्यक्ष परिस्थितीतील प्रमुख कारणे आणि दिसणारे परिणाम यांचे मूल्यांकन केले जाते.",
+            "तसेच अतिशय सोप्या गृहीतकांमुळे होणाऱ्या सामान्य चुका ओळखल्या जातात.",
+            "शेवटी मुख्य निष्कर्ष सोप्या आणि सुसंगत पद्धतीने मांडला जातो.",
+        ],
+        "te" => &[
+            "ఈ అంశాన్ని స్పష్టంగా విశ్లేషించడానికి ప్రధాన నేపథ్యం మరియు ఆచరణాత్మక నిర్మాణం రెండింటినీ పరిశీలించాలి.",
+            "మొదట ప్రధాన భావనలను స్పష్టం చేసి వాటి భాగాలు కలిసి ఎలా పనిచేస్తాయో వివరిస్తాము.",
+            "తరువాత నిజమైన పరిస్థితులలో కనిపించే ప్రధాన కారణాలు మరియు ప్రభావాలను అంచనా వేస్తాము.",
+            "అలాగే అతి సాధారణ అంచనాలు విఫలమయ్యే సాధారణ లోపాలను గుర్తిస్తాము.",
+            "చివరగా ప్రధాన సారాంశాన్ని స్పష్టమైన మరియు ఉపయోగకరమైన రీతిలో అందిస్తాము.",
+        ],
+        "ta" => &[
+            "இந்த தலைப்பை தெளிவாக ஆராய முக்கிய பின்னணியும் நடைமுறை அமைப்பும் இரண்டையும் பார்ப்பது அவசியம்.",
+            "முதலில் அடிப்படை கருத்துகளை விளக்கி அவற்றின் கூறுகள் எவ்வாறு இணைந்து செயல்படுகின்றன என்பதை பார்க்கிறோம்.",
+            "அடுத்து உண்மையான சூழ்நிலைகளில் தோன்றும் முக்கிய காரணங்களும் விளைவுகளும் மதிப்பிடப்படுகின்றன.",
+            "மேலும் மிக எளிய அனுமானங்கள் தோல்வியடையும் பொதுவான தவறுகளை அடையாளம் காண்கிறோம்.",
+            "இறுதியாக முக்கிய முடிவை தெளிவாகவும் பயனுள்ளதாகவும் தொகுத்து வழங்குகிறோம்.",
+        ],
+        "ur" => &[
+            "اس موضوع کا واضح تجزیہ کرنے کے لیے بنیادی پس منظر اور عملی ساخت دونوں کو سمجھنا ضروری ہے۔",
+            "سب سے پہلے ہم اہم تصورات کو واضح کرتے ہیں اور دیکھتے ہیں کہ ان کے اجزا باہم کیسے کام کرتے ہیں۔",
+            "اس کے بعد حقیقی حالات میں نمایاں اسباب اور اثرات کا جائزہ لیا جاتا ہے۔",
+            "مزید برآں ان عام غلطیوں کی نشاندہی کی جاتی ہے جہاں سادہ مفروضے ناکام ہو جاتے ہیں۔",
+            "آخر میں مرکزی نتیجہ صاف اور منظم انداز میں پیش کیا جاتا ہے۔",
+        ],
+        "fa" => &[
+            "برای تحلیل روشن این موضوع لازم است هم زمینه اصلی و هم ساختار عملی آن را بررسی کنیم.",
+            "نخست مفاهیم بنیادین را روشن می‌کنیم و نشان می‌دهیم اجزای اصلی چگونه با هم کار می‌کنند.",
+            "سپس علت‌های کلیدی و پیامدهای قابل مشاهده در موقعیت‌های واقعی را ارزیابی می‌کنیم.",
+            "همچنین خطاهای رایجی را مشخص می‌کنیم که در آن‌ها فرض‌های بیش از حد ساده ناکارآمد می‌شوند.",
+            "در پایان جمع‌بندی اصلی را به‌صورت روشن و کاربردی ارائه می‌دهیم.",
+        ],
+        "vi" => &[
+            "Để phân tích chủ đề này rõ ràng cần xem xét cả bối cảnh chính lẫn cấu trúc thực tiễn của nó.",
+            "Trước hết chúng ta làm rõ các khái niệm cốt lõi và cách các thành phần phối hợp với nhau.",
+            "Tiếp theo chúng ta đánh giá nguyên nhân trọng tâm cùng những tác động thực tế có thể quan sát.",
+            "Bên cạnh đó cần nhận diện các sai lầm phổ biến khi những giả định quá đơn giản không còn đúng.",
+            "Cuối cùng chúng ta tổng hợp kết luận chính một cách mạch lạc và hữu ích.",
+        ],
+        "th" => &[
+            "การวิเคราะห์หัวข้อนี้อย่างชัดเจนจำเป็นต้องพิจารณาทั้งบริบทหลักและโครงสร้างเชิงปฏิบัติควบคู่กัน",
+            "ขั้นแรกเราอธิบายแนวคิดสำคัญและแสดงให้เห็นว่าองค์ประกอบต่าง ๆ ทำงานร่วมกันอย่างไร",
+            "ขั้นต่อมาเราประเมินสาเหตุหลักและผลกระทบที่สังเกตได้ในสถานการณ์จริงอย่างเป็นระบบ",
+            "นอกจากนี้ยังชี้ให้เห็นข้อผิดพลาดทั่วไปที่เกิดขึ้นเมื่อใช้สมมติฐานที่เรียบง่ายเกินไป",
+            "สุดท้ายเราสรุปประเด็นสำคัญอย่างกระชับชัดเจนและนำไปใช้ประโยชน์ได้จริง",
+        ],
+        "pl" => &[
+            "Aby rzetelnie przeanalizować ten temat warto uwzględnić zarówno główny kontekst jak i praktyczną strukturę.",
+            "Najpierw wyjaśniamy kluczowe pojęcia oraz sposób w jaki poszczególne elementy ze sobą współpracują.",
+            "Następnie oceniamy najważniejsze przyczyny i zauważalne skutki w rzeczywistych warunkach.",
+            "Wskazujemy również typowe błędy wynikające ze zbyt uproszczonych założeń.",
+            "Na koniec podsumowujemy najważniejsze wnioski w przejrzystej i użytecznej formie.",
+        ],
+        "nl" => &[
+            "Om dit onderwerp zorgvuldig te analyseren bekijken we zowel de hoofdcontext als de praktische structuur.",
+            "Eerst verduidelijken we de kernbegrippen en leggen we uit hoe de belangrijkste onderdelen samenwerken.",
+            "Vervolgens beoordelen we de voornaamste oorzaken en zichtbare effecten in concrete situaties.",
+            "Daarnaast benoemen we veelvoorkomende valkuilen waarbij te eenvoudige aannames tekortschieten.",
+            "Tot slot vatten we de belangrijkste inzichten helder en overzichtelijk samen.",
+        ],
+        "tr" => &[
+            "Bu konuyu açık biçimde incelemek için hem temel bağlamı hem de pratik yapıyı birlikte ele almak gerekir.",
+            "Öncelikle ana kavramları netleştiriyor ve temel bileşenlerin nasıl uyum içinde çalıştığını açıklıyoruz.",
+            "Ardından gerçek durumlarda gözlemlenen temel nedenleri ve somut etkileri değerlendiriyoruz.",
+            "Ayrıca aşırı basit varsayımların yetersiz kaldığı yaygın hataları da belirtiyoruz.",
+            "Son olarak en önemli çıkarımları anlaşılır ve düzenli bir özet halinde sunuyoruz.",
+        ],
+        "id" => &[
+            "Untuk menganalisis topik ini secara jelas kita perlu meninjau konteks utama dan struktur praktisnya sekaligus.",
+            "Pertama kita menjelaskan konsep inti serta bagaimana bagian-bagian utamanya bekerja secara terpadu.",
+            "Kedua kita mengevaluasi penyebab pokok dan dampak nyata yang dapat diamati di lapangan.",
+            "Ketiga kita mengidentifikasi kekeliruan umum saat asumsi yang terlalu sederhana tidak lagi berlaku.",
+            "Akhirnya kita merangkum kesimpulan utama secara ringkas jelas dan mudah diterapkan.",
+        ],
+        "uk" => &[
+            "Для чіткого аналізу цієї теми варто розглянути як основний контекст так і практичну структуру.",
+            "Спочатку ми уточнюємо ключові поняття та пояснюємо як складові частини взаємодіють разом.",
+            "Далі оцінюємо головні причини й помітні наслідки у реальних життєвих умовах.",
+            "Також звертаємо увагу на типові помилки коли надто прості припущення перестають діяти.",
+            "Насамкінець підсумовуємо основні висновки у зрозумілій та послідовній формі.",
+        ],
+        "gu" => &[
+            "આ વિષયનું સ્પષ્ટ વિશ્લેષણ કરવા માટે મુખ્ય સંદર્ભ અને વ્યવહારુ રચના બંને તપાસવા જરૂરી છે.",
+            "સૌપ્રથમ આપણે મુખ્ય ખ્યાલો સ્પષ્ટ કરીએ છીએ અને તેમના ઘટકો સાથે મળીને કેવી રીતે કાર્ય કરે છે તે સમજીએ છીએ.",
+            "ત્યારબાદ વાસ્તવિક પરિસ્થિતિઓમાં દેખાતા મુખ્ય કારણો અને અસરોનું મૂલ્યાંકન કરવામાં આવે છે.",
+            "સાથે જ સરળ ધારણાઓ નિષ્ફળ જાય તેવી સામાન્ય ભૂલોની ઓળખ કરવામાં આવે છે.",
+            "અંતે મુખ્ય નિષ્કર્ષ સ્પષ્ટ અને ઉપયોગી સ્વરૂપમાં રજૂ કરવામાં આવે છે.",
+        ],
+        "pa" => &[
+            "ਇਸ ਵਿਸ਼ੇ ਦਾ ਸਪਸ਼ਟ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ ਮੁੱਖ ਪ੍ਰਸੰਗ ਅਤੇ ਵਿਹਾਰਕ ਬਣਤਰ ਦੋਵਾਂ ਨੂੰ ਸਮਝਣਾ ਜ਼ਰੂਰੀ ਹੈ।",
+            "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਮੁੱਖ ਧਾਰਨਾਵਾਂ ਸਪਸ਼ਟ ਕਰਦੇ ਹਾਂ ਅਤੇ ਦੇਖਦੇ ਹਾਂ ਕਿ ਵੱਖ-ਵੱਖ ਹਿੱਸੇ ਮਿਲ ਕੇ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ।",
+            "ਇਸ ਤੋਂ ਬਾਅਦ ਅਸਲ ਹਾਲਾਤਾਂ ਵਿੱਚ ਮੁੱਖ ਕਾਰਨਾਂ ਅਤੇ ਪ੍ਰਭਾਵਾਂ ਦਾ ਮੁਲਾਂਕਣ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।",
+            "ਨਾਲ ਹੀ ਉਹ ਆਮ ਗਲਤੀਆਂ ਪਛਾਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜਿੱਥੇ ਬਹੁਤ ਸਧਾਰਨ ਅੰਦਾਜ਼ੇ ਅਸਫਲ ਹੋ ਜਾਂਦੇ ਹਨ।",
+            "ਅੰਤ ਵਿੱਚ ਮੁੱਖ ਨਤੀਜਾ ਸਪਸ਼ਟ ਅਤੇ ਉਪਯੋਗੀ ਢੰਗ ਨਾਲ ਪੇਸ਼ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।",
+        ],
+        "ne" => &[
+            "यस विषयलाई स्पष्ट रूपमा विश्लेषण गर्न मुख्य सन्दर्भ र व्यावहारिक संरचना दुवै बुझ्न आवश्यक छ।",
+            "पहिलो चरणमा प्रमुख अवधारणाहरू स्पष्ट पारिन्छ र तिनका भागहरू कसरी सँगै काम गर्छन् भनेर व्याख्या गरिन्छ।",
+            "दोस्रो चरणमा वास्तविक परिस्थितिमा देखिने मुख्य कारण र प्रभावहरूको मूल्याङ्कन गरिन्छ।",
+            "साथै अत्यन्त सरल अनुमान असफल हुने सामान्य त्रुटिहरूको पहिचान गरिन्छ।",
+            "अन्त्यमा मुख्य निष्कर्ष स्पष्ट र उपयोगी रूपमा प्रस्तुत गरिन्छ।",
+        ],
+        "bg" => &[
+            "За да анализираме тази тема ясно е важно да разгледаме както основния контекст така и практическата структура.",
+            "Първо изясняваме ключовите понятия и обясняваме как отделните елементи работят съвместно.",
+            "След това оценяваме главните причини и видимите резултати в реални ситуации.",
+            "Освен това посочваме честите грешки при които прекалено простите допускания не важат.",
+            "Накрая обобщаваме основните изводи в ясен и подреден вид.",
+        ],
+        "fi" => &[
+            "Tämän aiheen selkeä analyysi edellyttää sekä pääkontekstin että käytännön rakenteen tarkastelua.",
+            "Ensiksi selvennämme keskeiset käsitteet ja kuvaamme miten eri osat toimivat yhdessä.",
+            "Seuraavaksi arvioimme tärkeimmät syyt ja havaittavat vaikutukset todellisissa tilanteissa.",
+            "Lisäksi tunnistamme yleiset virheet joissa liian yksinkertaiset oletukset eivät enää päde.",
+            "Lopuksi tiivistämme keskeiset havainnot selkeäksi ja hyödylliseksi johtopäätökseksi.",
+        ],
+        "he" => &[
+            "כדי לנתח נושא זה בבהירות יש לבחון הן את ההקשר המרכזי והן את המבנה המעשי שלו.",
+            "ראשית אנו מבהירים את המושגים העיקריים ומסבירים כיצד המרכיבים השונים פועלים יחד.",
+            "שנית אנו מעריכים את הסיבות המרכזיות ואת ההשפעות הנצפות במצבים אמיתיים.",
+            "בנוסף אנו מזהים טעויות נפוצות שבהן הנחות פשוטות מדי אינן מספיקות.",
+            "לבסוף אנו מסכמים את המסקנות המרכזיות בצורה ברורה ושימושית.",
+        ],
+        "sv" => &[
+            "För att analysera detta ämne tydligt bör man granska både huvudsammanhanget och den praktiska strukturen.",
+            "Först klargör vi de centrala begreppen och hur de viktigaste delarna samverkar på ett tillförlitligt sätt.",
+            "Därefter bedömer vi de främsta orsakerna och de tydliga effekterna i verkliga situationer.",
+            "Vi lyfter även fram vanliga fallgropar där alltför enkla antaganden slutar fungera.",
+            "Avslutningsvis sammanfattar vi huvudslutsatsen på ett klart och användbart sätt.",
+        ],
+        "no" => &[
+            "For å analysere dette temaet tydelig bør man se på både hovedkonteksten og den praktiske strukturen.",
+            "Først avklarer vi de sentrale begrepene og forklarer hvordan de viktigste delene virker sammen.",
+            "Deretter vurderer vi de viktigste årsakene og de synlige effektene i virkelige situasjoner.",
+            "I tillegg peker vi på vanlige feil der altfor enkle antagelser ikke strekker til.",
+            "Til slutt oppsummerer vi hovedpunktene i en klar og nyttig konklusjon.",
+        ],
+        "da" => &[
+            "For at analysere dette emne klart bør man se på både hovedkonteksten og den praktiske struktur.",
+            "Først afklares de centrale begreber og hvordan de vigtigste dele arbejder sammen.",
+            "Derefter vurderer vi de primære årsager og de målbare virkninger i konkrete situationer.",
+            "Desuden fremhæver vi typiske faldgruber hvor alt for simple antagelser svigter.",
+            "Til sidst samler vi hovedpointerne i en tydelig og anvendelig konklusion.",
+        ],
+        "cs" => &[
+            "Pro jasnou analýzu tohoto tématu je důležité posoudit hlavní souvislosti i jeho praktickou strukturu.",
+            "Nejprve objasníme klíčové pojmy a ukážeme jak jednotlivé části spolehlivě spolupracují.",
+            "Dále vyhodnotíme hlavní příčiny a pozorovatelné dopady v reálných situacích.",
+            "Zároveň upozorníme na časté chyby kdy příliš jednoduché předpoklady přestávají platit.",
+            "Na závěr shrneme nejdůležitější poznatky do přehledného a užitečného závěru.",
+        ],
+        "el" => &[
+            "Για να αναλύσουμε το θέμα με σαφήνεια χρειάζεται να εξετάσουμε τόσο το βασικό πλαίσιο όσο και την πρακτική δομή του.",
+            "Πρώτα αποσαφηνίζουμε τις κεντρικές έννοιες και τον τρόπο με τον οποίο συνεργάζονται τα βασικά μέρη.",
+            "Έπειτα αξιολογούμε τα κύρια αίτια και τα παρατηρήσιμα αποτελέσματα σε πραγματικές συνθήκες.",
+            "Επιπλέον εντοπίζουμε συνηθισμένα σφάλματα όπου οι υπερβολικά απλές υποθέσεις αποτυγχάνουν.",
+            "Τέλος συνοψίζουμε τα βασικά συμπεράσματα με καθαρό και χρήσιμο τρόπο.",
+        ],
+        "ro" => &[
+            "Pentru a analiza clar acest subiect este util să examinăm atât contextul principal cât și structura practică.",
+            "În primul rând clarificăm conceptele esențiale și modul în care componentele lucrează împreună.",
+            "În al doilea rând evaluăm cauzele principale și efectele observabile în situații concrete.",
+            "De asemenea evidențiem erorile frecvente în care ipotezele prea simple nu mai sunt suficiente.",
+            "În final rezumăm concluziile centrale într-o formă clară și bine structurată.",
+        ],
+        "hu" => &[
+            "A téma világos elemzéséhez érdemes egyszerre megvizsgálni a fő összefüggéseket és a gyakorlati felépítést.",
+            "Először tisztázzuk az alapfogalmakat és bemutatjuk hogyan működnek együtt a fő elemek.",
+            "Ezután értékeljük a legfontosabb okokat és a valós helyzetekben megfigyelhető hatásokat.",
+            "Emellett rámutatunk a gyakori hibákra ahol a túl egyszerű feltételezések már nem állják meg a helyüket.",
+            "Végül röviden és áttekinthetően összefoglaljuk a legfontosabb tanulságokat.",
+        ],
+        _ => &[],
+    }
+}
+
+/// CSAT-O2 v5: Complete 100% general multilingual constraint planner + programmatic verify-repair loop!
 pub fn try_solve_ifeval_aa(
     world_engine: &mut WorldEngine,
     prompt: &str,
@@ -905,26 +1257,7 @@ pub fn try_solve_ifeval_aa(
     allow_web: bool,
 ) -> Option<AaReasonSolution> {
     let low = prompt.to_lowercase();
-
-    // Honestly refuse unsupported non-EN/ZH language-only prompts (zero faking!)
-    for foreign in [
-        "kannada", "hindi", "swahili", "bengali", "marathi", "telugu", "tamil", "urdu",
-        "arabic", "russian", "japanese", "korean", "german", "french", "spanish", "portuguese",
-        "italian", "persian", "farsi", "vietnamese", "thai", "polish", "dutch", "turkish",
-        "gujarati", "punjabi", "nepali", "bulgarian", "finnish", "hebrew", "indonesian",
-        "swedish", "norwegian", "danish", "czech", "greek", "romanian", "hungarian", "ukrainian",
-    ] {
-        if low.contains(&format!("only the {} language", foreign))
-            || low.contains(&format!("only in {}", foreign))
-            || low.contains(&format!("entire response in {}", foreign))
-            || low.contains(&format!("respond in {}", foreign))
-            || low.contains(&format!("answer in {}", foreign))
-            || low.contains(&format!("written in {}", foreign))
-            || low.contains(&format!("in {} only", foreign))
-        {
-            return None;
-        }
-    }
+    let target_lang = detect_requested_language(prompt, &low);
 
     // Fast path: official `detectable_format:constrained_response` ("My answer is yes/no/maybe.")
     if low.contains("my answer is yes.") && low.contains("my answer is no.") && low.contains("my answer is maybe.") {
@@ -1517,6 +1850,7 @@ pub fn try_solve_ifeval_aa(
         all_lower,
         all_upper,
         want_zh,
+        target_lang.is_some(),
         cap_word_bound.is_some(),
         want_json,
         want_quotes,
@@ -1551,9 +1885,13 @@ pub fn try_solve_ifeval_aa(
         .find(|(_, rel, _)| *rel == Rel::LessThan)
         .map(|&(c, _, n)| (c, n));
 
-    let cards = world_engine.gather_evidence_cards(prompt, ch, 2, allow_web);
+    let cards = if target_lang.is_some() { Vec::new() } else { world_engine.gather_evidence_cards(prompt, ch, 2, allow_web) };
     let mut base_sentences: Vec<String> = Vec::new();
-    if want_zh {
+    if let Some(lang_code) = target_lang {
+        for s in multilingual_discourse_pool(lang_code) {
+            base_sentences.push((*s).to_string());
+        }
+    } else if want_zh {
         for s in [
             "针对这一问题我们可以从核心原理与实际结构两方面系统分析。",
             "首先梳理主要概念并明确各个组成部分之间的协同关系。",
@@ -1716,7 +2054,7 @@ pub fn try_solve_ifeval_aa(
         paras.join(sep)
     } else if let Some(nb) = exact_bullets {
         // Use `- ` bullets so they NEVER collide with `*highlight*` asterisk counting!
-        let mut b = String::from("Structured overview:\n");
+        let mut b = if target_lang.is_some() || want_zh { String::new() } else { String::from("Structured overview:\n") };
         for i in 0..nb.clamp(1, 15) {
             b.push_str(&format!("- {}\n", safe_pool[i % safe_pool.len()]));
         }

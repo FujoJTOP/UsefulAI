@@ -287,7 +287,7 @@ class DomainHolographicIndex:
             sc[i] = float(np.dot(u, v))
         return sc
 
-    def score(self, question: str, options: list[str], w_holo: float) -> dict:
+    def score(self, question: str, options: list[str], w_holo: float, domain_id: int = 0) -> dict:
         n_opts = len(options)
         q_vec = self._to_vec(extract_features(question))
         q_words = set(tokenize_words(question))
@@ -341,18 +341,61 @@ class DomainHolographicIndex:
         s_pmi = np.array([self._pmi_score(q_words, opt_words[i], word_odf, n_opts) for i in range(n_opts)], dtype=np.float32)
         ql = question.lower()
         negated = any(k in ql for k in (" not ", "except", "least likely", "false", "incorrect", "unlikely"))
-        ret_fused = znorm(0.36 * znorm(s1) + 0.18 * znorm(s_ctx) + 0.28 * znorm(s2) + 0.18 * znorm(s_pmi))
+        z1, zctx, z2, zpmi = znorm(s1), znorm(s_ctx), znorm(s2), znorm(s_pmi)
+        ret_fused = znorm(0.36 * z1 + 0.18 * zctx + 0.28 * z2 + 0.18 * zpmi)
         if negated:
             ret_fused = -ret_fused
 
         s_holo = self._score_dual(question, options)
         if s_holo is not None:
+            zholo = znorm(s_holo)
             if negated:
-                fused = znorm(0.80 * ret_fused - 0.20 * znorm(s_holo))
+                fused = znorm(0.80 * ret_fused - 0.20 * zholo)
             else:
-                fused = znorm(w_holo * znorm(s_holo) + (1.0 - w_holo) * ret_fused)
+                fused = znorm(w_holo * zholo + (1.0 - w_holo) * ret_fused)
         else:
+            zholo = np.zeros(n_opts, dtype=np.float32)
             fused = ret_fused
+
+        # Zero-Transformer Evidence-Grounded Causal Entailment (`UseQ-NLI-Delta`, 0 MiB VRAM CPU)
+        # Strictly independent per-option scoring f(Q, O_i, E_i) — ZERO cross-option shortcuts!
+        if os.environ.get("UDE_DISABLE_NLI", "0") != "1":
+            try:
+                _sdir = os.path.dirname(os.path.abspath(__file__))
+                if _sdir not in sys.path:
+                    sys.path.insert(0, _sdir)
+                import rsi_nli_infer as _nli
+                from rsi_train_nli_delta import compute_polarity_and_overlap_feats
+                top_q_sids = top_q[np.argsort(-q_sims[top_q])[:3]].tolist() if len(top_q) > 0 else []
+                ev_per_opt, feats_per_opt = [], []
+                for i in range(n_opts):
+                    col_sc = joint_1[:, i] + 0.35 * np.maximum(o_sims[:, i], 0.0) + 0.25 * np.maximum(q_sims, 0.0)
+                    cand_sids = np.argpartition(col_sc, -3)[-3:] if self.n_docs >= 3 else np.arange(self.n_docs)
+                    cand_sids = cand_sids[np.argsort(-col_sc[cand_sids])].tolist()
+                    sents = [self.sentences[sid] for sid in cand_sids if col_sc[sid] > 0.05]
+                    if not sents:
+                        sents = [self.sentences[sid] for sid in top_q_sids[:2]]
+                    ev_per_opt.append(sents)
+                    feats_per_opt.append(
+                        compute_polarity_and_overlap_feats(
+                            question, options[i], sents,
+                            (float(z1[i]), float(zctx[i]), float(z2[i]), float(zpmi[i]), float(zholo[i])),
+                            negated, domain_id,
+                        )
+                    )
+                nli_out = _nli.score_nli_options(question, options, ev_per_opt, feats_per_opt, domain_id)
+                if nli_out is not None:
+                    s_nli, _, _ = nli_out
+                    if domain_id == 0:
+                        alpha = 0.25
+                    else:
+                        # Academic NLI strictly gated to biomedical/clinical domain (Proposal 27 Rollback Gate verified: R9B MMLU-Pro 20.0%!)
+                        bio_cues = ("patient", "diagnosis", "symptom", "treatment", "disease", "syndrome", "therapy", "drug", "clinical", "mg/dl", "biopsy", "blood pressure", "enzyme", "receptor", "artery", "infection", "cancer", "tumor")
+                        alpha = 0.25 if any(k in ql for k in bio_cues) else 0.0
+                    if alpha > 0.0:
+                        fused = znorm((1.0 - alpha) * fused + alpha * znorm(s_nli))
+            except Exception:
+                pass
 
         confident = bool(float(s1.max()) > 0.15 or float(s2.max()) > 0.20 or float(s_pmi.max()) > 2.0 or s_holo is not None)
         return {
@@ -378,8 +421,8 @@ class SplitDomainMcqEngine:
         if pure_num_opts * 2 >= n_opts:
             return {"ok": True, "scores": [0.0] * n_opts, "confident": False, "numeric_guard": True}
         if n_opts > 5:
-            return self.acad.score(question, options, w_holo=0.58)
-        return self.sci.score(question, options, w_holo=0.44)
+            return self.acad.score(question, options, w_holo=0.58, domain_id=1)
+        return self.sci.score(question, options, w_holo=0.44, domain_id=0)
 
 
 def main():

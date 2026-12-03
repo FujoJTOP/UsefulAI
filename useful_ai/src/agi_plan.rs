@@ -838,7 +838,11 @@ where
         // V4 Causal Coupling: absorb verified <think> digest + reasoning outcome into GPU S_relay
         // so Cortex Omega v7 DFHR physically conditions the neural verification frame!
         let think_clean = enforce_script_purity(think_raw, ch);
-        let ans_clean = enforce_script_purity(ans_raw, ch);
+        let ans_clean = if subscale == "CSAT_O2_IFEVAL" {
+            ans_raw.to_string()
+        } else {
+            enforce_script_purity(ans_raw, ch)
+        };
         let card_txt = format!(
             "[V4_THOUGHT:{}] {} => {}",
             subscale,

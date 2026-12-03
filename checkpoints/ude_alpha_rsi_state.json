@@ -1,44 +1,44 @@
 {
   "schema": "ude_alpha_rsi_self_model_v1",
-  "timestamp_utc": "2026-12-03T19:51:09.343990+00:00",
+  "timestamp_utc": "2026-12-03T20:43:34.035973+00:00",
   "release_name": "Ude Alpha (954.53B)",
   "charter": "Proposal 27 \u2014 100% Zero Transformer, Zero Softmax Attention, Zero KV-Cache, Zero BPE, <4GB VRAM, Zero Forgetting, Zero Cheating",
   "hardware_guard": {
     "mode": "FULL_AC_RSI",
     "allow_gpu_training": true,
     "ac_connected": true,
-    "charge_pct": 97,
+    "charge_pct": 100,
     "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
     "gpu_vram_free_mb": 11986,
-    "gpu_temp_c": 62,
-    "disk_free_gb": 146.87
+    "gpu_temp_c": 60,
+    "disk_free_gb": 146.84
   },
   "champion_eval": {
-    "file": "ude_alpha_aa_r8.json",
-    "aa_intelligence_index": 48.6,
-    "aa_frontier_420": 56.0,
-    "pure_ll_index": 46.1,
+    "file": "ude_alpha_aa_r9b.json",
+    "aa_intelligence_index": 49.2,
+    "aa_frontier_420": 56.5,
+    "pure_ll_index": 46.3,
     "benchmarks": {
       "HumanEval": 92.0,
       "HigherMath-100": 94.0,
       "IFEval": 82.0,
       "ARC-Challenge": 43.3,
       "ARC-Challenge-LL": 41.7,
-      "GSM8K": 28.0,
+      "GSM8K": 30.0,
       "MATH-500": 12.0,
-      "MMLU-Pro": 18.3
+      "MMLU-Pro": 20.0
     }
   },
   "spinecore_52b": {
     "report_file": "ude_alpha_p26_spine52b_report.json",
     "total_params_b": 52.63,
-    "peak_vram_mb": 2927,
+    "peak_vram_mb": 2923,
     "under_4gb_vram": true,
-    "tq_lomo_steps": 48,
-    "tq_lomo_ce_start": 0.00017488003,
-    "tq_lomo_ce_end": 0.00017492783,
-    "tq_lomo_ce_drop": -4.780304e-08,
-    "tq_lomo_trits_flipped": 10262160,
+    "tq_lomo_steps": 100,
+    "tq_lomo_ce_start": 3.8651953,
+    "tq_lomo_ce_end": 3.6993237,
+    "tq_lomo_ce_drop": 0.16587162,
+    "tq_lomo_trits_flipped": 2713215851,
     "rlvr_heldout_acc_pct": 76.7,
     "veci_60_pct": 100.0,
     "probe_garble_count": 0
@@ -237,8 +237,8 @@
     "gate_1_verifiable_self_training": "ACTIVE",
     "gate_2_bootstrapping": {
       "unlocked": false,
-      "passed_count": 1,
-      "total_count": 6,
+      "passed_count": 2,
+      "total_count": 7,
       "checks": {
         "humaneval_ge_90": {
           "current": 92.0,
@@ -253,10 +253,10 @@
           "gap": 3.0
         },
         "gsm8k_ge_60": {
-          "current": 28.0,
+          "current": 30.0,
           "target": 60.0,
           "passed": false,
-          "gap": 32.0
+          "gap": 30.0
         },
         "math500_ge_40": {
           "current": 12.0,
@@ -271,10 +271,16 @@
           "gap": 26.7
         },
         "mmlu_pro_ge_45": {
-          "current": 18.3,
+          "current": 20.0,
           "target": 45.0,
           "passed": false,
-          "gap": 26.7
+          "gap": 25.0
+        },
+        "ece_lt_10": {
+          "current": 7.06,
+          "target": 10.0,
+          "passed": true,
+          "gap": 0.0
         }
       }
     },
@@ -282,16 +288,16 @@
       "unlocked": false,
       "checks": {
         "aa_index_ge_75": {
-          "current": 48.6,
+          "current": 49.2,
           "target": 75.0,
           "passed": false,
-          "gap": 26.4
+          "gap": 25.8
         },
         "gsm8k_ge_85": {
-          "current": 28.0,
+          "current": 30.0,
           "target": 85.0,
           "passed": false,
-          "gap": 57.0
+          "gap": 55.0
         },
         "math500_ge_70": {
           "current": 12.0,
@@ -306,30 +312,36 @@
           "gap": 41.7
         },
         "mmlu_pro_ge_65": {
-          "current": 18.3,
+          "current": 20.0,
           "target": 65.0,
           "passed": false,
-          "gap": 46.7
+          "gap": 45.0
+        },
+        "self_repair_ge_50": {
+          "current": 100.0,
+          "target": 50.0,
+          "passed": true,
+          "gap": 0.0
         }
       }
     }
   },
   "proposal_acceptance_stats": {
-    "total_evaluated_rounds": 9,
-    "promoted_rounds": 6,
-    "rolled_back_rounds": 3,
-    "par_pct": 66.7
+    "total_evaluated_rounds": 12,
+    "promoted_rounds": 7,
+    "rolled_back_rounds": 5,
+    "par_pct": 58.3
   },
   "intrinsic_compass_frontiers": [
     {
       "domain": "MMLU_Pro_Academic_Reasoning",
-      "current_pct": 18.3,
+      "current_pct": 20.0,
       "gate2_target_pct": 45.0,
-      "headroom_pct": 81.7,
+      "headroom_pct": 80.0,
       "oracle_verifiability": 0.7,
       "aa_leverage": 1.0,
       "recommended_engine": "Atlas-800B Orthogonal Scientific Concept Graph + SpineCore-52B TQ-LOMO-STE",
-      "compass_priority_score": 57.19
+      "compass_priority_score": 56.0
     },
     {
       "domain": "ARC_Challenge_Science_Causality",
@@ -353,13 +365,13 @@
     },
     {
       "domain": "GSM8K_MultiStep_PoT",
-      "current_pct": 28.0,
+      "current_pct": 30.0,
       "gate2_target_pct": 60.0,
-      "headroom_pct": 72.0,
+      "headroom_pct": 70.0,
       "oracle_verifiability": 1.0,
       "aa_leverage": 0.33,
       "recommended_engine": "UseQ-DeltaPoT (Zero-Transformer Slot-Pointer Gated-Conv/Delta-RNN + Multi-Gen Self-STaR)",
-      "compass_priority_score": 23.76
+      "compass_priority_score": 23.1
     },
     {
       "domain": "IFEval_Constraint_Fidelity",
@@ -507,6 +519,51 @@
       "humaneval": 92.0,
       "higher_math": 94.0,
       "gate_decision": "PROMOTED"
+    },
+    {
+      "round": "R9",
+      "file": "ude_alpha_aa_r9.json",
+      "aa_index": 48.5,
+      "aa_frontier_420": 56.0,
+      "pure_ll": 46.4,
+      "gsm8k": 30.0,
+      "math500": 14.0,
+      "arc_c": 43.3,
+      "mmlu_pro": 16.7,
+      "ifeval": 82.0,
+      "humaneval": 92.0,
+      "higher_math": 94.0,
+      "gate_decision": "ROLLED_BACK"
+    },
+    {
+      "round": "R9B",
+      "file": "ude_alpha_aa_r9b.json",
+      "aa_index": 49.2,
+      "aa_frontier_420": 56.5,
+      "pure_ll": 46.3,
+      "gsm8k": 30.0,
+      "math500": 12.0,
+      "arc_c": 43.3,
+      "mmlu_pro": 20.0,
+      "ifeval": 82.0,
+      "humaneval": 92.0,
+      "higher_math": 94.0,
+      "gate_decision": "PROMOTED"
+    },
+    {
+      "round": "R10",
+      "file": "ude_alpha_aa_r10.json",
+      "aa_index": 48.7,
+      "aa_frontier_420": 56.2,
+      "pure_ll": 46.3,
+      "gsm8k": 28.0,
+      "math500": 14.0,
+      "arc_c": 43.3,
+      "mmlu_pro": 18.3,
+      "ifeval": 82.0,
+      "humaneval": 92.0,
+      "higher_math": 94.0,
+      "gate_decision": "ROLLED_BACK"
     }
   ]
 }

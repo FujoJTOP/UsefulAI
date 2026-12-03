@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T19:51:09.334355+00:00",
+  "timestamp_utc": "2026-12-03T20:43:34.028973+00:00",
   "mode": "FULL_AC_RSI",
   "allow_gpu_training": true,
   "charter_vram_limit_mb": 4096,
@@ -8,7 +8,7 @@
   "battery": {
     "present": true,
     "ac_connected": true,
-    "charge_pct": 97,
+    "charge_pct": 100,
     "battery_status": 2
   },
   "gpu": {
@@ -17,18 +17,18 @@
     "vram_total_mb": 12282,
     "vram_used_mb": 10,
     "vram_free_mb": 11986,
-    "temp_c": 62,
-    "power_w": 3.23,
+    "temp_c": 60,
+    "power_w": 3.72,
     "util_pct": 0
   },
   "host_ram": {
     "total_gb": 31.19,
-    "avail_gb": 11.37,
-    "load_pct": 63
+    "avail_gb": 15.16,
+    "load_pct": 51
   },
   "disk": {
     "mount": "E:",
     "total_gb": 478.52,
-    "free_gb": 146.87
+    "free_gb": 146.84
   }
 }

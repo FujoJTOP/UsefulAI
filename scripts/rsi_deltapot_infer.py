@@ -79,6 +79,7 @@ def solve_deltapot(
     enc = encode_problem(question, _CACHED_VOCAB)
     if enc["n_slots"] == 0:
         return None
+    torch.manual_seed(42)
     beams = _CACHED_MODEL.beam_decode(enc, _CACHED_DEVICE, beam_size=beam_size)
     if not beams:
         return None
