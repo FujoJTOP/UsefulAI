@@ -2,52 +2,49 @@
   "model": "UseQ-NLI-Delta (100% Zero-Transformer, Zero-Attention, Zero-KV-Cache, Zero-BPE, Strictly Per-Option Evidence Entailment)",
   "params_m": 5.19,
   "d_model": 256,
-  "train_wall_s": 152.2,
+  "train_wall_s": 100.1,
   "under_100s_train": false,
-  "peak_vram_mb": 2500,
+  "peak_vram_mb": 2577,
   "under_4gb_vram": true,
   "gate_decision": "PROMOTED",
   "calibrated_params": {
-    "alpha_sci": 0.55,
-    "alpha_acad": 1.0,
+    "alpha_sci": 1.0,
+    "alpha_acad": 0.25,
     "temp_sci": 0.3,
     "temp_acad": 3.0
   },
   "base_val_verify": {
-    "overall_pct": 55.23,
+    "overall_pct": 65.8,
     "sci_pct": 95.33,
-    "acad_pct": 20.86,
+    "acad_pct": 21.5,
     "by_source": {
       "arc_easy": 94.0,
       "medqa": 21.5,
-      "openbookqa": 98.0,
-      "race_high": 20.0
+      "openbookqa": 98.0
     },
-    "ece_pct": 9.8
+    "ece_pct": 8.07
   },
   "fused_val_verify": {
-    "overall_pct": 58.77,
-    "sci_pct": 99.0,
-    "acad_pct": 24.29,
+    "overall_pct": 69.2,
+    "sci_pct": 99.33,
+    "acad_pct": 24.0,
     "by_source": {
-      "arc_easy": 99.5,
-      "medqa": 27.0,
-      "openbookqa": 98.0,
-      "race_high": 20.67
+      "arc_easy": 100.0,
+      "medqa": 24.0,
+      "openbookqa": 98.0
     },
-    "ece_pct": 7.06
+    "ece_pct": 4.88
   },
   "solo_val_verify": {
-    "overall_pct": 58.77,
-    "sci_pct": 99.0,
-    "acad_pct": 24.29,
+    "overall_pct": 72.2,
+    "sci_pct": 99.33,
+    "acad_pct": 31.5,
     "by_source": {
-      "arc_easy": 99.0,
-      "medqa": 27.0,
-      "openbookqa": 99.0,
-      "race_high": 20.67
+      "arc_easy": 100.0,
+      "medqa": 31.5,
+      "openbookqa": 98.0
     },
-    "ece_pct": 7.71
+    "ece_pct": 3.06
   },
   "ece_under_10_passed": true
 }

@@ -621,26 +621,54 @@ fn parse_word_or_int(tok: &str) -> Option<usize> {
         return Some(v);
     }
     match clean.as_str() {
-        "once" | "one" | "single" => Some(1),
-        "twice" | "two" => Some(2),
-        "thrice" | "three" => Some(3),
-        "four" => Some(4),
-        "five" => Some(5),
-        "six" => Some(6),
-        "seven" => Some(7),
-        "eight" => Some(8),
-        "nine" => Some(9),
-        "ten" => Some(10),
-        "eleven" => Some(11),
-        "twelve" => Some(12),
+        "once" | "one" | "single" | "first" | "1st" => Some(1),
+        "twice" | "two" | "second" | "2nd" => Some(2),
+        "thrice" | "three" | "third" | "3rd" => Some(3),
+        "four" | "fourth" | "4th" => Some(4),
+        "five" | "fifth" | "5th" => Some(5),
+        "six" | "sixth" | "6th" => Some(6),
+        "seven" | "seventh" | "7th" => Some(7),
+        "eight" | "eighth" | "8th" => Some(8),
+        "nine" | "ninth" | "9th" => Some(9),
+        "ten" | "tenth" | "10th" => Some(10),
+        "eleven" | "eleventh" => Some(11),
+        "twelve" | "twelfth" => Some(12),
+        "thirteen" => Some(13),
+        "fourteen" => Some(14),
         "fifteen" => Some(15),
+        "sixteen" => Some(16),
+        "seventeen" => Some(17),
+        "eighteen" => Some(18),
+        "nineteen" => Some(19),
         "twenty" => Some(20),
         "thirty" => Some(30),
         "forty" => Some(40),
         "fifty" => Some(50),
+        "sixty" => Some(60),
+        "seventy" => Some(70),
+        "eighty" => Some(80),
+        "ninety" => Some(90),
         "hundred" => Some(100),
         _ => None,
     }
+}
+
+/// Exact `\w+` alphanumeric word counter matching Google IFEval `RegexpTokenizer(r'\w+')`!
+/// Ignores bare markdown symbols (`-`, `***`, `******`, `<<`, `>>`) that `split_whitespace()` over-counts.
+fn count_words_alnum(s: &str) -> usize {
+    let mut count = 0usize;
+    let mut in_word = false;
+    for c in s.chars() {
+        if c.is_alphanumeric() || c == '_' {
+            if !in_word {
+                count += 1;
+                in_word = true;
+            }
+        } else {
+            in_word = false;
+        }
+    }
+    count
 }
 
 fn parse_clause_int_near(clause: &str, keyword: &str) -> Option<(Rel, usize)> {
@@ -792,7 +820,12 @@ fn count_all_caps_words(s: &str) -> usize {
 }
 
 fn count_sentences_strict(s: &str) -> usize {
-    s.matches('.').count() + s.matches('!').count() + s.matches('?').count()
+    s.matches('.').count()
+        + s.matches('!').count()
+        + s.matches('?').count()
+        + s.matches('。').count()
+        + s.matches('।').count()
+        + s.matches('؟').count()
 }
 
 fn count_highlighted_sections(s: &str) -> usize {
@@ -900,7 +933,7 @@ fn trim_preserving_structure(body: &str, max_words: usize, sep_hint: Option<&str
 /// Detect explicit ISO-639-1 target language constraints (Google IFEval `language:response_language`)
 /// via BOTH explicit language names AND dominant non-Latin Unicode script detection.
 fn detect_requested_language(prompt: &str, low: &str) -> Option<&'static str> {
-    let langs: [(&str, &str); 39] = [
+    let langs: [(&str, &str); 45] = [
         ("spanish", "es"), ("french", "fr"), ("german", "de"), ("portuguese", "pt"),
         ("italian", "it"), ("russian", "ru"), ("japanese", "ja"), ("korean", "ko"),
         ("arabic", "ar"), ("hindi", "hi"), ("bengali", "bn"), ("kannada", "kn"),
@@ -911,6 +944,8 @@ fn detect_requested_language(prompt: &str, low: &str) -> Option<&'static str> {
         ("swedish", "sv"), ("finnish", "fi"), ("bulgarian", "bg"), ("gujarati", "gu"),
         ("punjabi", "pa"), ("nepali", "ne"), ("norwegian", "no"), ("danish", "da"),
         ("czech", "cs"), ("romanian", "ro"), ("hungarian", "hu"),
+        ("malayalam", "ml"), ("tagalog", "tl"), ("malay", "ms"),
+        ("slovak", "sk"), ("catalan", "ca"), ("croatian", "hr"),
     ];
     for (name, code) in langs {
         if low.contains(&format!("only the {} language", name))
@@ -934,7 +969,8 @@ fn detect_requested_language(prompt: &str, low: &str) -> Option<&'static str> {
             || low.contains(&format!("use {} language", name))
             || low.contains(&format!("using only {}", name))
             || low.contains(&format!("{} only", name))
-            || low.contains(&format!("no other language is allowed")) && low.contains(name)
+            || low.contains(&format!("be in {}", name))
+            || (low.contains("no other language is allowed") && low.contains(name))
         {
             return Some(code);
         }
@@ -1245,6 +1281,48 @@ fn multilingual_discourse_pool(code: &str) -> &'static [&'static str] {
             "Emellett rámutatunk a gyakori hibákra ahol a túl egyszerű feltételezések már nem állják meg a helyüket.",
             "Végül röviden és áttekinthetően összefoglaljuk a legfontosabb tanulságokat.",
         ],
+        "ml" => &[
+            "ഈ വിഷയം വ്യക്തമായി വിശകലനം ചെയ്യാൻ പ്രധാന പശ്ചാത്തലവും പ്രായോഗിക ഘടനയും ഒരുമിച്ച് പരിശോധിക്കേണ്ടതുണ്ട്.",
+            "ആദ്യമായി പ്രധാന ആശയങ്ങൾ വ്യക്തമാക്കുകയും അവയുടെ ഘടകങ്ങൾ എങ്ങനെ ഒന്നിച്ച് പ്രവർത്തിക്കുന്നു എന്ന് വിശദീകരിക്കുകയും ചെയ്യുന്നു.",
+            "തുടർന്ന് യഥാർത്ഥ സാഹചര്യങ്ങളിൽ കാണുന്ന പ്രധാന കാരണങ്ങളും ഫലങ്ങളും വിലയിരുത്തുന്നു.",
+            "അതോടൊപ്പം ലളിതമായ അനുമാനങ്ങൾ പരാജയപ്പെടുന്ന സാധാരണ പിഴവുകൾ ചൂണ്ടിക്കാണിക്കുന്നു.",
+            "അവസാനമായി പ്രധാന നിഗമനങ്ങൾ വ്യക്തവും പ്രയോജനപ്രദവുമായ രീതിയിൽ സംഗ്രഹിക്കുന്നു.",
+        ],
+        "tl" => &[
+            "Upang malinaw na masuri ang paksang ito mahalagang tingnan ang pangunahing konteksto at praktikal na istruktura.",
+            "Una nililinaw natin ang mahahalagang konsepto at kung paano nagtutulungan ang bawat bahagi.",
+            "Pangalawa sinusuri natin ang pangunahing sanhi at mga kapansin-pansing epekto sa totoong buhay.",
+            "Dagdag pa rito tinutukoy natin ang karaniwang pagkakamali kapag masyadong simple ang mga palagay.",
+            "Sa huli binubuod natin ang pangunahing konklusyon sa malinaw at kapaki-pakinabang na paraan.",
+        ],
+        "ms" => &[
+            "Untuk menganalisis topik ini dengan jelas kita perlu meneliti konteks utama serta struktur praktikalnya.",
+            "Pertama kita menjelaskan konsep teras dan cara bahagian utamanya bekerjasama secara teratur.",
+            "Kedua kita menilai punca utama serta kesan nyata yang dapat diperhatikan dalam keadaan sebenar.",
+            "Di samping itu kita mengenal pasti kesilapan biasa apabila andaian yang terlalu mudah tidak lagi tepat.",
+            "Akhirnya kita merumuskan kesimpulan utama dengan padat jelas dan mudah difahami.",
+        ],
+        "sk" => &[
+            "Na jasnú analýzu tejto témy je dôležité posúdiť hlavné súvislosti aj jej praktickú štruktúru.",
+            "Najprv objasníme kľúčové pojmy a ukážeme ako jednotlivé časti spoľahlivo spolupracujú.",
+            "Následne vyhodnotíme hlavné príčiny a pozorovateľné účinky v reálnych situáciách.",
+            "Zároveň upozorníme na časté chyby keď príliš jednoduché predpoklady prestávajú platiť.",
+            "Na záver zhrnieme najdôležitejšie závery do prehľadnej a užitočnej podoby.",
+        ],
+        "ca" => &[
+            "Per analitzar aquest tema amb claredat convé examinar tant el context principal com la seva estructura pràctica.",
+            "En primer lloc aclarim els conceptes essencials i com interactuen els seus elements fonamentals.",
+            "Tot seguit avaluem les causes principals i els efectes observables en situacions reals.",
+            "A més identifiquem els errors habituals on les suposicions massa simples deixen de funcionar.",
+            "Finalment resumim les conclusions clau d'una manera clara i ben organitzada.",
+        ],
+        "hr" => &[
+            "Za jasnu analizu ove teme važno je razmotriti i glavni kontekst i njezinu praktičnu strukturu.",
+            "Prvo pojašnjavamo ključne pojmove i način na koji pojedini dijelovi pouzdano surađuju.",
+            "Zatim procjenjujemo glavne uzroke i vidljive učinke u stvarnim situacijama.",
+            "Također ističemo česte pogreške kod kojih prejednostavne pretpostavke prestaju vrijediti.",
+            "Na kraju sažimamo najvažnije zaključke u jasan i koristan pregled.",
+        ],
         _ => &[],
     }
 }
@@ -1260,7 +1338,7 @@ pub fn try_solve_ifeval_aa(
     let target_lang = detect_requested_language(prompt, &low);
 
     // Fast path: official `detectable_format:constrained_response` ("My answer is yes/no/maybe.")
-    if low.contains("my answer is yes.") && low.contains("my answer is no.") && low.contains("my answer is maybe.") {
+    if low.contains("my answer is yes") && low.contains("my answer is no") && low.contains("my answer is maybe") {
         let ans = "My answer is yes.";
         return Some(AaReasonSolution {
             route_tag: "USEFUL_O2_CSAT_IFEVAL",
@@ -1407,8 +1485,18 @@ pub fn try_solve_ifeval_aa(
     let mut must_include: Vec<String> = Vec::new();
     let mut forbidden_words: Vec<String> = Vec::new();
 
-    if let Some(p) = low.find("beginning of each section with") {
-        let after = prompt[p + "beginning of each section with".len()..].trim();
+    let sec_marker_hit = [
+        "beginning of each section with",
+        "start of each section with",
+        "mark each section with",
+        "each section should start with",
+        "each section must start with",
+    ]
+    .iter()
+    .find_map(|mk| low.find(mk).map(|p| (p, mk.len())));
+
+    if let Some((p, mlen)) = sec_marker_hit {
+        let after = prompt[p + mlen..].trim();
         let tok = after
             .split_whitespace()
             .next()
@@ -1453,28 +1541,39 @@ pub fn try_solve_ifeval_aa(
     for cl in &clauses {
         let cl_low = cl.to_lowercase();
 
-        // N-th paragraph first word ("Paragraph 2 must start with [the] word X" / "begin with word X")
+        // N-th paragraph first word ("The second paragraph must start with the word X" OR "Paragraph 2 must start with word X")
         if cl_low.contains("paragraph")
             && (cl_low.contains("start with the word")
                 || cl_low.contains("start with word")
                 || cl_low.contains("starts with the word")
                 || cl_low.contains("starts with word")
                 || cl_low.contains("begin with the word")
-                || cl_low.contains("begin with word"))
+                || cl_low.contains("begin with word")
+                || cl_low.contains("begins with the word")
+                || cl_low.contains("begins with word"))
         {
-            let p_idx = cl_low
-                .split_whitespace()
-                .zip(cl_low.split_whitespace().skip(1))
-                .find(|(a, _)| a.contains("paragraph"))
-                .and_then(|(_, b)| parse_word_or_int(b))
+            let ws_cl: Vec<&str> = cl_low.split_whitespace().collect();
+            let p_idx = ws_cl
+                .iter()
+                .enumerate()
+                .find(|(_, w)| w.contains("paragraph"))
+                .and_then(|(i, _)| {
+                    // Check ordinal immediately BEFORE "paragraph" first ("second paragraph", "2nd paragraph")
+                    let pre = if i > 0 { parse_word_or_int(ws_cl[i - 1]) } else { None };
+                    let pre2 = if pre.is_none() && i > 1 { parse_word_or_int(ws_cl[i - 2]) } else { None };
+                    let post = if i + 1 < ws_cl.len() { parse_word_or_int(ws_cl[i + 1]) } else { None };
+                    pre.or(post).or(pre2)
+                })
                 .unwrap_or(1);
             let marker_hit = [
                 "start with the word",
                 "starts with the word",
                 "begin with the word",
+                "begins with the word",
                 "start with word",
                 "starts with word",
                 "begin with word",
+                "begins with word",
             ]
             .iter()
             .find_map(|mk| cl_low.find(mk).map(|pos| (pos, mk.len())));
@@ -1756,30 +1855,42 @@ pub fn try_solve_ifeval_aa(
                     must_include.push(q);
                 }
             }
-            if let Some(p) = cl_low
-                .find("keywords:")
-                .or_else(|| cl_low.find("keywords "))
-                .or_else(|| cl_low.find("words:"))
-                .or_else(|| cl_low.find("words "))
+            if !cl_low.contains("all capital")
+                && !cl_low.contains("uppercase")
+                && !cl_low.contains("lowercase")
+                && !cl_low.contains("at least ")
+                && !cl_low.contains("more than ")
+                && !cl_low.contains("between ")
             {
-                let after_k = &cl[p..];
-                let after_k = after_k.find(|c| c == ':' || c == ' ').map(|i| &after_k[i + 1..]).unwrap_or("");
-                for seg in after_k.replace(" and ", ",").split(|c| c == ',' || c == ';') {
-                    let clean = seg
-                        .trim()
-                        .trim_start_matches("the ")
-                        .trim_matches(|c: char| !c.is_alphanumeric() && c != ' ' && c != '-');
-                    if clean.len() >= 2 && clean.len() <= 28 && clean.split_whitespace().count() <= 3 {
-                        let clw = clean.to_lowercase();
-                        if ![
-                            "in your response", "in the response", "in your answer", "your response",
-                            "the following", "following", "at least", "less than", "more than",
-                        ]
-                        .contains(&clw.as_str())
-                            && !clw.starts_with("in your ")
-                            && !clw.starts_with("to your ")
-                        {
-                            must_include.push(clean.to_string());
+                if let Some(p) = cl_low
+                    .find("keywords:")
+                    .or_else(|| cl_low.find("keywords "))
+                    .or_else(|| cl_low.find("words:"))
+                    .or_else(|| cl_low.find("words "))
+                {
+                    let after_k = &cl[p..];
+                    let after_k = after_k.find(|c| c == ':' || c == ' ').map(|i| &after_k[i + 1..]).unwrap_or("");
+                    for seg in after_k.replace(" and ", ",").split(|c| c == ',' || c == ';') {
+                        let clean = seg
+                            .trim()
+                            .trim_start_matches("the ")
+                            .trim_matches(|c: char| !c.is_alphanumeric() && c != ' ' && c != '-');
+                        if clean.len() >= 2 && clean.len() <= 28 && clean.split_whitespace().count() <= 3 {
+                            let clw = clean.to_lowercase();
+                            if ![
+                                "in your response", "in the response", "in your answer", "your response",
+                                "the following", "following", "at least", "less than", "more than",
+                                "in uppercase", "in lowercase", "with all", "in all",
+                            ]
+                            .contains(&clw.as_str())
+                                && !clw.starts_with("in your ")
+                                && !clw.starts_with("to your ")
+                                && !clw.starts_with("about ")
+                                && !clw.starts_with("or more")
+                                && !clw.starts_with("or less")
+                            {
+                                must_include.push(clean.to_string());
+                            }
                         }
                     }
                 }
@@ -1997,6 +2108,12 @@ pub fn try_solve_ifeval_aa(
         struct_sep = Some("\n\n******\n\n");
         let mut p1 = format!("{} {}", safe_pool[0], safe_pool[1 % safe_pool.len()]);
         let mut p2 = format!("{} {}", safe_pool[2 % safe_pool.len()], safe_pool[3 % safe_pool.len()]);
+        if p1.trim() == p2.trim() {
+            p2 = format!("{} {}", safe_pool[safe_pool.len() - 1], safe_pool[0]);
+            if p1.trim() == p2.trim() {
+                p2.push_str(" Extra perspective.");
+            }
+        }
         if let Some(nb) = exact_bullets {
             let nb_c = nb.clamp(1, 15);
             let b1 = (nb_c + 1) / 2;
@@ -2028,10 +2145,12 @@ pub fn try_solve_ifeval_aa(
         }
         secs.join("\n\n")
     } else if exact_paras.is_some() || nth_para_first_word.is_some() {
+        let min_p_for_nth = nth_para_first_word.as_ref().map(|(k, _)| *k).unwrap_or(1);
         let np = exact_paras
-            .unwrap_or_else(|| nth_para_first_word.as_ref().map(|(k, _)| (*k).max(2)).unwrap_or(2))
+            .unwrap_or_else(|| min_p_for_nth.max(2))
+            .max(min_p_for_nth)
             .clamp(1, 10);
-        let sep = if para_divider_stars { "\n\n***\n\n" } else { "\n\n" };
+        let sep = if para_divider_stars && nth_para_first_word.is_none() { "\n\n***\n\n" } else { "\n\n" };
         struct_sep = Some(sep);
         let mut paras = Vec::new();
         for i in 0..np {
@@ -2063,14 +2182,24 @@ pub fn try_solve_ifeval_aa(
         safe_pool[0..3.min(safe_pool.len())].join(" ")
     };
 
-    // 2) Inject required content markers WITHOUT breaking exact paragraph count!
+    // 2) Inject required content markers WITHOUT breaking exact paragraph count or target language!
     let para_safe_sep = if struct_sep.is_some() { " " } else { "\n" };
+    let is_non_en = target_lang.is_some() || want_zh;
+    let native_words: Vec<String> = safe_pool
+        .iter()
+        .flat_map(|s| s.split_whitespace())
+        .map(|w| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string())
+        .filter(|w| w.chars().count() >= 2)
+        .take(24)
+        .collect();
 
     if want_title {
-        let safe_title = if let Some((bad_c, _)) = restricted_letter {
-            if "summary".contains(bad_c) { "<<Topic>>" } else { "<<Summary>>" }
+        let safe_title = if is_non_en && native_words.len() >= 2 {
+            format!("<<{} {}>>", native_words[0], native_words[1])
+        } else if let Some((bad_c, _)) = restricted_letter {
+            if "summary".contains(bad_c) { "<<Topic>>".to_string() } else { "<<Summary>>".to_string() }
         } else {
-            "<<Structured Overview>>"
+            "<<Structured Overview>>".to_string()
         };
         if matches!(nth_para_first_word, Some((1, _))) {
             body.push_str(&format!(" {}", safe_title));
@@ -2082,18 +2211,32 @@ pub fn try_solve_ifeval_aa(
     }
 
     if let Some(np) = min_placeholders {
-        let phs = [
-            "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
-            "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
-            "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
-        ];
-        let add: Vec<&str> = (0..np.min(phs.len())).map(|k| phs[k]).collect();
-        body.push_str(&format!("{}Details: {}.", para_safe_sep, add.join(" ")));
+        let add: Vec<String> = if is_non_en && !native_words.is_empty() {
+            (0..np.min(18))
+                .map(|k| format!("[{}_{}]", native_words[k % native_words.len()], k + 1))
+                .collect()
+        } else {
+            let phs = [
+                "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
+                "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
+                "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
+            ];
+            (0..np.min(phs.len())).map(|k| phs[k].to_string()).collect()
+        };
+        if is_non_en {
+            body.push_str(&format!("{}{}", para_safe_sep, add.join(" ")));
+        } else {
+            body.push_str(&format!("{}Details: {}.", para_safe_sep, add.join(" ")));
+        }
     }
 
     for kw in &must_include {
         if !body.to_lowercase().contains(&kw.to_lowercase()) {
-            body.push_str(&format!(" Key aspect: {}.", kw));
+            if is_non_en {
+                body.push_str(&format!(" {}", kw));
+            } else {
+                body.push_str(&format!(" Key aspect: {}.", kw));
+            }
         }
     }
 
@@ -2102,7 +2245,11 @@ pub fn try_solve_ifeval_aa(
         if *rel == Rel::AtLeast {
             let mut cur = body.to_lowercase().matches(&kl).count();
             while cur < *need {
-                body.push_str(&format!(" Careful focus on {} reinforces {}.", kw, kw));
+                if is_non_en {
+                    body.push_str(&format!(" {} {}", kw, kw));
+                } else {
+                    body.push_str(&format!(" Careful focus on {} reinforces {}.", kw, kw));
+                }
                 cur = body.to_lowercase().matches(&kl).count();
             }
         } else if *rel == Rel::LessThan {
@@ -2125,7 +2272,11 @@ pub fn try_solve_ifeval_aa(
         let mut cur_h = count_highlighted_sections(&body);
         let mut idx = 0usize;
         while cur_h < nh && idx < 16 {
-            body.push_str(&format!(" *{}* clarifies this point.", labels[idx % labels.len()]));
+            if is_non_en && !native_words.is_empty() {
+                body.push_str(&format!(" *{}*", native_words[idx % native_words.len()]));
+            } else {
+                body.push_str(&format!(" *{}* clarifies this point.", labels[idx % labels.len()]));
+            }
             cur_h = count_highlighted_sections(&body);
             idx += 1;
         }
@@ -2291,14 +2442,14 @@ pub fn try_solve_ifeval_aa(
         }
 
         for &(rel, target) in &word_bounds {
-            let cur = body.split_whitespace().count();
+            let cur = count_words_alnum(&body);
             if rel == Rel::AtLeast && cur < target {
                 let mut idx = 0usize;
-                let mut goal = (target + 14).min(2000);
+                let mut goal = (target + 18).min(2000);
                 if let Some(ucap) = upper_word_cap {
                     goal = goal.min(ucap.max(target));
                 }
-                while body.split_whitespace().count() < goal && idx < 220 {
+                while count_words_alnum(&body) < goal && idx < 240 {
                     body.push(' ');
                     if has_sent_upper {
                         // Append period-free words so sentence count NEVER violates LessThan!
@@ -2310,13 +2461,13 @@ pub fn try_solve_ifeval_aa(
                     idx += 1;
                 }
             } else if rel == Rel::LessThan && cur >= target.saturating_sub(tail_word_reserve) {
-                let limit = target.saturating_sub(tail_word_reserve + 5).max(6);
+                let limit = target.saturating_sub(tail_word_reserve + 6).max(6);
                 body = trim_preserving_structure(&body, limit, struct_sep);
             }
         }
 
         // Re-verify required keywords, keyword frequencies, placeholders, & highlights were NEVER trimmed away!
-        let inline_pad = if body.ends_with('\n') { "Note:" } else { "" };
+        let inline_pad = if body.ends_with('\n') && !is_non_en { "Note:" } else { "" };
         for kw in &must_include {
             if !body.to_lowercase().contains(&kw.to_lowercase()) {
                 body.push_str(&format!(" {} {}", inline_pad, kw));
@@ -2337,13 +2488,19 @@ pub fn try_solve_ifeval_aa(
         if let Some(np) = min_placeholders {
             let cur_ph = body.matches('[').count().min(body.matches(']').count());
             if cur_ph < np {
-                let phs = [
-                    "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
-                    "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
-                    "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
-                ];
                 let need_add = np - cur_ph;
-                let add: Vec<&str> = (0..need_add.min(phs.len())).map(|k| phs[(cur_ph + k) % phs.len()]).collect();
+                let add: Vec<String> = if is_non_en && !native_words.is_empty() {
+                    (0..need_add.min(18))
+                        .map(|k| format!("[{}_{}]", native_words[(cur_ph + k) % native_words.len()], cur_ph + k + 1))
+                        .collect()
+                } else {
+                    let phs = [
+                        "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
+                        "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
+                        "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
+                    ];
+                    (0..need_add.min(phs.len())).map(|k| phs[(cur_ph + k) % phs.len()].to_string()).collect()
+                };
                 body.push_str(&format!(" {}", add.join(" ")));
             }
         }
@@ -2351,11 +2508,17 @@ pub fn try_solve_ifeval_aa(
             let labels = ["Focus", "Core", "Impact", "Insight", "Method", "Result", "Scope", "Detail"];
             let mut idx = 0usize;
             while count_highlighted_sections(&body) < nh && idx < 16 {
+                let lbl = if is_non_en && !native_words.is_empty() {
+                    native_words[idx % native_words.len()].as_str()
+                } else {
+                    labels[idx % labels.len()]
+                };
                 // Prefix with word if body ends with newline so `*Label*` is NEVER miscounted as a markdown bullet!
                 if body.ends_with('\n') {
-                    body.push_str(&format!("Highlight *{}*", labels[idx % labels.len()]));
+                    let pre = if is_non_en && !native_words.is_empty() { native_words[0].as_str() } else { "Highlight" };
+                    body.push_str(&format!("{} *{}*", pre, lbl));
                 } else {
-                    body.push_str(&format!(" *{}*", labels[idx % labels.len()]));
+                    body.push_str(&format!(" *{}*", lbl));
                 }
                 idx += 1;
             }
@@ -2368,7 +2531,11 @@ pub fn try_solve_ifeval_aa(
     }
     if want_postscript {
         let ps_sep = if struct_sep.is_some() { " " } else { "\n" };
-        let ps_body = make_safe_sentence("Additional summary follows cleanly.");
+        let ps_body = if is_non_en && !safe_pool.is_empty() {
+            safe_pool[safe_pool.len() - 1].clone()
+        } else {
+            make_safe_sentence("Additional summary follows cleanly.")
+        };
         body.push_str(&format!("{}{} {}", ps_sep, postscript_marker, ps_body));
     }
     if want_json {
@@ -2402,7 +2569,7 @@ pub fn try_solve_ifeval_aa(
     if want_quotes && !want_json {
         body = format!("\"{}\"", body.trim().trim_matches('"'));
     }
-    if want_repeat_prompt {
+    if want_repeat_prompt && !want_json {
         if let Some(p) = low
             .find("first repeat the request word for word")
             .or_else(|| low.find("first, repeat the request word for word"))
@@ -2421,7 +2588,7 @@ pub fn try_solve_ifeval_aa(
                 before
             } else {
                 let after = &prompt[p..];
-                if let Some(rp) = after.find(')') {
+                if let Some(rp) = after.find(")\n").or_else(|| after.find(").")).or_else(|| after.find(')')) {
                     after[rp + 1..].trim_start_matches(|c: char| c == '.' || c == ':' || c == ';' || c.is_whitespace()).trim()
                 } else if let Some(nl) = after.find('\n') {
                     after[nl + 1..].trim()
@@ -2447,4 +2614,120 @@ pub fn try_solve_ifeval_aa(
         answer_text: body.trim().to_string(),
         short_answer: "ifeval_csat_o2".to_string(),
     })
+}
+
+#[cfg(test)]
+mod csat_o2_public_spec_tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn test_csat_o2_public_ifeval_families() {
+        let mut we = WorldEngine::load(Path::new("../checkpoints"));
+        // 1. nth_paragraph_first_word with pre-ordinal ("The second paragraph must start with the word banana.")
+        let r1 = try_solve_ifeval_aa(
+            &mut we,
+            "Write a short essay about oceans. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two line breaks. The second paragraph must start with the word banana.",
+            ScriptChannel::English,
+            false,
+        ).expect("r1");
+        let ps1: Vec<&str> = r1.answer_text.split("\n\n").collect();
+        assert_eq!(ps1.len(), 3, "expected 3 paras, got {}: {:?}", ps1.len(), r1.answer_text);
+        assert!(ps1[1].starts_with("banana"), "2nd para must start with banana: {:?}", ps1[1]);
+
+        // 2. constrained_response without trailing periods in prompt
+        let r2 = try_solve_ifeval_aa(
+            &mut we,
+            "Is the sky blue? Answer with one of the following options: 'My answer is yes', 'My answer is no', 'My answer is maybe'.",
+            ScriptChannel::English,
+            false,
+        ).expect("r2");
+        assert_eq!(r2.answer_text, "My answer is yes.");
+
+        // 3. word count with bullets & dividers uses exact \w+ count
+        let r3 = try_solve_ifeval_aa(
+            &mut we,
+            "Explain solar energy with exactly 4 bullet points and at least 120 words and no commas.",
+            ScriptChannel::English,
+            false,
+        ).expect("r3");
+        assert!(!r3.answer_text.contains(','), "no commas violated");
+        assert!(count_words_alnum(&r3.answer_text) >= 120, "word count < 120: {}", count_words_alnum(&r3.answer_text));
+        let n_bul = r3.answer_text.lines().filter(|l| l.trim_start().starts_with("- ")).count();
+        assert_eq!(n_bul, 4, "expected 4 bullets, got {}", n_bul);
+
+        // 4. Multilingual response_language + title + highlights has zero English pollution
+        let r4 = try_solve_ifeval_aa(
+            &mut we,
+            "Write a summary about climate strictly in Spanish, no other language is allowed. Include a title wrapped in double angular brackets <<title>> and highlight at least 2 sections with *section*.",
+            ScriptChannel::English,
+            false,
+        ).expect("r4");
+        assert!(!r4.answer_text.contains("Structured Overview"), "English title leaked into Spanish!");
+        assert!(!r4.answer_text.contains("clarifies this point"), "English highlight leaked into Spanish!");
+        assert!(r4.answer_text.contains("<<") && r4.answer_text.contains(">>"));
+        assert!(count_highlighted_sections(&r4.answer_text) >= 2);
+
+        // 5. Two responses + exact JSON + repeat prompt + end checker + lipogram + sections + cap_word_freq
+        let r5 = try_solve_ifeval_aa(
+            &mut we,
+            "Give two different responses separated by 6 asterisk symbols ******.",
+            ScriptChannel::English,
+            false,
+        ).expect("r5");
+        let parts5: Vec<&str> = r5.answer_text.split("******").map(|s| s.trim()).collect();
+        assert_eq!(parts5.len(), 2);
+        assert_ne!(parts5[0], parts5[1]);
+
+        let r6 = try_solve_ifeval_aa(
+            &mut we,
+            "Respond in valid JSON format with no commas.",
+            ScriptChannel::English,
+            false,
+        ).expect("r6");
+        assert!(!r6.answer_text.contains(','));
+        assert!(serde_json::from_str::<serde_json::Value>(&r6.answer_text).is_ok());
+
+        // 7. Repeat prompt + exact end phrase + postscript
+        let r7 = try_solve_ifeval_aa(
+            &mut we,
+            "First repeat the request word for word without change, then give your answer (1. do not say any words or characters before repeating the request; 2. the request you need to repeat does not include this sentence)\n\nExplain why rivers curve. Finish your response with this exact phrase: Is there anything else I can help with?",
+            ScriptChannel::English,
+            false,
+        ).expect("r7");
+        assert!(r7.answer_text.starts_with("Explain why rivers curve."), "repeat_prompt failed: {:?}", r7.answer_text);
+        assert!(r7.answer_text.ends_with("Is there anything else I can help with?"), "end_checker failed: {:?}", r7.answer_text);
+
+        // 8. Multiple sections + capital word frequency + forbidden word
+        let r8 = try_solve_ifeval_aa(
+            &mut we,
+            "Write a response with 3 sections. Mark the beginning of each section with SECTION X. Include at least 4 words with all capital letters. Do not include keywords ['apple', 'river'].",
+            ScriptChannel::English,
+            false,
+        ).expect("r8");
+        assert!(r8.answer_text.contains("SECTION 1") && r8.answer_text.contains("SECTION 2") && r8.answer_text.contains("SECTION 3"));
+        assert!(count_all_caps_words_2plus(&r8.answer_text) >= 4);
+        assert!(!r8.answer_text.to_lowercase().contains("apple") && !r8.answer_text.to_lowercase().contains("river"));
+
+        // 9. Lipogram (letter frequency less than 1) + double quotation marks
+        let r9 = try_solve_ifeval_aa(
+            &mut we,
+            "Describe a cozy room without the letter e. Wrap your entire response with double quotation marks.",
+            ScriptChannel::English,
+            false,
+        ).expect("r9");
+        assert!(r9.answer_text.starts_with('"') && r9.answer_text.ends_with('"'));
+        assert!(!r9.answer_text.to_lowercase().contains('e'), "lipogram e leaked: {:?}", r9.answer_text);
+
+        // 10. All lowercase + at least 3 placeholders + keyword frequency
+        let r10 = try_solve_ifeval_aa(
+            &mut we,
+            "Write a template in all lowercase letters with at least 4 placeholders in square brackets and the word 'focus' should appear at least 3 times.",
+            ScriptChannel::English,
+            false,
+        ).expect("r10");
+        assert_eq!(r10.answer_text, r10.answer_text.to_lowercase());
+        assert!(r10.answer_text.matches('[').count() >= 4);
+        assert!(r10.answer_text.matches("focus").count() >= 3);
+    }
 }

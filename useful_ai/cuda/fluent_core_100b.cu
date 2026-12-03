@@ -2441,6 +2441,33 @@ float fc100_eval_batch(FC100Handle* h, const uint16_t* h_ids, const uint16_t* h_
     return sc[0] / fmaxf(sc[1], 1.0f);
 }
 
+// Fast Chunk-WY Sequence Hidden State Extractor for Proposal 28 `S52-HyperWave`!
+// Runs B*T (e.g. 512) tokens in ~3.5 ms and copies pre-norm_f [B*T, D] BF16 hidden states directly!
+void fc100_extract_seq_hidden_bf16(FC100Handle* h, const uint16_t* h_ids, uint16_t* out_h_bf16) {
+    int B = h->cfg.batch, T = h->cfg.seq, D = h->cfg.dim, H = h->cfg.heads, L = h->cfg.layers, Dff = h->cfg.d_ff;
+    int N = B * T;
+    FC100_CHECK(cudaMemcpyAsync(h->d_ids, h_ids, (size_t)N * sizeof(uint16_t), cudaMemcpyHostToDevice));
+    fc100_k_embed_fwd<<<N, 256>>>(h->d_ids, h->d_params + h->lo.e_vocab, nullptr, h->d_layer_in[0], N, D, T);
+    for (int l = 0; l < L; ++l) {
+        const auto& lo = h->lo.layers[l];
+        bf16* x_in = h->d_layer_in[l];
+        bf16* x_out = h->d_layer_in[l + 1];
+        fc100_k_rmsnorm_fwd<<<N, 256>>>(x_in, h->d_params + lo.norm1, h->d_n1, nullptr, N, D);
+        fc100_k_conv1d_fwd<<<(N * D + 255) / 256, 256>>>(h->d_n1, h->d_params + lo.conv_w, h->d_conv, B, T, D);
+        h->lt.gemm_nt(N, 4 * D, D, h->d_conv, h->d_params + lo.w_qkvu, h->d_qkvu);
+        h->lt.gemm_nt(N, 2 * H, D, h->d_conv, h->d_params + lo.w_ab, h->d_ab);
+        fc100_k_fast_reg_wy_fwd<<<B * H, 32>>>(h->d_qkvu, h->d_ab, h->d_params + lo.b_ab, h->d_dt_y, nullptr, nullptr, nullptr, B, T, H);
+        h->lt.gemm_nt(N, D, D, h->d_dt_y, h->d_params + lo.w_o, h->d_mid);
+        fc100_k_add_bf16<<<(N * D + 255) / 256, 256>>>(h->d_mid, x_in, (size_t)N * D);
+        fc100_k_rmsnorm_fwd<<<N, 256>>>(h->d_mid, h->d_params + lo.norm2, h->d_n2, nullptr, N, D);
+        h->lt.gemm_nt(N, 2 * Dff, D, h->d_n2, h->d_params + lo.w_gu, h->d_gu);
+        fc100_k_swiglu_fwd<<<(int)(((size_t)N * Dff + 255) / 256), 256>>>(h->d_gu, h->d_sw, N, Dff);
+        h->lt.gemm_nt(N, D, Dff, h->d_sw, h->d_params + lo.w_d, x_out);
+        fc100_k_add_bf16<<<(N * D + 255) / 256, 256>>>(x_out, h->d_mid, (size_t)N * D);
+    }
+    FC100_CHECK(cudaMemcpy(out_h_bf16, h->d_layer_in[L], (size_t)N * D * sizeof(uint16_t), cudaMemcpyDeviceToHost));
+}
+
 // ============================================================================
 // Harvest Layer Hidden States & Target Residuals for Proposal 22 `SRCSM-100B`!
 //   Runs a fast forward pass and downloads pooled (h_l, r_l) summaries [L, D]!

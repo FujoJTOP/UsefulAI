@@ -424,7 +424,7 @@ def solve_latex_math(prompt: str) -> dict | None:
     is_complex = any(k in low for k in ('complex', 'imaginary', 'i^2 = -1', 'i^2=-1', 'a + bi', 'a+bi', 'modulus', 'arg(', 'conjugate')) or bool(re.search(r'\d+\s*[+-]\s*\d*i\b', prompt))
     e_is_euler = any(k in prompt for k in ('e^', r'\ln', 'exp(', 'natural log', 'Euler')) or not bool(re.search(r'\b[abcd]\b', prompt))
 
-    # 0) Round 5 Modular 7-Subject General Symbolic Engines (`o5_math_modules`)
+    # 0) Round 5 & Milestone 2 Modular 7-Subject General Symbolic Engines (`o5_math_modules` + `o6_comp_math_v6`)
     try:
         import o5_math_modules as _o5m
         r_v5 = _o5m.solve_comp_math_v5(
@@ -432,6 +432,15 @@ def solve_latex_math(prompt: str) -> dict | None:
         )
         if r_v5 and r_v5.get('ok'):
             return r_v5
+    except Exception:
+        pass
+    try:
+        import o6_comp_math_v6 as _o6m
+        r_v6 = _o6m.solve_comp_math_v6(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v6 and r_v6.get('ok'):
+            return r_v6
     except Exception:
         pass
 

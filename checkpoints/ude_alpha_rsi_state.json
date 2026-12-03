@@ -1,6 +1,6 @@
 {
   "schema": "ude_alpha_rsi_self_model_v1",
-  "timestamp_utc": "2026-12-03T20:43:34.035973+00:00",
+  "timestamp_utc": "2026-12-03T22:09:01.898741+00:00",
   "release_name": "Ude Alpha (954.53B)",
   "charter": "Proposal 27 \u2014 100% Zero Transformer, Zero Softmax Attention, Zero KV-Cache, Zero BPE, <4GB VRAM, Zero Forgetting, Zero Cheating",
   "hardware_guard": {
@@ -9,9 +9,9 @@
     "ac_connected": true,
     "charge_pct": 100,
     "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
-    "gpu_vram_free_mb": 11986,
-    "gpu_temp_c": 60,
-    "disk_free_gb": 146.84
+    "gpu_vram_free_mb": 11960,
+    "gpu_temp_c": 58,
+    "disk_free_gb": 146.68
   },
   "champion_eval": {
     "file": "ude_alpha_aa_r9b.json",
@@ -277,7 +277,7 @@
           "gap": 25.0
         },
         "ece_lt_10": {
-          "current": 7.06,
+          "current": 4.88,
           "target": 10.0,
           "passed": true,
           "gap": 0.0
@@ -327,10 +327,10 @@
     }
   },
   "proposal_acceptance_stats": {
-    "total_evaluated_rounds": 12,
+    "total_evaluated_rounds": 13,
     "promoted_rounds": 7,
-    "rolled_back_rounds": 5,
-    "par_pct": 58.3
+    "rolled_back_rounds": 6,
+    "par_pct": 53.8
   },
   "intrinsic_compass_frontiers": [
     {
@@ -558,6 +558,21 @@
       "pure_ll": 46.3,
       "gsm8k": 28.0,
       "math500": 14.0,
+      "arc_c": 43.3,
+      "mmlu_pro": 18.3,
+      "ifeval": 82.0,
+      "humaneval": 92.0,
+      "higher_math": 94.0,
+      "gate_decision": "ROLLED_BACK"
+    },
+    {
+      "round": "R12",
+      "file": "ude_alpha_aa_r12.json",
+      "aa_index": 48.9,
+      "aa_frontier_420": 56.3,
+      "pure_ll": 46.4,
+      "gsm8k": 28.0,
+      "math500": 16.0,
       "arc_c": 43.3,
       "mmlu_pro": 18.3,
       "ifeval": 82.0,

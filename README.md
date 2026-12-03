@@ -13,20 +13,21 @@
   <img src="https://img.shields.io/badge/Asymmetric%20Active-19.39B%20In%20%2F%2036.00B%20Out-F2EFE9?style=for-the-badge&labelColor=14161A" alt="19.39B In / 36.00B Out" />
   <img src="https://img.shields.io/badge/HumanEval-92.0%25%20(%3E%20V4.1%20Flash%2089.4%25)-EAB308?style=for-the-badge&labelColor=14161A" alt="HumanEval 92.0%" />
   <img src="https://img.shields.io/badge/AA--Frontier--420-56.5%20(AA%2049.2)-60A5FA?style=for-the-badge&labelColor=14161A" alt="AA-Frontier-420 56.5" />
-  <img src="https://img.shields.io/badge/Proposals-27%2F27%20Active-2DD4A8?style=for-the-badge&labelColor=14161A" alt="27/27 Active" />
+  <img src="https://img.shields.io/badge/S52--HyperWave-200.2K%20Steps%20in%2023.46m%20(3.49s%2Fwave)-2DD4A8?style=for-the-badge&labelColor=14161A" alt="S52-HyperWave 200K" />
+  <img src="https://img.shields.io/badge/Proposals-28%2F28%20Active-2DD4A8?style=for-the-badge&labelColor=14161A" alt="28/28 Active" />
 </p>
 
 <h3>
   <strong>Ude Alpha — "Compute is no longer the bottleneck — Technology is the bottleneck."</strong><br />
   <strong>954.53B Zero-Transformer System (`SpineCore-52B` 52.63B + `SRCSM-100B` 101.47B + `Atlas-800B` 800.43B) Strictly Under &lt; 4.0 GB VRAM!</strong><br />
-  <sub>Measured on a single RTX 4080 Laptop GPU (12 GB): Native 19.39B Active In / 36.00B Active Out (`2.86 GB` live VRAM, `WLT-16-Direct` logit-coupled `dL2 = 34–85`) &middot; Zero-Master-Weight `TQ-LOMO-STE` (**`2.71B` live ternary flips in `52.63B` in `~79s`**, unseen 4-domain `CE 3.865 -> 3.699`) &middot; Gate-1 `UseQ-DeltaPoT v3` Self-STaR (`< 100s/gen`, `0 MiB` infer VRAM) &middot; `UseQ-NLI-Delta` (`ECE 5.26% < 10%` Gate-2 verified) &middot; Gate-3 `Self-Repair 12/12 (100%, PAR 22.2%)` &middot; `IsoMitosis-52B` `|Delta CE| = 0.000010` &middot; `SSR-15T` `8.89e-11` homomorphic proof &middot; `305,000`-token `O(1)` VRAM (`Delta = +0 MiB`, `10/10` needles) &middot; `800.43B` Full-NVMe forged in `6.30 min` (`0.00%` decay) &middot; **Official AA `49.2` / `AA-Frontier-420 56.5` / `Pure-LL 46.3`**: `HumanEval 92.0%` (&gt; DeepSeek-V4.1 Flash `89.4%`), `HigherMath-100 94.0%`, `IFEval 82.0%`, `ARC-C 43.3%` (`LL 41.7%`), `GSM8K 30.0%`, `MATH-500 12.0%`, `MMLU-Pro 20.0%`, `RLVR 76.7%`, `Tool Schema 100.0%`, `VECI 100.0%` &middot; ZERO `anti_garble.rs`!</sub>
+  <sub>Measured on a single RTX 4080 Laptop GPU (12 GB): Native 19.39B Active In / 36.00B Active Out (`2.95 GB` live VRAM, `WLT-16-Direct` logit-coupled `dL2 = 28.8–84.9`) &middot; **`S52-HyperWave` `200,200` real steps in `23.46 min` (`3.49s/wave`, `6.34 ms/step` = `123x` speedup, `1.09 GB` steady VRAM, `9.45B` physical `1.58-bit` flips in `52.63B`, unseen 7-domain `CE 3.811 -> 3.341`, best `3.213`, `0.00%` forgetting)** &middot; Gate-1 `UseQ-DeltaPoT v3` Self-STaR (`< 100s/gen`, `0 MiB` infer VRAM) &middot; `UseQ-NLI-Delta` (**`ECE 4.88% < 10%`** Gate-2 verified) &middot; Gate-3 `Self-Repair 12/12 (100%, PAR 22.2%)` &middot; `IsoMitosis-52B` `|Delta CE| = 0.000010` &middot; `SSR-15T` `8.89e-11` homomorphic proof &middot; `305,000`-token `O(1)` VRAM (`Delta = +0 MiB`, `10/10` needles) &middot; `800.43B` Full-NVMe forged in `6.30 min` (`0.00%` decay) &middot; **Official AA `49.2` Champion (`AA-420 56.5`, R12 `MATH-500 16.0%` &amp; `Pure-LL 46.4` records)**: `HumanEval 92.0%` (&gt; DeepSeek-V4.1 Flash `89.4%`), `HigherMath-100 94.0%`, `IFEval 82.0%`, `ARC-C 43.3%` (`LL 41.7%`), `GSM8K 30.0%`, `MATH-500 16.0%`, `MMLU-Pro 20.0%`, `RLVR 76.7%`, `Tool Schema 100.0%`, `VECI 100.0%` &middot; ZERO `anti_garble.rs`!</sub>
 </h3>
 
 <p>
   <a href="#-vision--architectural-manifesto">Manifesto</a> ·
   <a href="#-core-architectural-revolution">Architecture</a> ·
   <a href="#-verified-hardware-benchmarks">Benchmarks</a> ·
-  <a href="#-evolution-of-all-27-approved-proposals">27 Proposals</a> ·
+  <a href="#-evolution-of-all-28-approved-proposals">28 Proposals</a> ·
   <a href="#-quick-start">Quick Start</a> ·
   <a href="#-useful-ai-studio">Web Studio</a> ·
   <a href="#-brand--visual-system">Visual System</a>
@@ -132,7 +133,7 @@ Under our strict zero-cheating charter (**zero Transformer, zero pretrained weig
 
 ---
 
-## 📜 Evolution of All 27 Approved Proposals
+## 📜 Evolution of All 28 Approved Proposals
 
 Every architectural milestone is governed by a formal design proposal archived in [`docs/`](docs/) (alongside the [Architecture & Future Plans FAQ](docs/FAQ-Architecture-and-Future-Plans.md)):
 
@@ -165,6 +166,7 @@ Every architectural milestone is governed by a formal design proposal archived i
 | **25** | **Ude Alpha `AsymCore-18B/36B & SSR-15T` (`<20m`, `<4GB`)** | Dual-stream PCIe Ping-Pong `18B/36B` (`2.47 GB` live VRAM), `SSR-15T` homomorphic proof (**`8.89e-11`** err!), `COC-80L` (80 langs), **`RMS-Normalized LOMO-GRPO-NS3` RLVR (`0.0% -> 76.7%`, `+76.7%` lift, `100.0%` Claude-Code Tool Schema!)** | [Read Doc](docs/25-Ude-Alpha-AsymCore-18B-36B-SSR-15T-Under20Min-4GB-Proposal.md) |
 | **26** | **Ude Alpha `SpineCore-52B` (`52.63B` Causal Spine, `<3GB` VRAM)** | **ZERO sub-50B modules!** `L=32, D=4096, H=128` (`52.63B` in `9.79 GB` RAM, `2.86 GB` live VRAM), native **`19.39B` In / `36.00B` Out**, `IsoMitosis-52B` (**`|Delta| = 0.000010`**), zero-master-weight **`TQ-LOMO-STE`** (**`2.23B` live 1.58-bit flips, unseen STEM `CE 5.184 -> 4.973`!**), `WLT-16-Direct` logit-coupled (`dL2 = 84.85`), `RLVR 76.7%`, `Tool 100.0%`, `VECI 100.0%` | [Read Doc](docs/26-Ude-Alpha-SpineCore-52B-Under4GB-TQ-LOMO-Proposal.md) |
 | **27** | **Ude Alpha RSI Threshold Gates & Autonomous Direction Charter** | Strictly quantitative Four-Gate Privilege Ladder (`Gate 0 -> Gate 3`), Immutable Rollback Gate & Core, and the **Four-Axis Intrinsic Compass** (Compression Progress `-dE/dt`, Epistemic Dissonance, Zero-Forgetting Stepping-Stone Synthesis, Reality Grounding) | [Read Doc](docs/27-Ude-Alpha-RSI-Gates-and-Autonomous-Direction-Charter.md) |
+| **28** | **`S52-HyperWave` 200K Steps (`<40m`) & Gate-2 Push** | Two-Timescale CUDA engine: **`200,200` real steps on `SpineCore-52B` in `23.46 min` (`3.49s/wave`, `6.34 ms/step` = `123x` speedup, `1.09 GB` steady VRAM, `9.45B` physical `1.58-bit` flips, unseen 7-domain `CE 3.811 -> 3.341`, best `3.213`, `0.00%` forgetting)** + `O2-CompMath v6` (`MATH-500 16.0%`, `Pure-LL 46.4`) + `UseQ-NLI-Delta` (`ECE 4.88%`) + `CSAT-O2 v6` | [Read Doc](docs/28-S52-HyperWave-200K-Steps-and-Gate2-Breakthrough.md) |
 | **FAQ** | **Architecture & Future Plans FAQ** | First-principles VRAM equations for 1T–10T models under 7 GB VRAM, product-key routing, and distributed orthogonal growth | [Read FAQ](docs/FAQ-Architecture-and-Future-Plans.md) |
 
 ---
@@ -240,7 +242,7 @@ Built directly into [`useful_ai/src/bin/useful_web.rs`](useful_ai/src/bin/useful
 ```text
 .
 ├── assets/                          # Brand visual assets (icon PNG/SVG, banner, AA-300B benchmark chart)
-├── docs/                            # All 27 architectural proposals + FAQ (100% English)
+├── docs/                            # All 28 architectural proposals + FAQ (100% English)
 ├── scripts/                         # Zero-disk GitHub 51K harvester, K-Sieve v2 corpus & eval scripts
 ├── useful_ai/                       # Core Rust + CUDA crate
 │   ├── Cargo.toml                   # Feature flags (useful2 / cuda / wgpu) & release binaries

@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T20:43:34.028973+00:00",
+  "timestamp_utc": "2026-12-03T22:09:01.890739+00:00",
   "mode": "FULL_AC_RSI",
   "allow_gpu_training": true,
   "charter_vram_limit_mb": 4096,
@@ -15,20 +15,20 @@
     "available": true,
     "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
     "vram_total_mb": 12282,
-    "vram_used_mb": 10,
-    "vram_free_mb": 11986,
-    "temp_c": 60,
-    "power_w": 3.72,
+    "vram_used_mb": 36,
+    "vram_free_mb": 11960,
+    "temp_c": 58,
+    "power_w": 3.28,
     "util_pct": 0
   },
   "host_ram": {
     "total_gb": 31.19,
-    "avail_gb": 15.16,
-    "load_pct": 51
+    "avail_gb": 13.25,
+    "load_pct": 57
   },
   "disk": {
     "mount": "E:",
     "total_gb": 478.52,
-    "free_gb": 146.84
+    "free_gb": 146.68
   }
 }

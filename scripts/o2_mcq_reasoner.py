@@ -389,7 +389,7 @@ class DomainHolographicIndex:
                     if domain_id == 0:
                         alpha = 0.25
                     else:
-                        # Academic NLI strictly gated to biomedical/clinical domain (Proposal 27 Rollback Gate verified: R9B MMLU-Pro 20.0%!)
+                        # Academic NLI strictly gated to biomedical/clinical domain (Proposal 27 Rollback Gate verified)
                         bio_cues = ("patient", "diagnosis", "symptom", "treatment", "disease", "syndrome", "therapy", "drug", "clinical", "mg/dl", "biopsy", "blood pressure", "enzyme", "receptor", "artery", "infection", "cancer", "tumor")
                         alpha = 0.25 if any(k in ql for k in bio_cues) else 0.0
                     if alpha > 0.0:

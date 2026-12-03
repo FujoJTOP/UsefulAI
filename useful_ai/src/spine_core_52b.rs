@@ -33,6 +33,20 @@ pub struct S52TrainOut {
     pub wall_ms: f32,
 }
 
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct S52HyperWaveOut {
+    pub loss_36b_anchor: f32,
+    pub loss_burst_start: f32,
+    pub loss_burst_end: f32,
+    pub loss_burst_avg: f32,
+    pub trits_flipped: u64,
+    pub phase_a_ms: f32,
+    pub phase_b_ms: f32,
+    pub phase_c_ms: f32,
+    pub total_wall_ms: f32,
+}
+
 extern "C" {
     fn s52_create() -> *mut c_void;
     fn s52_destroy(h: *mut c_void);
@@ -82,6 +96,26 @@ extern "C" {
         lr_tq_flip: f32,
     ) -> S52TrainOut;
     fn s52_save_file(h: *const c_void, path: *const c_char) -> i32;
+    fn s52_load_file(h: *mut c_void, path: *const c_char) -> i32;
+    fn s52_hyperwave_macro_step(
+        h: *mut c_void,
+        h_seeds_bf16: *const u16,
+        h_tgts: *const u16,
+        k_steps: i32,
+        m_toks: i32,
+        beta_52b: f32,
+        lr_lora: f32,
+        wd_lora: f32,
+        lr_tq_flip: f32,
+        n_tq_banks: i32,
+    ) -> S52HyperWaveOut;
+    fn s52_fast_cortex_eval_ce(
+        h: *mut c_void,
+        h_seed_bf16: *const u16,
+        h_tgts: *const u16,
+        m_toks: i32,
+        beta_52b: f32,
+    ) -> f32;
 }
 
 pub struct IsoMitosis52BStats {
@@ -344,6 +378,60 @@ impl SpineCore52B {
         let c = CString::new(path.to_string_lossy().as_ref()).map_err(|e| e.to_string())?;
         let rc = unsafe { s52_save_file(self.ptr, c.as_ptr()) };
         if rc == 0 { Ok(()) } else { Err(format!("s52_save_file failed rc={}", rc)) }
+    }
+
+    pub fn load(&mut self, path: &Path) -> Result<(), String> {
+        let c = CString::new(path.to_string_lossy().as_ref()).map_err(|e| e.to_string())?;
+        let rc = unsafe { s52_load_file(self.ptr, c.as_ptr()) };
+        if rc == 0 { Ok(()) } else { Err(format!("s52_load_file failed rc={}", rc)) }
+    }
+
+    pub fn hyperwave_macro_step(
+        &mut self,
+        seeds_bf16: &[u16],
+        tgts: &[u16],
+        k_steps: usize,
+        m_toks: usize,
+        beta_52b: f32,
+        lr_lora: f32,
+        wd_lora: f32,
+        lr_tq_flip: f32,
+        n_tq_banks: usize,
+    ) -> S52HyperWaveOut {
+        assert_eq!(seeds_bf16.len(), k_steps * m_toks * 2048);
+        assert_eq!(tgts.len(), k_steps * m_toks);
+        unsafe {
+            s52_hyperwave_macro_step(
+                self.ptr,
+                seeds_bf16.as_ptr(),
+                tgts.as_ptr(),
+                k_steps as i32,
+                m_toks as i32,
+                beta_52b,
+                lr_lora,
+                wd_lora,
+                lr_tq_flip,
+                n_tq_banks as i32,
+            )
+        }
+    }
+
+    pub fn fast_cortex_eval_ce(
+        &mut self,
+        seed_bf16: &[u16],
+        tgts: &[u16],
+        beta_52b: f32,
+    ) -> f32 {
+        let m = tgts.len().clamp(1, S52_M_MAX);
+        unsafe {
+            s52_fast_cortex_eval_ce(
+                self.ptr,
+                seed_bf16.as_ptr(),
+                tgts.as_ptr(),
+                m as i32,
+                beta_52b,
+            )
+        }
     }
 
     /// Benchmark live PCIe 4.0 Ping-Pong DMA + TRUE Logit-Coupled `19.40B` In / `36.01B` Out waves!

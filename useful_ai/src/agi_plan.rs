@@ -1035,6 +1035,21 @@ where
     }
 
     // =========================================================================
+    // STAGE 0D: PROPOSAL 19 CSAT-O2 VERIFIABLE INSTRUCTION-FOLLOWING PLANNER
+    //   Runs BEFORE generic cognitive reasoner so verifiable formatting/lexical
+    //   constraints are NEVER hijacked by generic prose heuristics!
+    // =========================================================================
+    if !short_greet && !prompt.contains("def ") && !prompt.contains("```python") {
+        if let Some(if_sol) = try_solve_ifeval_aa(world_engine, prompt, ch, allow_web) {
+            return emit_verified_solution(
+                cortex, world_engine, &mut on_event, "CSAT_O2_IFEVAL", if_sol.route_tag,
+                &if_sol.think_trace, &if_sol.answer_text, &if_sol.short_answer, false, hefm_total_ms,
+                Vec::new(), Vec::new(),
+            );
+        }
+    }
+
+    // =========================================================================
     // STAGE 0B: GENERAL NEURO-SYMBOLIC COGNITIVE REASONER (Epistemic / Logic / Trace)
     // =========================================================================
     if !short_greet {
@@ -1045,19 +1060,6 @@ where
             return emit_verified_solution(
                 cortex, world_engine, &mut on_event, sol.subscale, sol.route_tag,
                 &rich_think, &sol.answer_text, &sol.short_answer, sol.subscale == "CODE_TRACE", hefm_total_ms,
-                Vec::new(), Vec::new(),
-            );
-        }
-    }
-
-    // =========================================================================
-    // STAGE 0D: PROPOSAL 19 CSAT-O2 VERIFIABLE INSTRUCTION-FOLLOWING PLANNER
-    // =========================================================================
-    if !short_greet && !prompt.contains("def ") && !prompt.contains("```python") {
-        if let Some(if_sol) = try_solve_ifeval_aa(world_engine, prompt, ch, allow_web) {
-            return emit_verified_solution(
-                cortex, world_engine, &mut on_event, "CSAT_O2_IFEVAL", if_sol.route_tag,
-                &if_sol.think_trace, &if_sol.answer_text, &if_sol.short_answer, false, hefm_total_ms,
                 Vec::new(), Vec::new(),
             );
         }

@@ -1001,4 +1001,46 @@ def solve_word_math_v5(prompt: str, norm_word_nums, fmt_frac) -> dict | None:
             if any(k in low for k in ('left', 'remain', 'still have')):
                 return {'ok': True, 'answer': fmt_frac(rem2), 'trace': f'Sequential remainder: {m_start.group(1)} * 1/2 -> {fmt_frac(rem)} -> {fmt_frac(rem2)}'}
 
+    # -------------------------------------------------------------------------
+    # W16: Buy-One-Get-One-Free Bulk Purchase (`buy one get one free`, `$P per unit`, `buys Q units`)
+    # -------------------------------------------------------------------------
+    if 'buy one get one free' in low or 'buy 1 get 1 free' in low:
+        m_p = re.search(r'\$\s*(\d+(?:\.\d+)?)\s*(?:per|a|each)', low)
+        m_q = re.search(r'(?:buys?|bought|gets?|got|needs?)\s+(\d+(?:\.\d+)?)\s+(?:pounds?|lbs?|items?|bottles?|bags?|boxes?|packs?|steaks?|shirts?|shoes?|books?|cans?)', low)
+        if m_p and m_q and any(k in low for k in ('how much', 'pay', 'spend', 'cost', 'total')):
+            price_u, qty = Fraction(m_p.group(1)), Fraction(m_q.group(1))
+            if qty > 0 and qty % 2 == 0:
+                ans = (qty / 2) * price_u
+                return {'ok': True, 'answer': fmt_frac(ans), 'trace': f'BOGO: ({qty}/2) * ${price_u} = {fmt_frac(ans)}'}
+
+    # -------------------------------------------------------------------------
+    # W17: Complementary Percentage Recovery (`P% ... remaining (100-P)% ... K are in P% -> remaining`)
+    # -------------------------------------------------------------------------
+    m_p1 = re.search(r'(\d+(?:\.\d+)?)\s*%', low)
+    m_p2 = re.search(r'remaining\s+(\d+(?:\.\d+)?)\s*%', low)
+    if m_p1 and m_p2:
+        p1, p2 = Fraction(m_p1.group(1)), Fraction(m_p2.group(1))
+        if p1 + p2 == 100 and p1 > 0 and p2 > 0:
+            m_k = re.search(r'(?:there are|if)\s+(\d+)\s+[a-z]+\s+(?:in|who|that)', low)
+            if m_k and 'how many' in low:
+                kv = Fraction(m_k.group(1))
+                # If kv is exact multiple of p1/gcd(p1,100), recover remaining share!
+                rem_ans = kv * p2 / p1
+                if rem_ans.denominator == 1 and rem_ans > 0:
+                    return {'ok': True, 'answer': fmt_frac(rem_ans), 'trace': f'Complementary {p1}%={kv} -> {p2}%={fmt_frac(rem_ans)}'}
+
+    # -------------------------------------------------------------------------
+    # W18: Two-Book / Multi-Part Reading Total Divided Over Days/Weeks
+    # -------------------------------------------------------------------------
+    if 'pages long' in low and ('per day' in low or 'each day' in low or 'a day' in low):
+        pgs = [Fraction(x) for x in re.findall(r'(\d+)\s+pages\s+long', low)]
+        m_wk = re.search(r'in\s+(\d+)\s+weeks?', low)
+        m_dy = re.search(r'in\s+(\d+)\s+days?', low)
+        if len(pgs) >= 2 and (m_wk or m_dy):
+            days = Fraction(m_wk.group(1)) * 7 if m_wk else Fraction(m_dy.group(1))
+            if days > 0:
+                ans = sum(pgs) / days
+                if ans.denominator == 1 or ans.denominator in (2, 4, 5):
+                    return {'ok': True, 'answer': fmt_frac(ans), 'trace': f'Total pages {sum(pgs)} / {days} days = {fmt_frac(ans)}'}
+
     return None

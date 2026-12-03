@@ -233,3 +233,8 @@ required-features = ["useful2"]
 name = "useful_o4_atlas_absorb"
 path = "src/bin/useful_o4_atlas_absorb.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p28_hyperwave_200k"
+path = "src/bin/useful_p28_hyperwave_200k.rs"
+required-features = ["useful2"]

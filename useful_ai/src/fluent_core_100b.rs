@@ -83,6 +83,7 @@ extern "C" {
         grad_div: f32,
     ) -> FC100StepOut;
     fn fc100_eval_batch(h: *mut c_void, ids: *const u16, tgts: *const u16) -> f32;
+    fn fc100_extract_seq_hidden_bf16(h: *mut c_void, ids: *const u16, out_h_bf16: *mut u16);
     fn fc100_harvest_layer_states(
         h: *mut c_void,
         ids: *const u16,
@@ -226,6 +227,15 @@ impl FluentCore100B {
 
     pub fn eval_batch(&mut self, ids: &[u16], tgts: &[u16]) -> f32 {
         unsafe { fc100_eval_batch(self.ptr, ids.as_ptr(), tgts.as_ptr()) }
+    }
+
+    pub fn extract_seq_hidden_bf16(&mut self, ids: &[u16]) -> Vec<u16> {
+        let n = (self.cfg.batch as usize) * (self.cfg.seq as usize);
+        let d = self.cfg.dim as usize;
+        assert_eq!(ids.len(), n, "extract_seq_hidden_bf16 ids len mismatch");
+        let mut out = vec![0u16; n * d];
+        unsafe { fc100_extract_seq_hidden_bf16(self.ptr, ids.as_ptr(), out.as_mut_ptr()); }
+        out
     }
 
     pub fn harvest_layer_states(&mut self, ids: &[u16], tgts: &[u16]) -> (Vec<f32>, Vec<f32>) {
