@@ -1,0 +1,48 @@
+{
+  "model": "UseQ-CausalNLI v4 (Zero s_holo Leak + Token Max-Cosine Cross-Match + 3x Batched CSR)",
+  "params_m": 4.29,
+  "peak_vram_mb": 1308,
+  "retrieval_wall_s": 206.21,
+  "total_wall_s": 361.6,
+  "promoted": true,
+  "live_baseline_val_verify": {
+    "arch": "v1",
+    "sci": {
+      "n": 150,
+      "base_pct": 82.0,
+      "nli_solo_pct": 84.67,
+      "fused_pct": 84.67,
+      "ece_pct": 12.15
+    },
+    "acad": {
+      "n": 150,
+      "base_pct": 24.0,
+      "nli_solo_pct": 33.33,
+      "fused_pct": 25.33,
+      "ece_pct": 8.6
+    }
+  },
+  "v4_val_verify_sci": {
+    "n": 150,
+    "base_pct": 82.0,
+    "nli_solo_pct": 85.33,
+    "fused_pct": 86.67,
+    "ece_pct": 12.47
+  },
+  "v4_val_verify_acad": {
+    "n": 150,
+    "base_pct": 24.0,
+    "nli_solo_pct": 38.0,
+    "fused_pct": 36.67,
+    "ece_pct": 3.93
+  },
+  "v4_avg_pct": 61.67,
+  "live_avg_pct": 55.0,
+  "base_avg_pct": 53.0,
+  "alpha_sci": 0.55,
+  "temp_sci": 0.7,
+  "alpha_acad": 0.65,
+  "temp_acad": 2.2,
+  "enable_all_acad_domains": true,
+  "calibration": "val_cal_min_nll"
+}

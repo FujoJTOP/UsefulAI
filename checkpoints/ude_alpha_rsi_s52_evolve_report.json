@@ -1,0 +1,213 @@
+{
+  "after_ood_36b_50_pct": 46.0,
+  "after_ood_36b_by_domain": {
+    "arc_easy": 60.0,
+    "casehold": 20.0,
+    "medqa": 30.0,
+    "openbookqa": 70.0,
+    "scienceqa": 50.0
+  },
+  "after_ood_by_domain": {
+    "arc_easy": 40.0,
+    "casehold": 26.299999237060547,
+    "medqa": 28.799999237060547,
+    "openbookqa": 47.5,
+    "scienceqa": 45.0
+  },
+  "after_ood_fast_400_pct": 37.5,
+  "baseline_p29_wave_s": 1.85,
+  "before_ood_36b_50_pct": 34.0,
+  "before_ood_fast_400_pct": 36.0,
+  "generations": [
+    {
+      "avg_wave_s": 0.58,
+      "best_ood_pct": 36.25,
+      "decision": "PROMOTED",
+      "diag_avg_margin": -0.1,
+      "diag_train_acc_pct": 36.099998474121094,
+      "diag_wall_s": 5.0,
+      "flips_m": 312.8,
+      "frontier_hard_miss": 3190,
+      "frontier_low_margin": 1119,
+      "frontier_mastered": 688,
+      "gen": 1,
+      "gen_wall_s": 15.1,
+      "ood_by_domain": {
+        "arc_easy": 37.5,
+        "casehold": 23.799999237060547,
+        "medqa": 27.5,
+        "openbookqa": 43.79999923706055,
+        "scienceqa": 48.79999923706055
+      },
+      "ood_fast_400_pct": 36.25
+    },
+    {
+      "avg_wave_s": 0.59,
+      "best_ood_pct": 37.0,
+      "decision": "PROMOTED",
+      "diag_avg_margin": -0.372,
+      "diag_train_acc_pct": 35.599998474121094,
+      "diag_wall_s": 5.0,
+      "flips_m": 544.9,
+      "frontier_hard_miss": 2216,
+      "frontier_low_margin": 410,
+      "frontier_mastered": 1369,
+      "gen": 2,
+      "gen_wall_s": 15.1,
+      "ood_by_domain": {
+        "arc_easy": 36.29999923706055,
+        "casehold": 25.0,
+        "medqa": 30.0,
+        "openbookqa": 47.5,
+        "scienceqa": 46.29999923706055
+      },
+      "ood_fast_400_pct": 37.0
+    },
+    {
+      "avg_wave_s": 0.58,
+      "best_ood_pct": 37.0,
+      "decision": "ROLLED_BACK",
+      "diag_avg_margin": -0.519,
+      "diag_train_acc_pct": 34.79999923706055,
+      "diag_wall_s": 5.0,
+      "flips_m": 0.0,
+      "frontier_hard_miss": 1801,
+      "frontier_low_margin": 349,
+      "frontier_mastered": 1393,
+      "gen": 3,
+      "gen_wall_s": 12.4,
+      "ood_by_domain": {
+        "arc_easy": 31.299999237060547,
+        "casehold": 23.799999237060547,
+        "medqa": 26.299999237060547,
+        "openbookqa": 45.0,
+        "scienceqa": 46.29999923706055
+      },
+      "ood_fast_400_pct": 34.5
+    },
+    {
+      "avg_wave_s": 0.59,
+      "best_ood_pct": 37.5,
+      "decision": "PROMOTED",
+      "diag_avg_margin": -0.537,
+      "diag_train_acc_pct": 33.79999923706055,
+      "diag_wall_s": 5.0,
+      "flips_m": 421.1,
+      "frontier_hard_miss": 1881,
+      "frontier_low_margin": 352,
+      "frontier_mastered": 1338,
+      "gen": 4,
+      "gen_wall_s": 15.2,
+      "ood_by_domain": {
+        "arc_easy": 40.0,
+        "casehold": 26.299999237060547,
+        "medqa": 28.799999237060547,
+        "openbookqa": 47.5,
+        "scienceqa": 45.0
+      },
+      "ood_fast_400_pct": 37.5
+    },
+    {
+      "avg_wave_s": 0.59,
+      "best_ood_pct": 37.5,
+      "decision": "ROLLED_BACK",
+      "diag_avg_margin": -0.575,
+      "diag_train_acc_pct": 35.70000076293945,
+      "diag_wall_s": 5.0,
+      "flips_m": 0.0,
+      "frontier_hard_miss": 1623,
+      "frontier_low_margin": 294,
+      "frontier_mastered": 1490,
+      "gen": 5,
+      "gen_wall_s": 12.4,
+      "ood_by_domain": {
+        "arc_easy": 38.79999923706055,
+        "casehold": 27.5,
+        "medqa": 27.5,
+        "openbookqa": 45.0,
+        "scienceqa": 45.0
+      },
+      "ood_fast_400_pct": 36.75
+    },
+    {
+      "avg_wave_s": 0.59,
+      "best_ood_pct": 37.5,
+      "decision": "ROLLED_BACK",
+      "diag_avg_margin": -0.536,
+      "diag_train_acc_pct": 36.400001525878906,
+      "diag_wall_s": 5.0,
+      "flips_m": 0.0,
+      "frontier_hard_miss": 1632,
+      "frontier_low_margin": 309,
+      "frontier_mastered": 1512,
+      "gen": 6,
+      "gen_wall_s": 12.4,
+      "ood_by_domain": {
+        "arc_easy": 37.5,
+        "casehold": 26.299999237060547,
+        "medqa": 27.5,
+        "openbookqa": 43.79999923706055,
+        "scienceqa": 48.79999923706055
+      },
+      "ood_fast_400_pct": 36.75
+    },
+    {
+      "avg_wave_s": 0.58,
+      "best_ood_pct": 37.5,
+      "decision": "ROLLED_BACK",
+      "diag_avg_margin": -0.551,
+      "diag_train_acc_pct": 36.599998474121094,
+      "diag_wall_s": 5.0,
+      "flips_m": 0.0,
+      "frontier_hard_miss": 1596,
+      "frontier_low_margin": 306,
+      "frontier_mastered": 1523,
+      "gen": 7,
+      "gen_wall_s": 12.4,
+      "ood_by_domain": {
+        "arc_easy": 36.29999923706055,
+        "casehold": 23.799999237060547,
+        "medqa": 28.799999237060547,
+        "openbookqa": 45.0,
+        "scienceqa": 46.29999923706055
+      },
+      "ood_fast_400_pct": 36.0
+    },
+    {
+      "avg_wave_s": 0.58,
+      "best_ood_pct": 37.5,
+      "decision": "ROLLED_BACK",
+      "diag_avg_margin": -0.592,
+      "diag_train_acc_pct": 35.20000076293945,
+      "diag_wall_s": 5.0,
+      "flips_m": 0.0,
+      "frontier_hard_miss": 1602,
+      "frontier_low_margin": 255,
+      "frontier_mastered": 1507,
+      "gen": 8,
+      "gen_wall_s": 12.4,
+      "ood_by_domain": {
+        "arc_easy": 37.5,
+        "casehold": 26.299999237060547,
+        "medqa": 27.5,
+        "openbookqa": 46.29999923706055,
+        "scienceqa": 43.79999923706055
+      },
+      "ood_fast_400_pct": 36.25
+    }
+  ],
+  "gens": 8,
+  "k_burst": 256,
+  "peak_vram_mb": 1150,
+  "pinned_layers": 4,
+  "pipelined_full36b_speedup": 1.52,
+  "pipelined_full36b_wave_s": 1.22,
+  "promoted_any": true,
+  "proposal": "Proposal 30 — Zero-Loss Accelerated Autonomous Multi-Gen RSI on SpineCore-52B",
+  "speculative_speedup_ratio": 3.16,
+  "speculative_trial_wave_s": 0.58,
+  "total_steps": 24576,
+  "total_trits_flipped": 1278799715,
+  "total_wall_s": 178.3,
+  "waves_per_gen": 12
+}

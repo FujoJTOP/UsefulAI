@@ -238,3 +238,23 @@ required-features = ["useful2"]
 name = "useful_p28_hyperwave_200k"
 path = "src/bin/useful_p28_hyperwave_200k.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p28_s52_mcq_eval"
+path = "src/bin/useful_p28_s52_mcq_eval.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p29_s52_contrastive"
+path = "src/bin/useful_p29_s52_contrastive.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_rsi_s52_evolve"
+path = "src/bin/useful_rsi_s52_evolve.rs"
+required-features = ["useful2"]
+
+[[bin]]
+name = "useful_web_aesthetic_eval"
+path = "src/bin/useful_web_aesthetic_eval.rs"
+required-features = ["useful2"]

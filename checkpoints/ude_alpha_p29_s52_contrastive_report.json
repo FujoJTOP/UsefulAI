@@ -1,0 +1,31 @@
+{
+  "after_lm_ce": 0.0,
+  "after_ood_36b_100_pct": 34.0,
+  "after_ood_36b_by_domain": {
+    "arc_easy": 60.0,
+    "casehold": 40.0,
+    "medqa": 0.0,
+    "openbookqa": 30.0,
+    "scienceqa": 40.0
+  },
+  "after_ood_fast_400_pct": 36.0,
+  "after_ood_fast_by_domain": {
+    "arc_easy": 37.5,
+    "casehold": 33.75,
+    "medqa": 20.0,
+    "openbookqa": 47.5,
+    "scienceqa": 41.25
+  },
+  "before_lm_ce": 0.0,
+  "before_ood_36b_pct": 30.0,
+  "before_ood_fast_pct": 30.25,
+  "checkpoint": "checkpoints/ude_alpha_spine52b_p29.s52",
+  "k_burst": 256,
+  "peak_vram_mb": 1150,
+  "proposal": "Proposal 29 — Contrastive Listwise S52-HyperWave on SpineCore-52B (52.63B / 36.00B Active)",
+  "total_contrastive_steps": 18432,
+  "total_wall_s": 161.4,
+  "train_wall_s": 125.7,
+  "trits_flipped": 3621225343,
+  "waves": 72
+}

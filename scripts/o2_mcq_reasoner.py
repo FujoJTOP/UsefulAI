@@ -53,6 +53,14 @@ SCI_2CHAR = {
 
 
 def stem_word(w: str) -> str:
+    if len(w) > 6 and w.endswith("rion"):
+        return w[:-2]  # mitochondrion / criterion -> mitochonr / criter
+    if len(w) > 5 and w.endswith("ria"):
+        return w[:-1]  # mitochondria / bacteria -> mitochondr / bacter
+    if len(w) > 6 and w.endswith("rium"):
+        return w[:-2]  # bacterium -> bacter
+    if len(w) > 5 and w.endswith("lus"):
+        return w[:-2]  # stimulus / nucleus / alveolus
     if len(w) > 6 and w.endswith("ation"):
         return w[:-5]
     if len(w) > 5 and (w.endswith("ment") or w.endswith("ness") or w.endswith("tion")):
@@ -385,13 +393,22 @@ class DomainHolographicIndex:
                     )
                 nli_out = _nli.score_nli_options(question, options, ev_per_opt, feats_per_opt, domain_id)
                 if nli_out is not None:
-                    s_nli, _, _ = nli_out
+                    s_nli, nli_alpha, _ = nli_out
                     if domain_id == 0:
-                        alpha = 0.25
+                        alpha = min(0.32, max(0.15, float(nli_alpha)))
                     else:
-                        # Academic NLI strictly gated to biomedical/clinical domain (Proposal 27 Rollback Gate verified)
-                        bio_cues = ("patient", "diagnosis", "symptom", "treatment", "disease", "syndrome", "therapy", "drug", "clinical", "mg/dl", "biopsy", "blood pressure", "enzyme", "receptor", "artery", "infection", "cancer", "tumor")
-                        alpha = 0.25 if any(k in ql for k in bio_cues) else 0.0
+                        # Gate CausalNLI v4 on Academic MCQs strictly to its verified trained disciplines
+                        # (Biomedical/Clinical + Legal/Jurisprudence) so zero-shot STEM/Econ/Phil 10-opt
+                        # questions are never distorted by out-of-domain NLI priors!
+                        bio_legal_cues = (
+                            "patient", "diagnosis", "symptom", "treatment", "disease", "syndrome",
+                            "therapy", "drug", "clinical", "mg/dl", "biopsy", "blood pressure",
+                            "enzyme", "receptor", "artery", "infection", "cancer", "tumor",
+                            "plaintiff", "defendant", "court", "statute", "holding", "amendment",
+                            "negligence", "tort", "contract", "jurisdiction", "verdict", "felony",
+                            "liability", "indictment", "hearsay", "injunction", "constitution",
+                        )
+                        alpha = 0.28 if any(k in ql for k in bio_legal_cues) else 0.0
                     if alpha > 0.0:
                         fused = znorm((1.0 - alpha) * fused + alpha * znorm(s_nli))
             except Exception:

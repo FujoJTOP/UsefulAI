@@ -1,0 +1,15 @@
+{
+  "lomo_16dom_general_ce_after": 3.6812000274658203,
+  "lomo_16dom_general_ce_before": 3.6772000789642334,
+  "lomo_peak_vram_mb": 2892,
+  "lomo_steps": 160,
+  "lomo_web_val_ce_after": 0.3147999942302704,
+  "lomo_web_val_ce_before": 4.592599868774414,
+  "mode": "coevolve-aesthetics",
+  "s52_peak_vram_mb": 1156,
+  "s52_trits_flipped": 1531788805,
+  "s52_waves": 20,
+  "s52_web_val_ce_after": 1.4124000072479248,
+  "s52_web_val_ce_before": 1.5875999927520752,
+  "wall_s": 204.7
+}

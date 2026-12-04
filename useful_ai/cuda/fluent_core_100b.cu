@@ -2442,16 +2442,34 @@ float fc100_eval_batch(FC100Handle* h, const uint16_t* h_ids, const uint16_t* h_
 }
 
 // Fast Chunk-WY Sequence Hidden State Extractor for Proposal 28 `S52-HyperWave`!
-// Runs B*T (e.g. 512) tokens in ~3.5 ms and copies pre-norm_f [B*T, D] BF16 hidden states directly!
+// Runs B*T (e.g. 4x256=1024) tokens in ~4.5 ms via Tensor-Core Chunk-WY and supports BOTH
+// training (`infer_only=0`) AND low-VRAM inference (`infer_only=1`, +65 MB ping-pong scratch)!
 void fc100_extract_seq_hidden_bf16(FC100Handle* h, const uint16_t* h_ids, uint16_t* out_h_bf16) {
     int B = h->cfg.batch, T = h->cfg.seq, D = h->cfg.dim, H = h->cfg.heads, L = h->cfg.layers, Dff = h->cfg.d_ff;
     int N = B * T;
+    const bool ping_pong = (h->cfg.infer_only != 0);
+    if (ping_pong && h->d_ids == nullptr) {
+        FC100_CHECK(cudaMalloc(&h->d_ids, (size_t)N * sizeof(uint16_t)));
+        h->d_layer_in.resize(2, nullptr);
+        FC100_CHECK(cudaMalloc(&h->d_layer_in[0], (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_layer_in[1], (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_n1,   (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_conv, (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_qkvu, (size_t)N * (4 * D) * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_ab,   (size_t)N * (2 * H) * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_dt_y, (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_o_out,(size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_mid,  (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_n2,   (size_t)N * D * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_gu,   (size_t)N * (2 * Dff) * sizeof(bf16)));
+        FC100_CHECK(cudaMalloc(&h->d_sw,   (size_t)N * Dff * sizeof(bf16)));
+    }
     FC100_CHECK(cudaMemcpyAsync(h->d_ids, h_ids, (size_t)N * sizeof(uint16_t), cudaMemcpyHostToDevice));
     fc100_k_embed_fwd<<<N, 256>>>(h->d_ids, h->d_params + h->lo.e_vocab, nullptr, h->d_layer_in[0], N, D, T);
     for (int l = 0; l < L; ++l) {
         const auto& lo = h->lo.layers[l];
-        bf16* x_in = h->d_layer_in[l];
-        bf16* x_out = h->d_layer_in[l + 1];
+        bf16* x_in  = ping_pong ? h->d_layer_in[l & 1]       : h->d_layer_in[l];
+        bf16* x_out = ping_pong ? h->d_layer_in[(l + 1) & 1] : h->d_layer_in[l + 1];
         fc100_k_rmsnorm_fwd<<<N, 256>>>(x_in, h->d_params + lo.norm1, h->d_n1, nullptr, N, D);
         fc100_k_conv1d_fwd<<<(N * D + 255) / 256, 256>>>(h->d_n1, h->d_params + lo.conv_w, h->d_conv, B, T, D);
         h->lt.gemm_nt(N, 4 * D, D, h->d_conv, h->d_params + lo.w_qkvu, h->d_qkvu);
@@ -2465,7 +2483,8 @@ void fc100_extract_seq_hidden_bf16(FC100Handle* h, const uint16_t* h_ids, uint16
         h->lt.gemm_nt(N, D, Dff, h->d_sw, h->d_params + lo.w_d, x_out);
         fc100_k_add_bf16<<<(N * D + 255) / 256, 256>>>(x_out, h->d_mid, (size_t)N * D);
     }
-    FC100_CHECK(cudaMemcpy(out_h_bf16, h->d_layer_in[L], (size_t)N * D * sizeof(uint16_t), cudaMemcpyDeviceToHost));
+    bf16* final_buf = ping_pong ? h->d_layer_in[L & 1] : h->d_layer_in[L];
+    FC100_CHECK(cudaMemcpy(out_h_bf16, final_buf, (size_t)N * D * sizeof(uint16_t), cudaMemcpyDeviceToHost));
 }
 
 // ============================================================================

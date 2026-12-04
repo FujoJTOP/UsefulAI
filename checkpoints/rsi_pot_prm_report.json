@@ -1,0 +1,23 @@
+{
+  "model": "UseQ-PoT-PRM (Zero-Transformer Listwise Execution-Trace Verifier)",
+  "gen_ckpt": "checkpoints\\rsi_deltapot_v4.pt",
+  "params_m": 4.01,
+  "peak_vram_mb": 618,
+  "tau": 0.5,
+  "base_cal_pct": 9.33,
+  "base_ver_pct": 11.67,
+  "val_cal": {
+    "n": 300,
+    "prm_top1_pct": 12.67,
+    "prm_vote_pct": 14.33,
+    "oracle_pct": 33.33
+  },
+  "val_verify": {
+    "n": 300,
+    "prm_top1_pct": 11.33,
+    "prm_vote_pct": 11.33,
+    "oracle_pct": 32.33
+  },
+  "promoted": false,
+  "wall_s": 113.6
+}

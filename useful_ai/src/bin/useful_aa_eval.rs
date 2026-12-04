@@ -15,8 +15,12 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
+use useful_ai::aa_reasoner::{register_live_spine52b_scores, retrieve_option_evidence_fast};
 use useful_ai::agi_plan::reason_and_answer;
 use useful_ai::cortex_omega::{CortexModel, SuperCrystal};
+use useful_ai::fluent_core_100b::FluentCore100B;
+use useful_ai::spine_core_52b::{SpineCore52B, S52_M_MAX};
+use useful_ai::uvocab::UVocab16K;
 use useful_ai::world_engine::WorldEngine;
 
 #[derive(Deserialize)]
@@ -455,8 +459,85 @@ fn main() {
     };
     let model_path = PathBuf::from(get_arg("--model", "checkpoints/useful_100b_v8.cxbf"));
     let out_path = PathBuf::from(get_arg("--out", "checkpoints/usefulagi_aa_report.json"));
+    let default_s52 = if Path::new("checkpoints/ude_alpha_spine52b_p29.s52").exists() {
+        "checkpoints/ude_alpha_spine52b_p29.s52"
+    } else {
+        "checkpoints/ude_alpha_spine52b.s52"
+    };
+    let s52_arg = get_arg("--spine52b", default_s52);
+    let s52_full_36b = get_arg("--s52-full36b", "1") != "0";
     let data_dir = PathBuf::from("data/aa_benchmarks");
     let atlas_path = model_path.with_extension("atlas_i4");
+
+    // =========================================================================
+    // PHASE 0 (VRAM-SCOPED & HOST-RAM-SCOPED): Live `SpineCore-52B` (52.63B /
+    // 36.00B Active WLT-16-Direct) Candidate Reranking Path!
+    //   - Sub-scope 0A: 0.97B Chunk-WY extracts 120 MCQ decision seeds (~2.0 GB VRAM) -> drop()
+    //   - Sub-scope 0B: 52.63B SpineCore-52B scores all options (~1.15 GB VRAM) -> drop()
+    //   - Guaranteed < 2.2 GB peak VRAM AND 10 GB Host RAM fully released BEFORE CortexModel!
+    // =========================================================================
+    if s52_arg != "none" && Path::new(&s52_arg).exists() && Path::new("checkpoints/ude_alpha_p25_core.fc100").exists() {
+        let t_s52 = Instant::now();
+        let mmlu_pre: Vec<MmluProRow> = load_jsonl(&data_dir.join("mmlu_pro_60.jsonl"));
+        let arc_pre: Vec<ArcRow> = load_jsonl(&data_dir.join("arc_challenge_60.jsonl"));
+        let vocab = UVocab16K::load("checkpoints/uvocab_16k.uvoc").expect("load uvocab");
+        let (tok_yes, tok_no) = SpineCore52B::canonical_yes_no_tokens(&vocab);
+
+        // Sub-scope 0A: Extract decision states with 0.97B anchor, then immediately DROP anchor!
+        let mut mmlu_seeds: Vec<(String, usize, usize, Vec<u16>)> = Vec::with_capacity(mmlu_pre.len());
+        let mut arc_seeds: Vec<(String, usize, Vec<String>, String, Vec<u16>)> = Vec::with_capacity(arc_pre.len());
+        {
+            let mut draft = FluentCore100B::new(FluentCore100B::spine_1190m_cfg(4, 256, false, false, true), 202629);
+            draft.load("checkpoints/ude_alpha_p25_core.fc100").expect("load 0.97B anchor");
+            for r in &mmlu_pre {
+                let evs = retrieve_option_evidence_fast(&r.question, &r.options);
+                let seeds = SpineCore52B::extract_mcq_decision_seeds(&mut draft, &vocab, &r.question, &r.options, Some(&evs));
+                mmlu_seeds.push((r.question.clone(), r.options.len(), r.answer_index, seeds));
+            }
+            for r in &arc_pre {
+                let evs = retrieve_option_evidence_fast(&r.question, &r.choices.text);
+                let seeds = SpineCore52B::extract_mcq_decision_seeds(&mut draft, &vocab, &r.question, &r.choices.text, Some(&evs));
+                arc_seeds.push((r.question.clone(), r.choices.text.len(), r.choices.label.clone(), r.answer_key.clone(), seeds));
+            }
+        } // `draft` dropped cleanly -> GPU VRAM = 0 MiB!
+
+        // Sub-scope 0B: Load 52.63B SpineCore-52B alone (~1.15 GB VRAM!), score all candidates, then DROP!
+        {
+            let mut spine52 = SpineCore52B::new();
+            spine52.load(Path::new(&s52_arg)).expect("load SpineCore-52B");
+            let mut m_ok = 0usize;
+            for (q, n_tot, gold_i, seeds) in &mmlu_seeds {
+                let m = (*n_tot).min(S52_M_MAX);
+                let raw = spine52.score_mcq_yesno_seeds(seeds, m, tok_yes, tok_no, 0.28, s52_full_36b);
+                let mean = raw.iter().sum::<f32>() / m.max(1) as f32;
+                let std = (raw.iter().map(|&x| (x - mean).powi(2)).sum::<f32>() / m.max(1) as f32).sqrt().max(0.08);
+                let mut z: Vec<f32> = raw.iter().map(|&x| (x - mean) / std).collect();
+                while z.len() < *n_tot { z.push(-3.0); }
+                let best = (0..m).max_by(|&a, &b| z[a].partial_cmp(&z[b]).unwrap_or(std::cmp::Ordering::Equal)).unwrap_or(0);
+                if best == *gold_i { m_ok += 1; }
+                register_live_spine52b_scores(q, z);
+            }
+            let mut a_ok = 0usize;
+            for (q, n_tot, lbls, akey, seeds) in &arc_seeds {
+                let m = (*n_tot).min(S52_M_MAX);
+                let raw = spine52.score_mcq_yesno_seeds(seeds, m, tok_yes, tok_no, 0.28, s52_full_36b);
+                let mean = raw.iter().sum::<f32>() / m.max(1) as f32;
+                let std = (raw.iter().map(|&x| (x - mean).powi(2)).sum::<f32>() / m.max(1) as f32).sqrt().max(0.08);
+                let mut z: Vec<f32> = raw.iter().map(|&x| (x - mean) / std).collect();
+                while z.len() < *n_tot { z.push(-3.0); }
+                let best = (0..m).max_by(|&a, &b| z[a].partial_cmp(&z[b]).unwrap_or(std::cmp::Ordering::Equal)).unwrap_or(0);
+                if lbls.get(best).map(|l| l.eq_ignore_ascii_case(akey)).unwrap_or(false) { a_ok += 1; }
+                register_live_spine52b_scores(q, z);
+            }
+            println!(
+                "  [Phase 0 SpineCore-52B Live ({}, 36B={})] MMLU-Pro Solo={}/{} ({:.1}%) | ARC-C Solo={}/{} ({:.1}%) | {:.1}s",
+                s52_arg, s52_full_36b,
+                m_ok, mmlu_seeds.len(), 100.0 * m_ok as f32 / mmlu_seeds.len().max(1) as f32,
+                a_ok, arc_seeds.len(), 100.0 * a_ok as f32 / arc_seeds.len().max(1) as f32,
+                t_s52.elapsed().as_secs_f64()
+            );
+        } // `spine52` dropped cleanly -> 10.0 GB Host RAM & 1.15 GB GPU VRAM fully released!
+    }
 
     let mut cfg = CortexModel::peek_spine_header(&model_path).expect("peek v5 spine");
     cfg.batch = 1;

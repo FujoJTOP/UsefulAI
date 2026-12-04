@@ -1,0 +1,25 @@
+{
+  "model": "UseQ-CausalNLI v3 (Token Max-Cosine Cross-Match + BiGRU, 100% Zero-Transformer)",
+  "params_m": 4.29,
+  "peak_vram_mb": 1458,
+  "promoted": false,
+  "alpha_sci": 0.0,
+  "temp_sci": 0.6,
+  "alpha_acad": 0.0,
+  "temp_acad": 1.0,
+  "val_verify_sci": {
+    "n": 180,
+    "base_pct": 78.89,
+    "nli_solo_pct": 65.56,
+    "fused_pct": 78.89,
+    "ece_pct": 8.93
+  },
+  "val_verify_acad": {
+    "n": 220,
+    "base_pct": 53.64,
+    "nli_solo_pct": 38.18,
+    "fused_pct": 53.64,
+    "ece_pct": 12.35
+  },
+  "wall_s": 2136.6
+}

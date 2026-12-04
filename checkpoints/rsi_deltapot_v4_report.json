@@ -1,0 +1,20 @@
+{
+  "model": "UseQ-DeltaPoT v4 (Question-FiLM + Unused-Slot Planner, 100% Zero-Transformer)",
+  "params_m": 8.04,
+  "peak_vram_mb": 2619,
+  "promoted_gen": 1,
+  "val_cal": {
+    "n": 300,
+    "greedy_pct": 7.67,
+    "top1_pct": 9.33,
+    "vote_pct": 9.0,
+    "passk_pct": 31.67
+  },
+  "val_verify": {
+    "n": 300,
+    "greedy_pct": 9.33,
+    "top1_pct": 11.67,
+    "vote_pct": 11.67,
+    "passk_pct": 34.67
+  }
+}

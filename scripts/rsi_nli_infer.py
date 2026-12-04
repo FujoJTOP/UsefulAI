@@ -49,7 +49,11 @@ def _ensure_loaded() -> bool:
         ckpt = torch.load(CKPT_PATH, map_location=dev, weights_only=False)
         vocab = NliVocab(ckpt["vocab"])
         d_model = int(ckpt.get("d_model", 256))
-        model = UseQNLIDelta(vocab_size=len(vocab), d_model=d_model, dropout=0.0).to(dev)
+        if ckpt.get("arch") == "v3":
+            from rsi_train_causal_nli_v3 import UseQCausalNLIV3
+            model = UseQCausalNLIV3(vocab_size=len(vocab), d_model=d_model, feat_dim=16, dropout=0.0).to(dev)
+        else:
+            model = UseQNLIDelta(vocab_size=len(vocab), d_model=d_model, dropout=0.0).to(dev)
         model.load_state_dict(ckpt["model_state"])
         model.eval()
         _MODEL = model
@@ -60,6 +64,8 @@ def _ensure_loaded() -> bool:
             "temp_sci": float(ckpt.get("temp_sci", 1.0)),
             "temp_acad": float(ckpt.get("temp_acad", 1.0)),
             "val_verify_ece_pct": float(ckpt.get("val_verify_ece_pct", 0.0)),
+            "enable_all_acad_domains": bool(ckpt.get("enable_all_acad_domains", False)),
+            "mask_holo": bool(ckpt.get("mask_holo", False)),
         }
         return True
     except Exception:
@@ -115,7 +121,9 @@ def score_nli_options(
             if kc > 0:
                 ev_c[i, j, :kc] = cr[:kc]
 
-    feats = np.asarray(feats_per_opt, dtype=np.float32)
+    feats = np.asarray(feats_per_opt, dtype=np.float32).copy()
+    if _META.get("mask_holo", False) and feats.shape[1] > 4:
+        feats[:, 4] = 0.0
     sc = _MODEL(
         torch.from_numpy(qo_w),
         torch.from_numpy(qo_c),

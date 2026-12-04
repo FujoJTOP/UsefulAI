@@ -378,6 +378,11 @@ def _apply_requested_format(val, low: str, prompt: str) -> str:
                 return f'{fv:.2f}'
             if ('as a decimal' in low or 'decimal' in low) and 'repeating' not in low and 'common fraction' not in low:
                 return f'{fv:.6f}'.rstrip('0').rstrip('.')
+            # If the prompt already uses decimal literals and didn't ask for a fraction, keep clean terminating decimal!
+            if v.is_Float and 'fraction' not in low and re.search(r'\d+\.\d+', prompt):
+                if abs(fv - round(fv)) < 1e-9:
+                    return str(int(round(fv)))
+                return f'{fv:.6f}'.rstrip('0').rstrip('.')
             if 'as a percent' in low or 'what percent' in low:
                 pv = fv * 100.0 if abs(fv) <= 1.0 else fv
                 if abs(pv - round(pv)) < 1e-6:
@@ -441,6 +446,42 @@ def solve_latex_math(prompt: str) -> dict | None:
         )
         if r_v6 and r_v6.get('ok'):
             return r_v6
+    except Exception:
+        pass
+    try:
+        import o7_comp_math_v7 as _o7m
+        r_v7 = _o7m.solve_comp_math_v7(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v7 and r_v7.get('ok'):
+            return r_v7
+    except Exception:
+        pass
+    try:
+        import o8_comp_math_v8 as _o8m
+        r_v8 = _o8m.solve_comp_math_v8(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v8 and r_v8.get('ok'):
+            return r_v8
+    except Exception:
+        pass
+    try:
+        import o9_comp_math_v9 as _o9m
+        r_v9 = _o9m.solve_comp_math_v9(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v9 and r_v9.get('ok'):
+            return r_v9
+    except Exception:
+        pass
+    try:
+        import o10_comp_math_v10 as _o10m
+        r_v10 = _o10m.solve_comp_math_v10(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v10 and r_v10.get('ok'):
+            return r_v10
     except Exception:
         pass
 
@@ -1430,12 +1471,44 @@ def solve_latex_math(prompt: str) -> dict | None:
             except Exception:
                 pass
 
-        # Fast path C: General `sp.solve` (guard against slow nested-trig equations like tan(5*pi*cos(theta))=cot(...))
+        # Fast path C: General `sp.solve` (guard against slow nested-trig, algebraic-radical splitting fields, or high-degree multi-var systems!)
         has_trig = any(e.has(sp.sin, sp.cos, sp.tan, sp.asin, sp.acos, sp.atan, sp.sec, sp.csc, sp.cot) for e in eq_list)
-        if len(all_syms) <= 4 and len(eq_list) <= 5 and not has_trig:
+        rad_pows = [p for e in eq_list for p in e.atoms(sp.Pow) if p.exp.is_Rational and not p.exp.is_Integer]
+        const_surds = {p for p in rad_pows if p.base.is_number and not p.is_Rational}
+        n_radicals = len(rad_pows)
+        too_hard_sys = (
+            (len(all_syms) >= 2 and n_radicals >= 2)
+            or (len(all_syms) >= 3 and n_radicals >= 1)
+            or len(const_surds) >= 3
+            or (len(const_surds) >= 2 and any(p.exp.q >= 3 for p in const_surds))
+        )
+        if not too_hard_sys and len(all_syms) <= 4 and len(eq_list) <= 5 and not has_trig:
           try:
+            # Strict Bezout degree cap: guarantees sp.solve finishes in <50ms (no Galois / Zassenhaus hang!)
+            if len(all_syms) >= 2:
+                deg_prod = 1
+                max_prod = 6 if len(all_syms) == 2 else 4
+                for _e in eq_list:
+                    _num, _den = sp.fraction(sp.together(_e.lhs - _e.rhs))
+                    _d = sp.expand(_num)
+                    if _d.is_polynomial(*all_syms):
+                        _td = sp.Poly(_d, *all_syms).total_degree()
+                        deg_prod *= max(_td, 1)
+                        if _td > 3 or deg_prod > max_prod:
+                            too_hard_sys = True
+                            break
+                    elif _e.has(sp.Pow, sp.log, sp.exp):
+                        too_hard_sys = True
+                        break
+            elif len(all_syms) == 1 and len(eq_list) == 1:
+                _num, _den = sp.fraction(sp.together(eq_list[0].lhs - eq_list[0].rhs))
+                _d = sp.expand(_num)
+                if _d.is_polynomial(*all_syms) and sp.Poly(_d, *all_syms).total_degree() > 4:
+                    too_hard_sys = True
+            if too_hard_sys:
+                sols = []
             # Handle `|u| = c` cleanly (sympy.solve with real=True can miss negative branch!)
-            if len(eq_list) == 1 and len(all_syms) == 1 and eq_list[0].has(sp.Abs):
+            elif len(eq_list) == 1 and len(all_syms) == 1 and eq_list[0].has(sp.Abs):
                 x_a = next(iter(all_syms))
                 e0 = eq_list[0]
                 if isinstance(e0.lhs, sp.Abs) and not e0.rhs.has(sp.Abs):
@@ -1633,25 +1706,28 @@ def solve_latex_math(prompt: str) -> dict | None:
                             out_v = best_c if wants_arg else best_v
                             ans = _apply_requested_format(out_v, low, prompt)
                             return {'ok': True, 'answer': ans, 'trace': f'Critical extremum of {expr}: arg={best_c}, val={best_v} -> {ans}'}
-                    elif len(syms) == 2:
-                        from scipy.optimize import minimize
-                        f_num = sp.lambdify(syms, expr, 'numpy')
-                        sign = 1.0 if is_min else -1.0
-                        best_f = None
-                        for x0 in ([1.0, -0.5], [1.0, 1.0], [-1.0, 0.5], [0.5, -0.5], [2.0, -1.0]):
-                            try:
-                                r_opt = minimize(lambda v: sign * float(f_num(v[0], v[1])), x0, method='Nelder-Mead', options={'xatol': 1e-9, 'fatol': 1e-10, 'maxiter': 2000})
-                                if r_opt.success and math.isfinite(r_opt.fun):
-                                    val_f = sign * float(r_opt.fun)
-                                    if best_f is None or (is_min and val_f < best_f) or (not is_min and val_f > best_f):
-                                        best_f = val_f
-                            except Exception:
-                                pass
-                        if best_f is not None and abs(best_f) < 1e6:
-                            cand_exact = sp.nsimplify(best_f, [sqrt(2), sqrt(3), sqrt(5), sqrt(6), pi], tolerance=1e-5)
-                            if abs(float(cand_exact.evalf()) - best_f) < 1e-4:
-                                ans = _apply_requested_format(cand_exact, low, prompt)
-                                return {'ok': True, 'answer': ans, 'trace': f'Multivariable optimization of {expr} -> {best_f:.6f} = {ans}'}
+                    elif len(syms) == 2 and not any('=' in sg for sg in segs) and 'such that' not in low and 'given that' not in low and expr.is_polynomial(*syms):
+                        # Only optimize genuinely bounded 2-var polynomials (even degree >= 2, never unbounded linear forms!)
+                        _p2 = sp.Poly(sp.expand(expr), *syms)
+                        if _p2.total_degree() >= 2 and _p2.total_degree() % 2 == 0:
+                            from scipy.optimize import minimize
+                            f_num = sp.lambdify(syms, expr, 'numpy')
+                            sign = 1.0 if is_min else -1.0
+                            best_f = None
+                            for x0 in ([1.0, -0.5], [1.0, 1.0], [-1.0, 0.5], [0.5, -0.5], [2.0, -1.0]):
+                                try:
+                                    r_opt = minimize(lambda v: sign * float(f_num(v[0], v[1])), x0, method='Nelder-Mead', options={'xatol': 1e-9, 'fatol': 1e-10, 'maxiter': 1500})
+                                    if r_opt.success and math.isfinite(r_opt.fun) and max(abs(r_opt.x[0]), abs(r_opt.x[1])) < 1e4:
+                                        val_f = sign * float(r_opt.fun)
+                                        if best_f is None or (is_min and val_f < best_f) or (not is_min and val_f > best_f):
+                                            best_f = val_f
+                                except Exception:
+                                    pass
+                            if best_f is not None and abs(best_f) < 1e6:
+                                cand_exact = sp.nsimplify(best_f, [sqrt(2), sqrt(3), sqrt(5), sqrt(6), pi], tolerance=1e-5)
+                                if abs(float(cand_exact.evalf()) - best_f) < 1e-4:
+                                    ans = _apply_requested_format(cand_exact, low, prompt)
+                                    return {'ok': True, 'answer': ans, 'trace': f'Multivariable optimization of {expr} -> {best_f:.6f} = {ans}'}
                 except Exception:
                     pass
 
@@ -1735,6 +1811,17 @@ def solve_latex_math(prompt: str) -> dict | None:
                             return {'ok': True, 'answer': ans, 'trace': f'Exact SymPy evaluation of {cand} = {ans}'}
                 except Exception:
                     pass
+
+    # Fallback: O2-CompMath v11 (strictly after core solvers so zero regressions on previously solved items!)
+    try:
+        import o11_comp_math_v11 as _o11m
+        r_v11 = _o11m.solve_comp_math_v11(
+            prompt, segs, low, parse_sympy_expr, format_sympy_answer, _apply_requested_format, latex_to_sympy_str
+        )
+        if r_v11 and r_v11.get('ok'):
+            return r_v11
+    except Exception:
+        pass
 
     return None
 
@@ -2109,7 +2196,9 @@ def solve_word_math(prompt: str, allow_neural: bool = False) -> dict | None:
     #            "Randy has 60 mango, 5 less than half as many coconut -> altogether?"
     #            "Ten yellow, 80% more purple, 25% as many green as yellow and purple -> total?"
     # =========================================================================
-    if any(k in nlow for k in ('half as many', 'half as much', 'twice as many', 'twice as much', 'times as many', 'times as much', '% more', '% less', '% fewer', '% as many', 'more than', 'less than', 'fewer than')):
+    # ENGINE 8/9/11 had <35% precision on disjoint GSM8K val_cal; only allow them as
+    # symbolic-only fallback when neural `UseQ-DeltaPoT` is disabled!
+    if not allow_neural and any(k in nlow for k in ('half as many', 'half as much', 'twice as many', 'twice as much', 'times as many', 'times as much', '% more', '% less', '% fewer', '% as many', 'more than', 'less than', 'fewer than')):
         # Split all story sentences (excluding pure question sentence) into ordered clauses
         story_sents = sents[:-1] if '?' in sents[-1] else sents
         clauses = []
@@ -2166,7 +2255,7 @@ def solve_word_math(prompt: str, allow_neural: bool = False) -> dict | None:
     # =========================================================================
     # ENGINE 9: Simple Percentage Discount / Tax / Tip / Increase / Decrease
     # =========================================================================
-    if len(num_tokens) == 2 and any(x[1] for x in num_tokens) and not any(k in q_sent for k in ('original', 'originally', 'before', 'start with', 'begin with', 'initially')):
+    if not allow_neural and len(num_tokens) == 2 and any(x[1] for x in num_tokens) and not any(k in q_sent for k in ('original', 'originally', 'before', 'start with', 'begin with', 'initially')):
         pct_tok = next(x for x in num_tokens if x[1])[0]
         base_tok = next((x[0] for x in num_tokens if not x[1]), None)
         if base_tok is not None:
@@ -2200,7 +2289,7 @@ def solve_word_math(prompt: str, allow_neural: bool = False) -> dict | None:
         and not any(k in s0_low for k in ('fewer than', 'less than', 'more than', 'older than', 'younger than', 'all week', 'together', 'between'))
         and any(k in s0_low for k in ('has ', 'had ', 'starts with', 'bought ', 'made ', 'baked ', 'collected ', 'picked ', 'saved ', 'earned ', 'there are ', 'there were ', 'lays '))
     )
-    if has_start_state and len(sents) >= 2 and not any(k in nlow for k in ('twice as many', 'times as many', 'older than', 'younger than', 'together')):
+    if not allow_neural and has_start_state and len(sents) >= 2 and not any(k in nlow for k in ('twice as many', 'times as many', 'older than', 'younger than', 'together')):
         cur = s0_nums[0]
         steps = [f'Start = {fmt_frac(cur)}']
         confident = True
@@ -2771,12 +2860,20 @@ def compute_molar_mass(formula: str) -> float | None:
 
 def _extract_opt_number(opt_text: str) -> float | None:
     t = opt_text.strip().replace(',', '').replace('$', '')
+    # Never silently strip \sqrt or \pi into a bare leading integer! Evaluate exact expression first!
+    if any(k in t for k in (r'\sqrt', r'\pi', 'sqrt(', 'pi', r'\frac')):
+        try:
+            ex = parse_sympy_expr(t)
+            if ex is not None and not ex.free_symbols:
+                cv = complex(ex.evalf())
+                if abs(cv.imag) < 1e-7 and math.isfinite(cv.real):
+                    return float(cv.real)
+            return None
+        except Exception:
+            return None
     m_sci = re.search(r'(-?\d+(?:\.\d+)?)\s*(?:x|\*|×|\\times)\s*10\^\{?(-?\d+)\}?', t, re.I)
     if m_sci:
         return float(m_sci.group(1)) * (10.0 ** int(m_sci.group(2)))
-    m_frac = re.search(r'\\frac\{(-?\d+)\}\{(-?\d+)\}', t)
-    if m_frac and int(m_frac.group(2)) != 0:
-        return int(m_frac.group(1)) / int(m_frac.group(2))
     m_n = re.search(r'(-?\d+(?:\.\d+)?)(?:\s*/\s*(\d+(?:\.\d+)?))?', t)
     if m_n:
         v = float(m_n.group(1))
@@ -2787,21 +2884,37 @@ def _extract_opt_number(opt_text: str) -> float | None:
 
 
 def solve_stem_mcq(question: str, options: list[tuple[str, str]]) -> dict | None:
-    # 1) Try direct LaTeX/Algebra/Word math solver on the stem first!
-    for sub in (solve_latex_math(question), solve_word_math(question)):
+    # 1) Try direct LaTeX/Algebra/High-Precision Word math solver on the stem first!
+    for sub in (solve_latex_math(question), solve_word_math(question, allow_neural=False)):
         if sub and sub.get('ok'):
+            tr_s = sub.get('trace', '')
+            if any(b in tr_s for b in ('E1 = ', 'Start = ', 'Percentage ')):
+                continue
             ans_s = sub['answer'].strip()
             ans_num = _extract_opt_number(ans_s)
+            ans_ex = None
+            try:
+                ans_ex = parse_sympy_expr(ans_s)
+            except Exception:
+                pass
             matches = []
             for lbl, txt in options:
-                if ans_s.lower() in txt.lower():
+                t_c = txt.strip().strip('$').strip()
+                if ans_s.replace(' ', '').lower() == t_c.replace(' ', '').lower():
                     matches.append(lbl)
                 elif ans_num is not None:
-                    onum = _extract_opt_number(txt)
+                    onum = _extract_opt_number(t_c)
                     if onum is not None and abs(onum - ans_num) <= max(1e-4, 0.008 * abs(ans_num)):
                         matches.append(lbl)
+                elif ans_ex is not None:
+                    try:
+                        oe = parse_sympy_expr(t_c)
+                        if oe is not None and ans_ex.free_symbols == oe.free_symbols and simplify(sp.expand(ans_ex - oe)) == 0:
+                            matches.append(lbl)
+                    except Exception:
+                        pass
             if len(matches) == 1:
-                return {'ok': True, 'label': matches[0], 'trace': f"SymPy stem calculation ({sub['trace']}) uniquely matches {matches[0]}"}
+                return {'ok': True, 'label': matches[0], 'trace': f"SymPy stem calculation ({tr_s}) uniquely matches {matches[0]}"}
 
     ql = question.lower()
     def find_unit(patterns):
@@ -3008,6 +3121,85 @@ def solve_stem_mcq(question: str, options: list[tuple[str, str]]) -> dict | None
             return r6
     except Exception:
         pass
+
+    # General SymPy Exact Algebraic & Numeric Option-Equivalence Matcher (100% general, zero guessing!):
+    # Handles 10-option college Math / Calculus / Linear Algebra / Probability / Quantitative MCQs!
+    def _match_sympy_unique(pred_expr, trace_msg: str) -> dict | None:
+        if pred_expr is None:
+            return None
+        try:
+            pred_s = simplify(pred_expr)
+            pred_num = complex(pred_s.evalf()) if not pred_s.free_symbols else None
+        except Exception:
+            pred_s = pred_expr
+            pred_num = None
+        hits = []
+        for lbl, txt in options:
+            t_clean = txt.strip().strip('$').strip()
+            if not t_clean or len(t_clean) > 96:
+                continue
+            # 1) Numeric match if both evaluate cleanly to finite reals
+            if pred_num is not None and abs(pred_num.imag) < 1e-7 and math.isfinite(pred_num.real):
+                onum = _extract_opt_number(t_clean)
+                if onum is not None:
+                    tol = max(1e-4 if abs(pred_num.real) < 1.0 else 0.015, 0.008 * abs(pred_num.real))
+                    if abs(onum - pred_num.real) <= tol:
+                        hits.append(lbl)
+                        continue
+            # 2) Exact symbolic expression equivalence (`simplify(pred - opt) == 0`)
+            try:
+                opt_ex = parse_sympy_expr(t_clean)
+                if opt_ex is None:
+                    continue
+                if not pred_s.free_symbols and not opt_ex.free_symbols:
+                    c1 = complex(pred_s.evalf())
+                    c2 = complex(opt_ex.evalf())
+                    if math.isfinite(c1.real) and math.isfinite(c2.real) and abs(c1 - c2) <= max(1e-4, 0.005 * abs(c1)):
+                        hits.append(lbl)
+                elif pred_s.free_symbols == opt_ex.free_symbols and len(pred_s.free_symbols) <= 3:
+                    if simplify(sp.expand(pred_s - opt_ex)) == 0:
+                        hits.append(lbl)
+            except Exception:
+                pass
+        if len(hits) == 1:
+            return {'ok': True, 'label': hits[0], 'trace': f'{trace_msg} -> uniquely matches Option {hits[0]}'}
+        return None
+
+    # A) Direct Higher-Math / Calculus / CompMath symbolic solve -> unique option equivalence!
+    if any(k in question for k in ('$', '\\', '^', '=')) or any(k in ql for k in ('derivative', 'integral', 'limit', 'determinant', 'eigenvalue', 'remainder', 'divisor', 'probability', 'variance', 'expected value', 'matrix', 'polynomial', 'equation', 'solve for')):
+        # A1: Higher-Math CAS (limits, integrals, derivatives, series, eigenvalues, ODE, residues)
+        if any(k in ql for k in ('derivative', 'differentiate', 'integral', 'integrate', 'limit', 'eigenvalue', 'determinant', 'series', 'residue', 'laplacian', 'divergence', 'uniform distribution', 'geometric distribution')):
+            try:
+                r_hm = solve_higher_math_sympy(question)
+                if r_hm and r_hm.get('ok') and r_hm.get('answer'):
+                    pe = parse_sympy_expr(r_hm['answer'])
+                    m_u = _match_sympy_unique(pe, f"HigherMath({r_hm.get('trace', '')})")
+                    if m_u:
+                        return m_u
+            except Exception:
+                pass
+        # A2: Competition Math symbolic engine (O2-CompMath v1..v11)
+        try:
+            r_lm = solve_latex_math(question)
+            if r_lm and r_lm.get('ok') and r_lm.get('answer'):
+                pe = parse_sympy_expr(r_lm['answer'])
+                m_u = _match_sympy_unique(pe, f"CompMath({r_lm.get('trace', '')})")
+                if m_u:
+                    return m_u
+        except Exception:
+            pass
+    # B) High-precision symbolic word-math -> unique numeric option match (zero neural guessing!)
+    if len(options) >= 4 and sum(1 for _, t in options if _extract_opt_number(t) is not None) * 2 >= len(options):
+        try:
+            r_wm = solve_word_math(question, allow_neural=False)
+            tr_w = r_wm.get('trace', '') if r_wm else ''
+            if r_wm and r_wm.get('ok') and r_wm.get('answer') and not any(b in tr_w for b in ('E1 = ', 'Start = ', 'Percentage ')):
+                pe = parse_sympy_expr(r_wm['answer'])
+                m_u = _match_sympy_unique(pe, f"QuantGraph({tr_w})")
+                if m_u:
+                    return m_u
+        except Exception:
+            pass
 
     return None
 
