@@ -258,3 +258,8 @@ required-features = ["useful2"]
 name = "useful_web_aesthetic_eval"
 path = "src/bin/useful_web_aesthetic_eval.rs"
 required-features = ["useful2"]
+
+[[bin]]
+name = "useful_p31_omega_168b"
+path = "src/bin/useful_p31_omega_168b.rs"
+required-features = ["useful2"]

@@ -1,0 +1,18 @@
+{
+  "abs_delta_ce_shock": 3.851204795068952e-7,
+  "active_input_params_b": 21.87,
+  "active_output_params_b": 40.55,
+  "legacy_s52_anchor_ce": 17.17306938536462,
+  "max_logit_diff": 9.5367431640625e-7,
+  "omega_168b_anchor_ce": 17.17306900024414,
+  "pass_gate": true,
+  "peak_vram_mb": 2037.0,
+  "phase": "Phase 1: Ude-Omega-RSI 168B Birth & Zero-Shock IsoMitosis",
+  "shadow_restore_err": 0.0,
+  "shadow_restore_ms": 0.3704319894313812,
+  "shadow_save_ms": 0.4564799964427948,
+  "total_params_b": 171.35,
+  "u168_disk_gb": 32.14,
+  "vram_sla_mb": 6000.0,
+  "wall_s": 121.9
+}

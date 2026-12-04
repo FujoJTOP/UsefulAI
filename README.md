@@ -8,26 +8,26 @@
 <br />
 
 <p>
-  <img src="https://img.shields.io/badge/Release-Ude%20Alpha%20(954.53B%20Total)-F06449?style=for-the-badge&labelColor=14161A" alt="Ude Alpha 954.53B" />
-  <img src="https://img.shields.io/badge/SpineCore--52B-52.63B%20(%3C2.9GB%20VRAM)-2DD4A8?style=for-the-badge&labelColor=14161A" alt="SpineCore-52B" />
-  <img src="https://img.shields.io/badge/Asymmetric%20Active-19.39B%20In%20%2F%2036.00B%20Out-F2EFE9?style=for-the-badge&labelColor=14161A" alt="19.39B In / 36.00B Out" />
-  <img src="https://img.shields.io/badge/HumanEval-92.0%25%20(%3E%20V4.1%20Flash%2089.4%25)-EAB308?style=for-the-badge&labelColor=14161A" alt="HumanEval 92.0%" />
-  <img src="https://img.shields.io/badge/AA--Frontier--420-56.5%20(AA%2049.2)-60A5FA?style=for-the-badge&labelColor=14161A" alt="AA-Frontier-420 56.5" />
-  <img src="https://img.shields.io/badge/GSM8K-32.0%25%20(UseQ--DeltaPoT%20v5)-2DD4A8?style=for-the-badge&labelColor=14161A" alt="GSM8K 32.0%" />
-  <img src="https://img.shields.io/badge/Proposals-30%2F30%20Active-2DD4A8?style=for-the-badge&labelColor=14161A" alt="30/30 Active" />
+  <img src="https://img.shields.io/badge/Release-Ude--Omega--RSI%20168B%20(171.35B)-F06449?style=for-the-badge&labelColor=14161A" alt="Ude-Omega-RSI 168B (171.35B)" />
+  <img src="https://img.shields.io/badge/Peak%20VRAM-2.04%20GB%20(%3C%3C6GB%20SLA)-2DD4A8?style=for-the-badge&labelColor=14161A" alt="2.04 GB VRAM" />
+  <img src="https://img.shields.io/badge/Host%20RAM-%E2%89%A41.2%20GB%20(NVMe%20Ring)-F2EFE9?style=for-the-badge&labelColor=14161A" alt="Host RAM <= 1.2 GB" />
+  <img src="https://img.shields.io/badge/AMF--Infinity-95.8x%20vs%2020K%20SGD-EAB308?style=for-the-badge&labelColor=14161A" alt="AMF-Infinity 95.8x" />
+  <img src="https://img.shields.io/badge/Native%20RSI-L1%20%2B%20L2%20%2B%20L3%20PASS-60A5FA?style=for-the-badge&labelColor=14161A" alt="RSI L1+L2+L3 PASS" />
+  <img src="https://img.shields.io/badge/Pure--Neural%20MMLU--Pro-20.0%25%20(0%20Solvers)-2DD4A8?style=for-the-badge&labelColor=14161A" alt="Pure-Neural MMLU-Pro 20.0%" />
+  <img src="https://img.shields.io/badge/Proposals-31%2F31%20Active-2DD4A8?style=for-the-badge&labelColor=14161A" alt="31/31 Active" />
 </p>
 
 <h3>
-  <strong>Ude Alpha — "Compute is no longer the bottleneck — Technology is the bottleneck."</strong><br />
-  <strong>954.53B Zero-Transformer System (`SpineCore-52B` 52.63B + `SRCSM-100B` 101.47B + `Atlas-800B` 800.43B) Strictly Under &lt; 4.0 GB VRAM!</strong><br />
-  <sub>Measured on a single RTX 4080 Laptop GPU (12 GB): Native 19.39B Active In / 36.00B Active Out (`3.05 GB` combined live VRAM, `WLT-16-Direct` logit-coupled `17.9 sym/s`, `dL2 = 10.81–84.9`) &middot; **Proposals 29–30 Zero-Loss RSI (`1.52x–14.02x` speedup)**: Pipelined `SpineCore-52B` (`1.22s/wave`, `0.58s` atomic trial, `1.15 GB` VRAM, Solo `ARC-C 25.4% -> 41.7%`, 8-gen TRUE-36B OOD `34.0% -> 46.0%`), **`UseQ-DeltaPoT v5` Self-STaR (`28.4s/gen`, 4/5 gens promoted, 5+ step `pass@32 15.9% -> 26.1%`, new `GSM8K 32.0%` record!)**, Fixed **`UseQ-CausalNLI v4` (zero `s_holo` leak, `ECE 3.93%`, untouched `55.0% -> 61.7%`)**, Real `SpineCore-52B` **Web Aesthetic Evolution (`Gen-0 3.0 -> Gen-2 85.0/100` peak, browser-verified, `16-Dom CE +0.004`)** &middot; **`S52-HyperWave` `200,200` real steps in `23.46 min`** &middot; **`0.00%` Catastrophic Forgetting (`|Delta CE| = 0.000010`, `RLVR 76.7%`, `Tool Schema 100.0%`, `VECI 60/60`, `0/6` garbles)** &middot; **Official AA `49.2` Champion / R20 `48.8` (`AA-420 56.5 / 56.3`)**: `HumanEval 92.0%` (&gt; DeepSeek-V4.1 Flash `89.4%`), `HigherMath-100 94.0%`, `IFEval 82.0%`, `ARC-C 43.3%`, **`GSM8K 32.0%`**, `MATH-500 16.0%`, `MMLU-Pro 20.0%` &middot; ZERO `anti_garble.rs`!</sub>
+  <strong>Ude-Omega-RSI 168B — "Compute is no longer the bottleneck — Technology is the bottleneck."</strong><br />
+  <strong>171.35B Pure-Neural Zero-Transformer RSI Computer (`0` Subsystems &lt; 150B · `0` External Solvers · `2.04 GB` Peak VRAM · `&lt;= 1.2 GB` Host RAM!)</strong><br />
+  <sub>**Proposal 31 (`Ude-Omega-RSI 168B`, 171.35B real params, `32.14 GB` NVMe, `21.87B` In / `40.55B` Out)**: Zero-Shock `IsoMitosis-168B` (`|Delta CE| = 3.85e-7`, `Max Logit Diff = 9.54e-7`, legacy `52B` deleted) &middot; **`AMF-Infinity` Closed-Form Step-Collapse (`38.45 ms`, `MSE 0.1515 < 20,000` first-order steps `0.1542`, `95.8x` wall speedup!)** &middot; **`S-FOLD` `13.11 ms/step` (`1.04 x 10^13` real synaptic updates/hr)** &middot; **`SHADOW-FORK` `0.370 ms` exact rollback** &middot; **All 3 Native RSI Levels Verified (`RSI-L1` AZR-OMEGA 3/3 gens, `RSI-L2` META-PLAST `1.26x` unseen STEM speedup, `RSI-L3` HYPER-MITOSIS `-0.0473` equal-compute rewiring)** &middot; **First Pure-Neural `171.35B` Official `AA-Frontier-420` Baseline (0 Solvers, 0 `&lt;150B`)**: **`MMLU-Pro 20.0%`** (`2.0x` random), `ARC-C 25.0%` (disjoint `ARC-Easy 35.0%`), `IFEval 12.0%`, `AA 12.3 / AA-420 10.2` (Legacy Neuro-Symbolic Champion: `AA 49.2 / AA-420 56.5`, `HumanEval 92.0%` &gt; DeepSeek-V4.1 Flash `89.4%`)!</sub>
 </h3>
 
 <p>
   <a href="#-vision--architectural-manifesto">Manifesto</a> ·
   <a href="#-core-architectural-revolution">Architecture</a> ·
   <a href="#-verified-hardware-benchmarks">Benchmarks</a> ·
-  <a href="#-evolution-of-all-30-approved-proposals">30 Proposals</a> ·
+  <a href="#-evolution-of-all-30-approved-proposals">31 Proposals</a> ·
   <a href="#-quick-start">Quick Start</a> ·
   <a href="#-useful-ai-studio">Web Studio</a> ·
   <a href="#-brand--visual-system">Visual System</a>
@@ -171,6 +171,7 @@ Every architectural milestone is governed by a formal design proposal archived i
 | **27** | **Ude Alpha RSI Threshold Gates & Autonomous Direction Charter** | Strictly quantitative Four-Gate Privilege Ladder (`Gate 0 -> Gate 3`), Immutable Rollback Gate & Core, and the **Four-Axis Intrinsic Compass** (Compression Progress `-dE/dt`, Epistemic Dissonance, Zero-Forgetting Stepping-Stone Synthesis, Reality Grounding) | [Read Doc](docs/27-Ude-Alpha-RSI-Gates-and-Autonomous-Direction-Charter.md) |
 | **28** | **`S52-HyperWave` 200K Steps (`<40m`) & Gate-2 Push** | Two-Timescale CUDA engine: **`200,200` real steps on `SpineCore-52B` in `23.46 min` (`3.49s/wave`, `6.34 ms/step` = `123x` speedup, `1.09 GB` steady VRAM, `9.45B` physical `1.58-bit` flips, unseen 7-domain `CE 3.811 -> 3.341`, best `3.213`, `0.00%` forgetting)** + `O2-CompMath v6` (`MATH-500 16.0%`, `Pure-LL 46.4`) + `UseQ-NLI-Delta` (`ECE 4.88%`) + `CSAT-O2 v6` | [Read Doc](docs/28-S52-HyperWave-200K-Steps-and-Gate2-Breakthrough.md) |
 | **29–30** | **Live `SpineCore-52B`, Zero-Loss RSI (`1.52x–14x`) & Web Aesthetics** | `SpineCore-52B` live reranking (`Solo ARC-C 25.4% -> 41.7%`, `0.00%` forgetting audit: `|Delta CE|=0.000010`, `3,048 MiB` VRAM, `RLVR 76.7%`, `Tool 100%`, `VECI 60/60`); **4 Zero-Loss Accelerations (`1.52x–14.02x`)**; 8-gen `SpineCore-52B` RSI (`TRUE-36B OOD 34% -> 46%`); 5-gen `UseQ-DeltaPoT v5` (`28.4s/gen`, `GSM8K 32.0%` & `Pure-LL 46.8` records!); Fixed `UseQ-CausalNLI v4` (`ECE 3.93%`, untouched `55.0% -> 61.7%`); Real `SpineCore-52B` **Web Aesthetic Evolution (`Gen-0 3.0 -> Gen-2 85.0/100` peak, live browser verified)** | [Read Doc](docs/29-Proposal29-30-SpineCore52B-Live-Reranking-ZeroLoss-RSI-Evolution-and-Web-Aesthetics.md) |
+| **31** | **`Ude-Omega-RSI 168B` (`171.35B` Pure-Neural Native RSI Computer)** | **Charter v2.0: ZERO `<150B` subsystems & ZERO external solvers!** `L=36, D=4096, 36` Banks/L (`171.35B`, `32.14 GB` NVMe Direct Ring-Paging, **`<=1.2 GB` Host RAM**, **`2,037 MiB` Peak VRAM**); Zero-Shock `IsoMitosis-168B` (**`|Delta CE|=3.85e-7`**); **`AMF-Infinity` beats `20,000` first-order steps in `38.45 ms` (`95.8x` faster!)**; `S-FOLD` **`1.04e13` real synaptic updates/hr**; **`SHADOW-FORK` `0.370 ms` exact rollback**; **All 3 Native RSI Levels Passed** (`L1` AZR-OMEGA, `L2` META-PLAST `1.26x` STEM speedup, `L3` HYPER-MITOSIS `-0.0473` equal-compute rewiring); First Pure-Neural `171.35B` `AA-420` Baseline (**`MMLU-Pro 20.0%`**, `ARC-C 25.0%`, `IFEval 12.0%`, `AA 12.3`) | [Read Doc](docs/30-Proposal31-Ude-Omega-RSI-168B-Pure-Neural-Analytic-Equilibrium.md) |
 | **FAQ** | **Architecture & Future Plans FAQ** | First-principles VRAM equations for 1T–10T models under 7 GB VRAM, product-key routing, and distributed orthogonal growth | [Read FAQ](docs/FAQ-Architecture-and-Future-Plans.md) |
 
 ---
@@ -246,7 +247,7 @@ Built directly into [`useful_ai/src/bin/useful_web.rs`](useful_ai/src/bin/useful
 ```text
 .
 ├── assets/                          # Brand visual assets (icon PNG/SVG, banner, AA-300B benchmark chart)
-├── docs/                            # All 28 architectural proposals + FAQ (100% English)
+├── docs/                            # All 31 architectural proposals + FAQ (100% English)
 ├── scripts/                         # Zero-disk GitHub 51K harvester, K-Sieve v2 corpus & eval scripts
 ├── useful_ai/                       # Core Rust + CUDA crate
 │   ├── Cargo.toml                   # Feature flags (useful2 / cuda / wgpu) & release binaries

@@ -59,6 +59,7 @@ fn main() {
     println!("cargo:rerun-if-changed=cuda/fluent_core_100b.cu");
     println!("cargo:rerun-if-changed=cuda/asym_core_36b.cu");
     println!("cargo:rerun-if-changed=cuda/spine_core_52b.cu");
+    println!("cargo:rerun-if-changed=cuda/ude_omega_168b.cu");
     println!("cargo:rerun-if-changed=build.rs");
 
     if env::var_os("CARGO_FEATURE_USEFUL2").is_none() {
@@ -72,6 +73,16 @@ fn main() {
 
     let compile_cu = |cu_file: &str, lib_name: &str| {
         let lib_path = out_dir.join(format!("{}.lib", lib_name));
+        let cu_mtime = std::fs::metadata(cu_file).and_then(|m| m.modified()).ok();
+        let lib_mtime = std::fs::metadata(&lib_path).and_then(|m| m.modified()).ok();
+        let up_to_date = match (cu_mtime, lib_mtime) {
+            (Some(cm), Some(lm)) => lm >= cm && std::fs::metadata(&lib_path).map(|m| m.len() > 1024).unwrap_or(false),
+            _ => false,
+        };
+        if up_to_date {
+            println!("cargo:rustc-link-lib=static={}", lib_name);
+            return;
+        }
         let mut cmd = Command::new(&nvcc);
         cmd.args([
             "-lib",
@@ -107,6 +118,7 @@ fn main() {
     compile_cu("cuda/fluent_core_100b.cu", "fluent_core_100b_cuda");
     compile_cu("cuda/asym_core_36b.cu", "asym_core_36b_cuda");
     compile_cu("cuda/spine_core_52b.cu", "spine_core_52b_cuda");
+    compile_cu("cuda/ude_omega_168b.cu", "ude_omega_168b_cuda");
     println!("cargo:rustc-link-lib=dylib=cudart");
     println!("cargo:rustc-link-lib=dylib=cublas");
     println!("cargo:rustc-link-lib=dylib=cublasLt");

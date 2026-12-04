@@ -1,0 +1,25 @@
+{
+  "deq_avg_iters": 2.0,
+  "ebm_energy_neg": 0.7821011900901794,
+  "ebm_energy_pos": 0.8051208436489106,
+  "ebm_latent_descent_drop": 0.0037211865186691285,
+  "ebm_train_margin_loss": 1.0362896919250488,
+  "pass_gate": true,
+  "peak_vram_mb": 2037.0,
+  "phase": "Phase 3: Pure-Neural Cognitive Organs (DEQ-Flow + NRT-64 + NALU + EBM-TTS)",
+  "self_diag_nrt_bus": [
+    0.006753215566277504,
+    0.125,
+    0.9271364808082581,
+    0.9224348068237305,
+    0.0,
+    0.0,
+    0.25,
+    0.0
+  ],
+  "val_ce_after": 3.2324841389352676,
+  "val_ce_before": 4.794980449987579,
+  "val_ce_improvement": 1.5624963110523118,
+  "wall_s": 21.6,
+  "zero_external_solvers": true
+}

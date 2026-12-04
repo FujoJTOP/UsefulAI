@@ -1,0 +1,18 @@
+{
+  "consolidation_steps_promoted": 1024,
+  "disjoint_arc_easy_after_pct": 35.0,
+  "disjoint_arc_easy_before_pct": 35.0,
+  "heldout_stem_ce_final": 6.558039715188615,
+  "heldout_stem_ce_start": 6.690086970430739,
+  "peak_vram_mb": 2037.0,
+  "phase": "Phase 4B: 8K Pure-Neural Multi-Domain Consolidation + Genuine RSI-L2 STEM Proof",
+  "rsi_l2_stem": {
+    "gen0_48step_ce": 6.491117101780913,
+    "metaplast_48step_ce": 6.440089622456976,
+    "pass": true,
+    "selected_rule": "deep_cortex_3.0x",
+    "speedup_ratio": 1.26,
+    "start_ce": 6.690086970430739
+  },
+  "wall_s": 248.0
+}

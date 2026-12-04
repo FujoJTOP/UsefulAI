@@ -30,6 +30,8 @@ pub mod asym_core_36b;
 #[cfg(feature = "useful2")]
 pub mod spine_core_52b;
 #[cfg(feature = "useful2")]
+pub mod ude_omega_168b;
+#[cfg(feature = "useful2")]
 pub mod o1_agent;
 #[cfg(feature = "useful2")]
 pub mod o1_thought_v3;

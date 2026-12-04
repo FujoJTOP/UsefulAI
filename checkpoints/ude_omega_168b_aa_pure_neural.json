@@ -1,0 +1,55 @@
+{
+  "aa_frontier_420_pure_neural": 10.199999809265137,
+  "aa_intelligence_index_pure_neural": 12.300000190734863,
+  "active_input_params_b": 21.87,
+  "active_output_params_b": 40.55,
+  "details": {
+    "arc_challenge": {
+      "passed": 15,
+      "pct": 25.0,
+      "total": 60
+    },
+    "gsm8k": {
+      "passed": 0,
+      "pct": 0.0,
+      "total": 50
+    },
+    "higher_math_100": {
+      "passed": 0,
+      "pct": 0.0,
+      "total": 100
+    },
+    "humaneval": {
+      "passed": 0,
+      "pct": 0.0,
+      "total": 50
+    },
+    "ifeval": {
+      "passed": 6,
+      "pct": 12.0,
+      "total": 50
+    },
+    "math500": {
+      "passed": 0,
+      "pct": 0.0,
+      "total": 50
+    },
+    "mmlu_pro": {
+      "passed": 12,
+      "pct": 20.0,
+      "total": 60
+    }
+  },
+  "elapsed_s": 126.4,
+  "higher_math_100_pct": 0.0,
+  "methodology": "Proposal 31 Pure-Neural Ude-Omega-RSI 168B (171.35B) — ZERO <150B Subsystems, ZERO External Solvers (No SymPy, No CSAT-O2, No Rules), Identical Unmodified AA-Frontier-420 Graders",
+  "model_file": "checkpoints/ude_omega_168b.u168",
+  "peak_vram_mb": 2037.0,
+  "pillar_coding_humaneval_pct": 0.0,
+  "pillar_general_math_if_pct": 4.0,
+  "pillar_knowledge_mmlu_pro_pct": 20.0,
+  "pillar_science_arc_pct": 25.0,
+  "total_params_b": 171.35,
+  "zero_external_solvers": true,
+  "zero_subsystems_below_150b": true
+}

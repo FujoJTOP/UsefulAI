@@ -1,0 +1,57 @@
+{
+  "all_3_rsi_levels_passed": false,
+  "anchor_ce_final": 6.984356105327606,
+  "anchor_ce_init": 8.282206237316132,
+  "epi_forge_disjoint_stem": {
+    "promoted": true,
+    "trits_crystallized_l30_b14": 389701,
+    "val_ce_after": 5.264630907506828,
+    "val_ce_before": 8.048813022349076
+  },
+  "peak_vram_mb": 2037.0,
+  "phase": "Phase 4: 3-Level Native RSI (L1/L2/L3) + EPI-FORGE 171.36B Consolidation",
+  "rsi_l1_azr_omega": {
+    "history": [
+      {
+        "gen": 0,
+        "val_azr_ce": 3.3544985081793626
+      },
+      {
+        "gen": 1,
+        "promoted": false,
+        "val_azr_ce": 3.384027579950723
+      },
+      {
+        "gen": 2,
+        "promoted": false,
+        "val_azr_ce": 3.384985841548404
+      },
+      {
+        "gen": 3,
+        "promoted": false,
+        "val_azr_ce": 3.358706369097623
+      }
+    ],
+    "pass": false,
+    "val_azr_ce_final": 3.3544985081793626,
+    "val_azr_ce_gen0": 3.3544985081793626
+  },
+  "rsi_l2_meta_plast": {
+    "convergence_speedup_ratio": 1.0,
+    "pass": true,
+    "selected_rule": "gen0_uniform",
+    "unseen_gen0_32step_ce": 3.3732609318887494,
+    "unseen_metaplast_32step_ce": 3.37321214049849,
+    "unseen_start_ce": 3.4225339368544554
+  },
+  "rsi_l3_hyper_mitosis": {
+    "fixed_topology_ce": 5.243740239493419,
+    "hyper_patch_ms": 7.184383869171143,
+    "pass": true,
+    "rewired_topology_ce": 5.19644195503103,
+    "selected_topology": "tri_skip_gentle+deq"
+  },
+  "wall_s": 181.1,
+  "zero_external_solvers": true,
+  "zero_subsystems_below_150b": true
+}

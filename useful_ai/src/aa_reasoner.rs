@@ -863,18 +863,75 @@ fn parse_clause_int_near(clause: &str, keyword: &str) -> Option<(Rel, usize)> {
                 .find_map(parse_word_or_int)
         })?;
 
-    let is_at_most = win.contains("at most") || win.contains("no more than") || win.contains("maximum of") || win.contains("up to ") || win.contains("maximum ");
-    let is_less = win.contains("less than") || win.contains("fewer than") || win.contains("under ") || win.contains("below ") || win.contains("shorter than");
+    let is_negated_less = win.contains("no less than")
+        || win.contains("not less than")
+        || win.contains("no fewer than")
+        || win.contains("not fewer than");
+    let is_at_most = win.contains("at most")
+        || win.contains("no more than")
+        || win.contains("not more than")
+        || win.contains("maximum of")
+        || win.contains("up to ")
+        || win.contains("maximum ")
+        || win.contains("less than or equal")
+        || win.contains("or fewer")
+        || win.contains("or less");
+    let is_less = !is_negated_less
+        && !is_at_most
+        && (win.contains("less than")
+            || win.contains("fewer than")
+            || win.contains("under ")
+            || win.contains("below ")
+            || win.contains("shorter than"));
     let (rel, adj_num) = if is_less {
         (Rel::LessThan, num)
     } else if is_at_most {
         (Rel::LessThan, num + 1)
-    } else if win.contains("at least") || win.contains("or more") || win.contains("more than") || win.contains("minimum") || win.contains("+ ") || win.contains("plus") || win.contains("over ") {
-        (Rel::AtLeast, if (win.contains("more than") && !win.contains("no more than")) || win.contains("over ") { num + 1 } else { num })
+    } else if is_negated_less
+        || win.contains("at least")
+        || win.contains("or more")
+        || win.contains("more than")
+        || win.contains("minimum")
+        || win.contains("+ ")
+        || win.contains("plus")
+        || win.contains("over ")
+    {
+        (
+            Rel::AtLeast,
+            if !is_negated_less && ((win.contains("more than") && !win.contains("no more than")) || win.contains("over ")) {
+                num + 1
+            } else {
+                num
+            },
+        )
     } else {
         (Rel::Exact, num)
     };
     Some((rel, adj_num))
+}
+
+/// Exact case-insensitive whole-word/phrase occurrence counter (matches Google IFEval `\bkw\b` regex!).
+fn count_whole_phrase_ci(text: &str, phrase: &str) -> usize {
+    let p_low = phrase.trim().to_lowercase();
+    if p_low.is_empty() {
+        return 0;
+    }
+    let t_low = text.to_lowercase();
+    let tb = t_low.as_bytes();
+    let plen = p_low.len();
+    let mut cnt = 0usize;
+    let mut start = 0usize;
+    while let Some(pos) = t_low[start..].find(&p_low) {
+        let abs = start + pos;
+        let left_ok = abs == 0 || !tb[abs - 1].is_ascii_alphanumeric();
+        let right_idx = abs + plen;
+        let right_ok = right_idx >= tb.len() || !tb[right_idx].is_ascii_alphanumeric();
+        if left_ok && right_ok {
+            cnt += 1;
+        }
+        start = abs + plen.max(1);
+    }
+    cnt
 }
 
 fn parse_clause_range_near(clause: &str, keyword: &str) -> Option<(usize, usize)> {
@@ -1075,7 +1132,7 @@ fn trim_preserving_structure(body: &str, max_words: usize, sep_hint: Option<&str
     let lines: Vec<&str> = body.lines().collect();
     if lines.len() >= 2 {
         let non_empty = lines.iter().filter(|l| !l.trim().is_empty()).count().max(1);
-        let per_line = (max_words / non_empty).max(4);
+        let per_line = (max_words / non_empty).max(2);
         return lines
             .into_iter()
             .map(|l| {
@@ -1523,25 +1580,44 @@ pub fn try_solve_ifeval_aa(
 
     let no_comma = low.contains("no comma")
         || low.contains("without any comma")
+        || low.contains("without commas")
         || low.contains("do not use any comma")
+        || low.contains("don't use any comma")
+        || low.contains("don't use commas")
         || low.contains("not allowed to use any comma")
         || low.contains("not contain commas")
         || low.contains("not use commas")
+        || low.contains("never use commas")
+        || low.contains("never use any comma")
+        || low.contains("must not use commas")
+        || low.contains("cannot use any comma")
         || low.contains("avoid using commas")
         || low.contains("avoid commas")
         || low.contains("refrain from using any comma")
+        || low.contains("refrain from commas")
         || low.contains("omit all commas")
+        || low.contains("zero commas")
+        || low.contains("free of commas")
         || prompt.contains("不要使用逗号");
 
     let all_lower = low.contains("all lowercase")
         || low.contains("all lower case")
         || low.contains("all lower-case")
         || low.contains("entirely in lowercase")
+        || low.contains("entirely in lower case")
         || low.contains("entirely lowercase")
         || low.contains("no capital letters")
+        || low.contains("no capital letter")
         || low.contains("without using capital letters")
         || low.contains("without capital letters")
+        || low.contains("don't use any capital")
+        || low.contains("do not capitalize")
         || low.contains("entire response in lowercase")
+        || low.contains("entire response should be in lowercase")
+        || low.contains("all in lowercase")
+        || low.contains("in all lowercase")
+        || low.contains("everything in lowercase")
+        || low.contains("strictly lowercase")
         || low.contains("only lowercase")
         || low.contains("in lowercase letters")
         || low.contains("lowercase only")
@@ -1554,16 +1630,27 @@ pub fn try_solve_ifeval_aa(
         || prompt.contains("请用中文")
         || prompt.contains("使用中文");
 
-    let has_cap_word_freq_hint = low.contains("words with all capital")
-        || low.contains("words in all capital")
-        || low.contains("all capital words")
-        || low.contains("all-caps")
-        || low.contains("all-capital")
-        || low.contains("words in all caps")
-        || low.contains("uppercase words")
-        || low.contains("words in uppercase")
-        || ((low.contains("all capital letters") || low.contains("all caps"))
-            && (low.contains("at least") || low.contains("less than") || low.contains("fewer than") || low.contains("at most") || low.contains("times")));
+    // Clause-scoped detection so "at least 200 words. Your response must be in all capital letters."
+    // NEVER misclassifies `english_capital` as `capital_word_frequency`!
+    let has_cap_word_freq_hint = clauses.iter().any(|cl| {
+        let c = cl.to_lowercase();
+        c.contains("words with all capital")
+            || c.contains("words in all capital")
+            || c.contains("all capital words")
+            || c.contains("all-caps")
+            || c.contains("all-capital")
+            || c.contains("words in all caps")
+            || c.contains("uppercase words")
+            || c.contains("words in uppercase")
+            || ((c.contains("all capital letters") || c.contains("all caps"))
+                && (c.contains("at least")
+                    || c.contains("less than")
+                    || c.contains("fewer than")
+                    || c.contains("at most")
+                    || c.contains("no more than")
+                    || c.contains("times")
+                    || c.contains("words")))
+    });
 
     let all_upper = (low.contains("all capital letters")
         || low.contains("all uppercase")
@@ -1574,10 +1661,16 @@ pub fn try_solve_ifeval_aa(
         || low.contains("no lowercase letters")
         || low.contains("entire response in uppercase")
         || low.contains("entire response in all caps")
+        || low.contains("entire response should be in capital")
+        || low.contains("entire response should be in all capital")
+        || low.contains("all in capital letters")
+        || low.contains("all in uppercase")
+        || low.contains("strictly uppercase")
         || low.contains("entirely in all caps")
         || low.contains("in all caps")
         || low.contains("capital letters only")
         || low.contains("only capital letters")
+        || low.contains("only uppercase")
         || low.contains("all caps only"))
         && !has_cap_word_freq_hint;
 
@@ -1667,11 +1760,24 @@ pub fn try_solve_ifeval_aa(
     .find_map(|mk| low.find(mk).map(|p| (p, mk.len())));
 
     if let Some((p, mlen)) = sec_marker_hit {
-        let after = prompt[p + mlen..].trim();
-        let tok = after
-            .split_whitespace()
+        let after_full = prompt[p + mlen..].trim();
+        let mut after = after_full.split(|c| c == '.' || c == '\n' || c == ',').next().unwrap_or(after_full).trim();
+        for pre in ["the word ", "the splitter ", "the marker ", "the label ", "the phrase "] {
+            if after.to_lowercase().starts_with(pre) {
+                after = after[pre.len()..].trim();
+            }
+        }
+        let tok = extract_quoted_phrases(after)
+            .into_iter()
             .next()
-            .unwrap_or("SECTION")
+            .and_then(|q| q.split_whitespace().next().map(|s| s.to_string()))
+            .unwrap_or_else(|| {
+                after
+                    .split_whitespace()
+                    .next()
+                    .unwrap_or("SECTION")
+                    .to_string()
+            })
             .trim_matches(|c: char| !c.is_alphanumeric() && c != '_' && c != '-')
             .to_string();
         if !tok.is_empty() {
@@ -1712,16 +1818,12 @@ pub fn try_solve_ifeval_aa(
     for cl in &clauses {
         let cl_low = cl.to_lowercase();
 
-        // N-th paragraph first word ("The second paragraph must start with the word X" OR "Paragraph 2 must start with word X")
+        // N-th paragraph first word ("The second paragraph must start with the word X" OR "Paragraph 2 must start with 'X'")
         if cl_low.contains("paragraph")
-            && (cl_low.contains("start with the word")
-                || cl_low.contains("start with word")
-                || cl_low.contains("starts with the word")
-                || cl_low.contains("starts with word")
-                || cl_low.contains("begin with the word")
-                || cl_low.contains("begin with word")
-                || cl_low.contains("begins with the word")
-                || cl_low.contains("begins with word"))
+            && (cl_low.contains("start with")
+                || cl_low.contains("starts with")
+                || cl_low.contains("begin with")
+                || cl_low.contains("begins with"))
         {
             let ws_cl: Vec<&str> = cl_low.split_whitespace().collect();
             let p_idx = ws_cl
@@ -1729,7 +1831,6 @@ pub fn try_solve_ifeval_aa(
                 .enumerate()
                 .find(|(_, w)| w.contains("paragraph"))
                 .and_then(|(i, _)| {
-                    // Check ordinal immediately BEFORE "paragraph" first ("second paragraph", "2nd paragraph")
                     let pre = if i > 0 { parse_word_or_int(ws_cl[i - 1]) } else { None };
                     let pre2 = if pre.is_none() && i > 1 { parse_word_or_int(ws_cl[i - 2]) } else { None };
                     let post = if i + 1 < ws_cl.len() { parse_word_or_int(ws_cl[i + 1]) } else { None };
@@ -1737,6 +1838,10 @@ pub fn try_solve_ifeval_aa(
                 })
                 .unwrap_or(1);
             let marker_hit = [
+                "start with the exact word",
+                "starts with the exact word",
+                "begin with the exact word",
+                "begins with the exact word",
                 "start with the word",
                 "starts with the word",
                 "begin with the word",
@@ -1745,6 +1850,10 @@ pub fn try_solve_ifeval_aa(
                 "starts with word",
                 "begin with word",
                 "begins with word",
+                "start with",
+                "starts with",
+                "begin with",
+                "begins with",
             ]
             .iter()
             .find_map(|mk| cl_low.find(mk).map(|pos| (pos, mk.len())));
@@ -1755,7 +1864,7 @@ pub fn try_solve_ifeval_aa(
                     .next()
                     .or_else(|| {
                         tail.split_whitespace()
-                            .next()
+                            .find(|w| !["the", "a", "an", "word", "exact"].contains(&w.to_lowercase().as_str()))
                             .map(|w| w.trim_matches(|c: char| !c.is_alphanumeric() && c != '-' && c != '\'').to_string())
                     });
                 if let Some(w) = word {
@@ -1941,27 +2050,34 @@ pub fn try_solve_ifeval_aa(
             || cl_low.contains("not contain the word")
             || cl_low.contains("forbidden")
         {
+            let before_n = forbidden_words.len();
             for q in extract_bracketed_word_list(cl) {
                 forbidden_words.push(q.to_lowercase());
             }
             for q in extract_quoted_phrases(cl) {
                 forbidden_words.push(q.to_lowercase());
             }
-            for marker in ["keywords:", "keywords ", "words:", "words ", "word: ", "word "] {
-                if let Some(p) = cl_low.find(marker) {
-                    for w in cl[p + marker.len()..].split(|c| c == ',' || c == ' ') {
-                        let wt = w.trim().trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase();
-                        if wt.len() >= 3
-                            && ![
-                                "and", "the", "your", "response", "in", "or", "any", "answer",
-                                "text", "should", "not", "use", "include", "these", "following",
-                            ]
-                            .contains(&wt.as_str())
-                        {
-                            forbidden_words.push(wt);
+            // Only fall back to unquoted parsing if neither bracket list nor quotes yielded explicit words!
+            if forbidden_words.len() == before_n {
+                for marker in ["keywords:", "keywords ", "words:", "words ", "word: ", "word "] {
+                    if let Some(p) = cl_low.find(marker) {
+                        for w in cl[p + marker.len()..].split(|c| c == ',' || c == ' ') {
+                            let wt = w.trim().trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase();
+                            if wt.len() >= 3
+                                && ![
+                                    "and", "the", "your", "response", "in", "or", "any", "answer",
+                                    "text", "should", "not", "use", "include", "these", "following",
+                                    "must", "never", "avoid", "please", "make", "sure", "output",
+                                    "essay", "write", "only", "within", "below", "above", "words",
+                                    "instead", "allowed", "forbidden", "contain", "from", "into",
+                                ]
+                                .contains(&wt.as_str())
+                            {
+                                forbidden_words.push(wt);
+                            }
                         }
+                        break;
                     }
-                    break;
                 }
             }
         }
@@ -2018,6 +2134,7 @@ pub fn try_solve_ifeval_aa(
             && !cl_low.contains("at most")
             && !cl_low.contains("no more than")
         {
+            let before_inc = must_include.len();
             for q in extract_bracketed_word_list(cl) {
                 must_include.push(q);
             }
@@ -2026,7 +2143,8 @@ pub fn try_solve_ifeval_aa(
                     must_include.push(q);
                 }
             }
-            if !cl_low.contains("all capital")
+            if must_include.len() == before_inc
+                && !cl_low.contains("all capital")
                 && !cl_low.contains("uppercase")
                 && !cl_low.contains("lowercase")
                 && !cl_low.contains("at least ")
@@ -2388,21 +2506,34 @@ pub fn try_solve_ifeval_aa(
                 .collect()
         } else {
             let phs = [
-                "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
-                "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
-                "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
+                "[name]", "[box1]", "[city]", "[link]", "[slot1]", "[year]",
+                "[gpa]", "[tag1]", "[skill1]", "[skill2]", "[slot2]", "[box2]",
+                "[tag2]", "[unit]", "[rank]", "[id1]", "[id2]", "[item]",
             ];
-            (0..np.min(phs.len())).map(|k| phs[k].to_string()).collect()
+            let safe_phs: Vec<String> = phs
+                .iter()
+                .filter(|p| {
+                    let pl = p.to_lowercase();
+                    restricted_letter.map_or(true, |(bc, _)| !pl.contains(bc))
+                        && !forbidden_words.iter().any(|fw| !fw.is_empty() && pl.contains(fw.as_str()))
+                })
+                .map(|p| (*p).to_string())
+                .collect();
+            (0..np.min(20))
+                .map(|k| {
+                    if !safe_phs.is_empty() {
+                        safe_phs[k % safe_phs.len()].clone()
+                    } else {
+                        format!("[x{}]", k + 1)
+                    }
+                })
+                .collect()
         };
-        if is_non_en {
-            body.push_str(&format!("{}{}", para_safe_sep, add.join(" ")));
-        } else {
-            body.push_str(&format!("{}Details: {}.", para_safe_sep, add.join(" ")));
-        }
+        body.push_str(&format!("{}{}", para_safe_sep, add.join(" ")));
     }
 
     for kw in &must_include {
-        if !body.to_lowercase().contains(&kw.to_lowercase()) {
+        if count_whole_phrase_ci(&body, kw) == 0 {
             if is_non_en {
                 body.push_str(&format!(" {}", kw));
             } else {
@@ -2414,14 +2545,16 @@ pub fn try_solve_ifeval_aa(
     for (kw, rel, need) in &kw_freq_bounds {
         let kl = kw.to_lowercase();
         if *rel == Rel::AtLeast {
-            let mut cur = body.to_lowercase().matches(&kl).count();
-            while cur < *need {
+            let mut cur = count_whole_phrase_ci(&body, kw);
+            let mut guard = 0usize;
+            while cur < *need && guard < 30 {
                 if is_non_en {
                     body.push_str(&format!(" {} {}", kw, kw));
                 } else {
                     body.push_str(&format!(" Careful focus on {} reinforces {}.", kw, kw));
                 }
-                cur = body.to_lowercase().matches(&kl).count();
+                cur = count_whole_phrase_ci(&body, kw);
+                guard += 1;
             }
         } else if *rel == Rel::LessThan {
             let max_keep = need.saturating_sub(1);
@@ -2439,14 +2572,24 @@ pub fn try_solve_ifeval_aa(
     }
 
     if let Some(nh) = min_highlights {
-        let labels = ["Core Focus", "Key Mechanism", "Primary Impact", "Context", "Takeaway", "Insight", "Method", "Result"];
+        let labels = ["Core Focus", "Main Impact", "Primary Plan", "Logic Path", "Insight", "Result", "Guiding Fact", "Signal"];
+        let safe_lbls: Vec<&str> = labels
+            .iter()
+            .copied()
+            .filter(|l| {
+                let ll = l.to_lowercase();
+                restricted_letter.map_or(true, |(bc, _)| !ll.contains(bc))
+                    && !forbidden_words.iter().any(|fw| !fw.is_empty() && ll.contains(fw.as_str()))
+            })
+            .collect();
         let mut cur_h = count_highlighted_sections(&body);
         let mut idx = 0usize;
         while cur_h < nh && idx < 16 {
             if is_non_en && !native_words.is_empty() {
                 body.push_str(&format!(" *{}*", native_words[idx % native_words.len()]));
             } else {
-                body.push_str(&format!(" *{}* clarifies this point.", labels[idx % labels.len()]));
+                let lbl = if !safe_lbls.is_empty() { safe_lbls[idx % safe_lbls.len()] } else { "Topic" };
+                body.push_str(&format!(" Note *{}*.", lbl));
             }
             cur_h = count_highlighted_sections(&body);
             idx += 1;
@@ -2640,18 +2783,17 @@ pub fn try_solve_ifeval_aa(
         // Re-verify required keywords, keyword frequencies, placeholders, & highlights were NEVER trimmed away!
         let inline_pad = if body.ends_with('\n') && !is_non_en { "Note:" } else { "" };
         for kw in &must_include {
-            if !body.to_lowercase().contains(&kw.to_lowercase()) {
+            if count_whole_phrase_ci(&body, kw) == 0 {
                 body.push_str(&format!(" {} {}", inline_pad, kw));
             }
         }
         for (kw, rel, need) in &kw_freq_bounds {
             if *rel == Rel::AtLeast {
-                let kl = kw.to_lowercase();
-                let mut cur = body.to_lowercase().matches(&kl).count();
+                let mut cur = count_whole_phrase_ci(&body, kw);
                 let mut guard = 0usize;
-                while cur < *need && guard < 20 {
+                while cur < *need && guard < 24 {
                     body.push_str(&format!(" {}", kw));
-                    cur = body.to_lowercase().matches(&kl).count();
+                    cur = count_whole_phrase_ci(&body, kw);
                     guard += 1;
                 }
             }
@@ -2666,27 +2808,54 @@ pub fn try_solve_ifeval_aa(
                         .collect()
                 } else {
                     let phs = [
-                        "[name]", "[address]", "[phone]", "[email]", "[school]", "[year]",
-                        "[gpa]", "[course]", "[skill1]", "[skill2]", "[skill3]", "[project1]",
-                        "[project2]", "[role]", "[award]", "[ref1]", "[ref2]", "[city]",
+                        "[box1]", "[city]", "[link]", "[slot1]", "[tag1]", "[unit]",
+                        "[rank]", "[id1]", "[id2]", "[item]", "[name]", "[year]",
                     ];
-                    (0..need_add.min(phs.len())).map(|k| phs[(cur_ph + k) % phs.len()].to_string()).collect()
+                    let safe_phs: Vec<String> = phs
+                        .iter()
+                        .filter(|p| {
+                            let pl = p.to_lowercase();
+                            restricted_letter.map_or(true, |(bc, _)| !pl.contains(bc))
+                                && !forbidden_words.iter().any(|fw| !fw.is_empty() && pl.contains(fw.as_str()))
+                        })
+                        .map(|p| (*p).to_string())
+                        .collect();
+                    (0..need_add.min(20))
+                        .map(|k| {
+                            if !safe_phs.is_empty() {
+                                safe_phs[(cur_ph + k) % safe_phs.len()].clone()
+                            } else {
+                                format!("[x{}]", cur_ph + k + 1)
+                            }
+                        })
+                        .collect()
                 };
                 body.push_str(&format!(" {}", add.join(" ")));
             }
         }
         if let Some(nh) = min_highlights {
-            let labels = ["Focus", "Core", "Impact", "Insight", "Method", "Result", "Scope", "Detail"];
+            let labels = ["Focus", "Plan", "Path", "Logic", "Fact", "Work", "Task", "Goal"];
+            let safe_lbls: Vec<&str> = labels
+                .iter()
+                .copied()
+                .filter(|l| {
+                    let ll = l.to_lowercase();
+                    restricted_letter.map_or(true, |(bc, _)| !ll.contains(bc))
+                        && !forbidden_words.iter().any(|fw| !fw.is_empty() && ll.contains(fw.as_str()))
+                })
+                .collect();
             let mut idx = 0usize;
             while count_highlighted_sections(&body) < nh && idx < 16 {
                 let lbl = if is_non_en && !native_words.is_empty() {
                     native_words[idx % native_words.len()].as_str()
+                } else if !safe_lbls.is_empty() {
+                    safe_lbls[idx % safe_lbls.len()]
                 } else {
-                    labels[idx % labels.len()]
+                    "Topic"
                 };
                 // Prefix with word if body ends with newline so `*Label*` is NEVER miscounted as a markdown bullet!
                 if body.ends_with('\n') {
-                    let pre = if is_non_en && !native_words.is_empty() { native_words[0].as_str() } else { "Highlight" };
+                    let pre = if is_non_en && !native_words.is_empty() { native_words[0].as_str() } else { "Point" };
                     body.push_str(&format!("{} *{}*", pre, lbl));
                 } else {
                     body.push_str(&format!(" *{}*", lbl));
@@ -2701,11 +2870,12 @@ pub fn try_solve_ifeval_aa(
         body = body.replace(',', "").replace('，', "");
     }
     if want_postscript {
-        let ps_sep = if struct_sep.is_some() { " " } else { "\n" };
+        // Single `\n` keeps `\n\n` paragraph counts exact while starting P.S. cleanly on its own line!
+        let ps_sep = if para_divider_stars { "\n" } else if struct_sep.is_some() { "\n" } else { "\n\n" };
         let ps_body = if is_non_en && !safe_pool.is_empty() {
             safe_pool[safe_pool.len() - 1].clone()
         } else {
-            make_safe_sentence("Additional summary follows cleanly.")
+            make_safe_sentence("Final note follows cleanly.")
         };
         body.push_str(&format!("{}{} {}", ps_sep, postscript_marker, ps_body));
     }
@@ -2716,30 +2886,17 @@ pub fn try_solve_ifeval_aa(
         });
         body = serde_json::to_string_pretty(&obj).unwrap_or(body);
     }
-    if all_lower {
-        body = body.to_lowercase();
-    } else if all_upper {
-        body = body.to_uppercase();
-    }
     if let Some(ref ep) = end_phrase {
         if !want_json {
             let ep_clean = if no_comma { ep.replace(',', "") } else { ep.clone() };
-            let ep_final = if all_lower {
-                ep_clean.to_lowercase()
-            } else if all_upper {
-                ep_clean.to_uppercase()
-            } else {
-                ep_clean
-            };
-            if !body.trim_end().ends_with(&ep_final) {
+            if !body.trim_end().ends_with(&ep_clean) {
                 body.push(' ');
-                body.push_str(&ep_final);
+                body.push_str(&ep_clean);
             }
         }
     }
-    if want_quotes && !want_json {
-        body = format!("\"{}\"", body.trim().trim_matches('"'));
-    }
+    // Run `want_repeat_prompt` BEFORE `all_lower`/`all_upper` and BEFORE `want_quotes` so
+    // combined (`repeat_prompt` + `quotation` / `lowercase`) satisfies BOTH constraints!
     if want_repeat_prompt && !want_json {
         if let Some(p) = low
             .find("first repeat the request word for word")
@@ -2759,7 +2916,12 @@ pub fn try_solve_ifeval_aa(
                 before
             } else {
                 let after = &prompt[p..];
-                if let Some(rp) = after.find(")\n").or_else(|| after.find(").")).or_else(|| after.find(')')) {
+                let after_low = after.to_lowercase();
+                if let Some(sp) = after_low.find("include this sentence") {
+                    let mut tail = &after[sp + "include this sentence".len()..];
+                    tail = tail.trim_start_matches(|c: char| c == ')' || c == '.' || c == ':' || c == ';' || c.is_whitespace());
+                    tail.trim()
+                } else if let Some(rp) = after.find(")\n").or_else(|| after.find(").")).or_else(|| after.find(')')) {
                     after[rp + 1..].trim_start_matches(|c: char| c == '.' || c == ':' || c == ';' || c.is_whitespace()).trim()
                 } else if let Some(nl) = after.find('\n') {
                     after[nl + 1..].trim()
@@ -2772,6 +2934,14 @@ pub fn try_solve_ifeval_aa(
                 body = format!("{}{}{}", req, r_sep, body.trim());
             }
         }
+    }
+    if all_lower {
+        body = body.to_lowercase();
+    } else if all_upper {
+        body = body.to_uppercase();
+    }
+    if want_quotes && !want_json {
+        body = format!("\"{}\"", body.trim().trim_matches('"'));
     }
 
     let think = format!(
@@ -2899,6 +3069,46 @@ mod csat_o2_public_spec_tests {
         ).expect("r10");
         assert_eq!(r10.answer_text, r10.answer_text.to_lowercase());
         assert!(r10.answer_text.matches('[').count() >= 4);
-        assert!(r10.answer_text.matches("focus").count() >= 3);
+        assert!(count_whole_phrase_ci(&r10.answer_text, "focus") >= 3);
+
+        // 11. Clause-scoped `all_upper` + separate `at least 150 words` MUST NOT disable uppercase!
+        let r11 = try_solve_ifeval_aa(
+            &mut we,
+            "Write at least 150 words about volcanoes. Your entire response should be in English, and in all capital letters.",
+            ScriptChannel::English,
+            false,
+        ).expect("r11");
+        assert_eq!(r11.answer_text, r11.answer_text.to_uppercase(), "all_upper falsely disabled by separate 'at least'!");
+        assert!(count_words_alnum(&r11.answer_text) >= 150);
+
+        // 12. Negated-less ("no less than 120 words") MUST parse as AtLeast, NOT LessThan!
+        let r12 = try_solve_ifeval_aa(
+            &mut we,
+            "Explain photosynthesis in no less than 120 words.",
+            ScriptChannel::English,
+            false,
+        ).expect("r12");
+        assert!(count_words_alnum(&r12.answer_text) >= 120, "no less than parsed wrong: {}", count_words_alnum(&r12.answer_text));
+
+        // 13. Whole-word keyword counting ("cat" must not be satisfied by "categories") + repeat_prompt + quotation!
+        let r13 = try_solve_ifeval_aa(
+            &mut we,
+            "First repeat the request word for word without change, then give your answer (1. do not say any words before repeating; 2. the request you need to repeat does not include this sentence)\n\nDiscuss pets. Include the word 'cat' at least 3 times. Wrap your entire response with double quotation marks.",
+            ScriptChannel::English,
+            false,
+        ).expect("r13");
+        assert!(r13.answer_text.starts_with('"') && r13.answer_text.ends_with('"'), "quotes broken by repeat_prompt: {:?}", r13.answer_text);
+        assert!(count_whole_phrase_ci(&r13.answer_text, "cat") >= 3);
+
+        // 14. Lipogram 'e' combined with placeholders and highlights MUST NOT leak 'e'!
+        let r14 = try_solve_ifeval_aa(
+            &mut we,
+            "Write a plan without the letter e. Include at least 3 placeholders in square brackets and highlight at least 2 sections with *section*.",
+            ScriptChannel::English,
+            false,
+        ).expect("r14");
+        assert!(!r14.answer_text.to_lowercase().contains('e'), "lipogram e leaked into placeholders/highlights: {:?}", r14.answer_text);
+        assert!(r14.answer_text.matches('[').count() >= 3);
+        assert!(count_highlighted_sections(&r14.answer_text) >= 2);
     }
 }

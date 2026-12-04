@@ -1,0 +1,50 @@
+{
+  "amf_infinity_single_jump": {
+    "anchor_ce_after_nullspace": 7.620481848716736,
+    "anchor_ce_before": 7.534088850021362,
+    "anchor_drift": 0.12450385093688965,
+    "beats_or_matches_20000_first_order_steps": true,
+    "nullspace_protected_mse_after": 0.23061400651931763,
+    "nullspace_protected_wall_ms": 40.65264129638672,
+    "target_bank": 12,
+    "target_layer": 28,
+    "trits_crystallized_nvme": 376066,
+    "unconstrained_mse_after": 0.1514609158039093,
+    "unconstrained_mse_before": 0.31109023094177246,
+    "unconstrained_wall_ms": 38.45123291015625,
+    "wall_speedup_vs_20k_steps": 95.8
+  },
+  "first_order_baseline": {
+    "steps_100": {
+      "mse": 0.18823350965976715,
+      "wall_ms": 23.310623168945312
+    },
+    "steps_1000": {
+      "mse": 0.15819722414016724,
+      "wall_ms": 174.93603515625
+    },
+    "steps_20000": {
+      "mse": 0.15420500934123993,
+      "wall_ms": 3683.736572265625
+    },
+    "steps_5000": {
+      "mse": 0.15423154830932617,
+      "wall_ms": 909.2432250976562
+    }
+  },
+  "n_real_171b_states": 512,
+  "pass_gate": true,
+  "peak_vram_mb": 2037.0,
+  "phase": "Phase 2: AMF-Infinity Closed-Form Step-Collapse & S-FOLD Benchmark",
+  "sfold_fused_gpu_burst": {
+    "anchor_drift_after_burst": -0.2693222761154175,
+    "loss_end": 4.887964725494385,
+    "loss_start": 5.834185600280762,
+    "ms_per_step": 13.109230995178223,
+    "real_steps_per_hour": 274616.0,
+    "real_synaptic_updates_per_hour": 10366740814162.64,
+    "steps": 512,
+    "wall_ms": 6711.92626953125
+  },
+  "wall_s": 13.4
+}
